@@ -124,6 +124,11 @@ export default function StudentsPage() {
 
       const res = await studentApi.create(payload);
       if (res.success) {
+        if (res.account?.setupLink) {
+          alert(`Student account created for ${res.account.email}. Share this password setup link with them:\n${res.account.setupLink}`);
+        } else if (!res.account?.invitationSent) {
+          alert(`Student record created, but the account invitation could not be sent to ${res.account?.email || payload.email}.`);
+        }
         setIsAddModalOpen(false);
         setStudentForm({ name: '', registerNumber: '', email: '', phone: '' });
         fetchStudents();
@@ -514,6 +519,26 @@ export default function StudentsPage() {
                   <div className="bg-white p-2 rounded-lg border border-slate-200"><span className="text-emerald-600 block">Valid</span><span className="font-bold text-emerald-600">{importResult.stats.validCount}</span></div>
                   <div className="bg-white p-2 rounded-lg border border-slate-200"><span className="text-amber-600 block">Duplicates</span><span className="font-bold text-amber-600">{importResult.stats.duplicateCount}</span></div>
                   <div className="bg-white p-2 rounded-lg border border-slate-200"><span className="text-rose-600 block">Invalid</span><span className="font-bold text-rose-600">{importResult.stats.invalidCount}</span></div>
+                </div>
+              )}
+              {importResult.invitations?.some((invitation) => invitation.setupLink) && (
+                <details className="mt-3 text-xs">
+                  <summary className="cursor-pointer font-semibold">Password setup links</summary>
+                  <ul className="mt-2 max-h-40 space-y-1 overflow-y-auto">
+                    {importResult.invitations.filter((invitation) => invitation.setupLink).map((invitation) => (
+                      <li key={invitation.email}>
+                        <span className="mr-2">{invitation.email}</span>
+                        <a className="break-all text-indigo-700 underline" href={invitation.setupLink} target="_blank" rel="noreferrer">
+                          Open setup link
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {importResult.accountFailures > 0 && (
+                <div className="mt-2 text-xs font-semibold">
+                  {importResult.accountFailures} student account(s) could not be created. Check the import results before retrying.
                 </div>
               )}
             </div>

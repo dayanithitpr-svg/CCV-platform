@@ -1,9 +1,11 @@
 const mongoose = require("mongoose");
 const Student = require("../models/Student");
+const User = require("../models/User");
 const College = require("../models/College");
 const Department = require("../models/Department");
 const Course = require("../models/Course");
 const Batch = require("../models/Batch");
+const createStudentAccount = require("../services/studentAccountService");
 
 // @desc Get students with cascading query filters & server-side pagination for 8000+ records
 // @route GET /api/students or GET /api/batches/:batchId/students
@@ -148,6 +150,14 @@ const createStudent = async (req, res, next) => {
       });
     }
 
+    const cleanEmail = email.trim().toLowerCase();
+    if (await User.findOne({ email: cleanEmail })) {
+      return res.status(400).json({
+        success: false,
+        message: "An account with this email address already exists",
+      });
+    }
+
     let colObj = null, deptObj = null, crsObj = null, bchObj = null;
     if (collegeId) {
       if (mongoose.Types.ObjectId.isValid(collegeId)) colObj = await College.findById(collegeId);
@@ -170,7 +180,7 @@ const createStudent = async (req, res, next) => {
       studentId,
       registerNumber: cleanReg,
       name: name.trim(),
-      email: email.trim().toLowerCase(),
+      email: cleanEmail,
       phone: phone || "",
       college: colObj ? colObj._id : null,
       departmentRef: deptObj ? deptObj._id : null,
@@ -184,7 +194,22 @@ const createStudent = async (req, res, next) => {
       graduationYear: bchObj ? bchObj.endYear : 2027,
     });
 
-    res.status(201).json({ success: true, data: student });
+    let invitation;
+    try {
+      invitation = await createStudentAccount(student);
+    } catch (err) {
+      await Student.deleteOne({ _id: student._id });
+      throw err;
+    }
+    res.status(201).json({
+      success: true,
+      data: student,
+      account: {
+        email: student.email,
+        invitationSent: invitation.success,
+        setupLink: invitation.setupLink || null,
+      },
+    });
   } catch (err) {
     next(err);
   }
@@ -248,6 +273,10 @@ const importStudentsCsv = async (req, res, next) => {
     }
 
     const existingRegNumbers = new Set((await Student.find({}, "registerNumber")).map((s) => s.registerNumber.toUpperCase()));
+    const existingUserEmails = new Set(
+      (await User.find({}, "email")).map((user) => user.email.toLowerCase())
+    );
+    const importEmails = new Set();
 
     let validCount = 0;
     let duplicateCount = 0;
@@ -272,14 +301,22 @@ const importStudentsCsv = async (req, res, next) => {
         continue;
       }
 
+      const cleanEmail = email.toLowerCase();
+      if (existingUserEmails.has(cleanEmail) || importEmails.has(cleanEmail)) {
+        duplicateCount++;
+        previewRecords.push({ registerNumber: reg, name, status: "DUPLICATE" });
+        continue;
+      }
+
       existingRegNumbers.add(reg);
+      importEmails.add(cleanEmail);
       validCount++;
 
       newStudentsToInsert.push({
         studentId: `STU-${reg}`,
         registerNumber: reg,
         name,
-        email,
+        email: cleanEmail,
         phone: rec.phone || "",
         college: colObj ? colObj._id : null,
         departmentRef: deptObj ? deptObj._id : null,
@@ -301,6 +338,29 @@ const importStudentsCsv = async (req, res, next) => {
       insertedDocs = await Student.insertMany(newStudentsToInsert);
     }
 
+    const invitationResults = [];
+    for (let index = 0; index < insertedDocs.length; index += 20) {
+      const invitationBatch = await Promise.all(
+        insertedDocs.slice(index, index + 20).map(async (student) => {
+          try {
+            const invitation = await createStudentAccount(student);
+            return {
+              email: student.email,
+              setupLink: invitation.setupLink || null,
+              invitationSent: invitation.success,
+            };
+          } catch (err) {
+            return {
+              email: student.email,
+              invitationSent: false,
+              error: err.message,
+            };
+          }
+        })
+      );
+      invitationResults.push(...invitationBatch);
+    }
+
     res.json({
       success: true,
       message: `Bulk import completed! ${validCount} students added, ${duplicateCount} duplicates skipped, ${invalidCount} invalid lines.`,
@@ -311,6 +371,8 @@ const importStudentsCsv = async (req, res, next) => {
         invalidCount,
         insertedCount: insertedDocs.length,
       },
+      invitations: invitationResults,
+      accountFailures: invitationResults.filter((invitation) => invitation.error).length,
       preview: previewRecords.slice(0, 50),
     });
   } catch (err) {

@@ -57,9 +57,9 @@ export default function SetupPasswordPage() {
             <div className="w-14 h-14 rounded-2xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-600/20">
               <UserCheck className="w-7 h-7" />
             </div>
-            <h1 className="text-2xl font-black text-white">College Admin Invitation Setup</h1>
+            <h1 className="text-2xl font-black text-white">Account Password Setup</h1>
             <p className="text-xs text-slate-400">
-              Set your personal account password to complete onboarding.
+              Set your password to complete your BlockCert account setup.
             </p>
           </div>
 
@@ -74,7 +74,7 @@ export default function SetupPasswordPage() {
             <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-6 text-emerald-200 text-xs text-center space-y-4">
               <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
               <div className="font-bold text-sm text-white">Account Password Set Successfully!</div>
-              <p className="text-slate-300">Your College Admin account is now verified and active.</p>
+              <p className="text-slate-300">Your account is now verified and active.</p>
               <Link
                 to="/login"
                 className="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg transition"

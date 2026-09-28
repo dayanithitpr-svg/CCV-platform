@@ -107,6 +107,44 @@ const sendAdminInvitationEmail = async (email, collegeName, token, appUrl = "htt
   }
 };
 
+const sendStudentInvitationEmail = async (email, token, appUrl = "http://localhost:5173") => {
+  const setupLink = `${appUrl}/setup-password?token=${token}`;
+
+  if (!isSmtpConfigured()) {
+    console.warn(`⚠️ [Email Service] SMTP not configured. Student invitation email was not sent to ${email}.`);
+    return { success: false, configured: false, setupLink };
+  }
+
+  try {
+    const transporter = getTransporter();
+    const mailOptions = {
+      from: process.env.EMAIL_FROM || '"BlockCert Platform" <no-reply@blockcert.io>',
+      to: email,
+      subject: "Set up your BlockCert student account",
+      html: `
+        <div style="font-family: Arial, sans-serif; padding: 20px; background-color: #0f172a; color: #f8fafc; border-radius: 16px;">
+          <h2 style="color: #10b981;">Welcome to BlockCert</h2>
+          <p>Your student account has been created. Set a password to access your academic credentials.</p>
+          <p>This invitation link expires in 7 days.</p>
+          <div style="margin: 25px 0;">
+            <a href="${setupLink}" style="background-color: #10b981; color: white; padding: 12px 24px; text-decoration: none; border-radius: 12px; font-weight: bold; display: inline-block;">
+              Set Account Password
+            </a>
+          </div>
+          <p style="font-size: 12px; color: #94a3b8;">Link: <a href="${setupLink}" style="color: #34d399;">${setupLink}</a></p>
+        </div>
+      `,
+    };
+
+    const info = await transporter.sendMail(mailOptions);
+    console.log(`✅ [Email Service] Student invitation sent to ${email}: ${info.messageId}`);
+    return { success: true, configured: true, messageId: info.messageId };
+  } catch (err) {
+    console.error(`❌ [Email Service] Failed to send student invitation to ${email}:`, err.message);
+    return { success: false, configured: true, setupLink, error: err.message };
+  }
+};
+
 const sendPasswordResetEmail = async (email, token, appUrl = "http://localhost:5173") => {
   const resetLink = `${appUrl}/reset-password?token=${token}`;
 
@@ -154,5 +192,6 @@ module.exports = {
   isSmtpConfigured,
   sendVerificationEmail,
   sendAdminInvitationEmail,
+  sendStudentInvitationEmail,
   sendPasswordResetEmail,
 };
