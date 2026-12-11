@@ -67,8 +67,8 @@ async function createSuperAdminCLI() {
     }
 
     // Password strength check
-    if (password.length < 6) {
-      console.error("❌ ERROR: Password must be at least 6 characters long!");
+    if (password.length < 12 || Buffer.byteLength(password, "utf8") > 72) {
+      console.error("❌ ERROR: Password must contain at least 12 characters and no more than 72 UTF-8 bytes!");
       process.exit(1);
     }
 
@@ -91,7 +91,7 @@ async function createSuperAdminCLI() {
     });
 
     console.log("====================================================");
-    console.log("🎉 SUPER ADMIN ACCOUNT CREATED SUCCESSFULLY!");
+    console.log("🎉 ACCOUNT CREATED SUCCESSFULLY!");
     console.log(`Name:        ${superAdmin.name}`);
     console.log(`Email:       ${superAdmin.email}`);
     console.log(`Role:        ${superAdmin.role}`);

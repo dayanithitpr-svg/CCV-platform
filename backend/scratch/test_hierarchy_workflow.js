@@ -8,7 +8,7 @@ async function testHierarchyWorkflow() {
   const superRes = await fetch("http://localhost:5000/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: "superadmin@blockcert.io", password: "admin123" }),
+    body: JSON.stringify({ email: "superadmin@blockcert.io", password: process.env.BLOCKCERT_SCRATCH_SUPER_ADMIN_PASSWORD }),
   });
   const superData = await superRes.json();
   console.log("1. Super Admin Login:", superData.success ? "OK" : "FAILED", "| Role:", superData.data.role);
@@ -17,7 +17,7 @@ async function testHierarchyWorkflow() {
   const collegeAdminRes = await fetch("http://localhost:5000/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: "admin@abc.edu", password: "admin123" }),
+    body: JSON.stringify({ email: "admin@abc.edu", password: process.env.BLOCKCERT_SCRATCH_COLLEGE_ADMIN_PASSWORD }),
   });
   const collegeAdminData = await collegeAdminRes.json();
   const token = collegeAdminData.data.token;
@@ -84,4 +84,7 @@ async function testHierarchyWorkflow() {
   console.log("=== ALL HIERARCHY & BULK IMPORT TESTS PASSED SUCCESSFULLY ===");
 }
 
-testHierarchyWorkflow().catch(console.error);
+if (require.main === module) {
+  console.error("Legacy scratch workflow disabled: it writes through a running backend without verifying its database target.");
+  process.exitCode = 1;
+}

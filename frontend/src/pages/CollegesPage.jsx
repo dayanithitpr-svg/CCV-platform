@@ -3,11 +3,11 @@ import Navbar from '../components/Navbar';
 import Sidebar from '../components/Sidebar';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
-import Select from '../components/ui/Select';
 import Badge from '../components/ui/Badge';
 import Modal from '../components/ui/Modal';
 import EmptyState from '../components/ui/EmptyState';
 import { collegeApi } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import {
   Building,
   Plus,
@@ -16,7 +16,6 @@ import {
   MapPin,
   Globe,
   CheckCircle,
-  X,
   RefreshCw,
   Mail,
   User,
@@ -25,8 +24,10 @@ import {
 } from 'lucide-react';
 
 export default function CollegesPage() {
+  const { showToast } = useToast();
   const [colleges, setColleges] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState('');
 
   // Modals
@@ -38,9 +39,9 @@ export default function CollegesPage() {
   const [collegeForm, setCollegeForm] = useState({
     collegeCode: '',
     collegeName: '',
-    university: 'Anna University',
-    state: 'Tamil Nadu',
-    district: 'Chennai',
+    university: '',
+    state: '',
+    district: '',
     location: '',
   });
 
@@ -77,10 +78,11 @@ export default function CollegesPage() {
       if (res.success) {
         setStatusMessage({ type: 'success', text: `✅ College '${res.data.collegeName}' created!` });
         setIsAddCollegeOpen(false);
+        setCollegeForm({ collegeCode: '', collegeName: '', university: '', state: '', district: '', location: '' });
         fetchColleges();
       }
     } catch (err) {
-      alert(err.message || 'Failed to create college');
+      showToast(err.message || 'Failed to create college', 'error');
     }
   };
 
@@ -97,18 +99,18 @@ export default function CollegesPage() {
         setIsAdminModalOpen(false);
       }
     } catch (err) {
-      alert(err.message || 'Failed to onboard admin');
+      showToast(err.message || 'Failed to onboard admin', 'error');
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
-      <Navbar />
+      <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} isSidebarOpen={sidebarOpen} />
 
       <div className="flex-1 flex">
-        <Sidebar />
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        <main className="flex-1 p-6 max-w-7xl mx-auto w-full space-y-6">
+        <main className="flex-1 min-w-0 p-6 max-w-7xl mx-auto w-full space-y-6">
           {/* Header Card */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
             <div>
@@ -252,7 +254,13 @@ export default function CollegesPage() {
             onChange={(e) => setCollegeForm({ ...collegeForm, university: e.target.value })}
           />
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Input
+              label="State or region"
+              required
+              value={collegeForm.state}
+              onChange={(e) => setCollegeForm({ ...collegeForm, state: e.target.value })}
+            />
             <Input
               label="District"
               required
@@ -260,13 +268,14 @@ export default function CollegesPage() {
               onChange={(e) => setCollegeForm({ ...collegeForm, district: e.target.value })}
             />
 
-            <Input
-              label="Campus Location"
-              required
-              value={collegeForm.location}
-              onChange={(e) => setCollegeForm({ ...collegeForm, location: e.target.value })}
-            />
           </div>
+
+          <Input
+            label="Campus Location"
+            required
+            value={collegeForm.location}
+            onChange={(e) => setCollegeForm({ ...collegeForm, location: e.target.value })}
+          />
 
           <div className="pt-2 flex justify-end gap-2">
             <Button variant="ghost" onClick={() => setIsAddCollegeOpen(false)}>

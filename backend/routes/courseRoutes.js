@@ -7,23 +7,24 @@ const {
   updateCourse,
   deleteCourse,
 } = require("../controllers/courseController");
-const { getBatches } = require("../controllers/batchController");
 const { protect } = require("../middleware/authMiddleware");
 const { authorize } = require("../middleware/roleMiddleware");
-
-router.get("/:courseId/batches", getBatches);
+const { getBatches } = require("../controllers/batchController");
 
 router.use(protect);
 
+const courseReaders = ["admin", "super_admin", "college_admin", "department_admin", "department_staff"];
+router.get("/:courseId/batches", authorize(...courseReaders), getBatches);
+
 router
   .route("/")
-  .get(getCourses)
-  .post(authorize("admin", "super_admin"), createCourse);
+  .get(authorize(...courseReaders), getCourses)
+  .post(authorize("admin", "college_admin", "super_admin"), createCourse);
 
 router
   .route("/:id")
-  .get(getCourseById)
-  .put(authorize("admin", "super_admin"), updateCourse)
-  .delete(authorize("admin", "super_admin"), deleteCourse);
+  .get(authorize(...courseReaders), getCourseById)
+  .put(authorize("admin", "college_admin", "super_admin"), updateCourse)
+  .delete(authorize("admin", "college_admin", "super_admin"), deleteCourse);
 
 module.exports = router;

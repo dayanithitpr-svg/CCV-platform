@@ -6,22 +6,16 @@ import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 import Select from '../components/ui/Select';
 import Badge from '../components/ui/Badge';
-import Card from '../components/ui/Card';
 import { studentApi, certificateApi } from '../services/api';
 import {
   Award,
   Sparkles,
   ShieldCheck,
-  CheckCircle,
   AlertCircle,
   RefreshCw,
   ExternalLink,
-  Cpu,
   FileCheck,
   User,
-  GraduationCap,
-  ArrowRight,
-  Database,
   Hash,
   Lock,
 } from 'lucide-react';
@@ -40,11 +34,14 @@ export default function IssueCertificatePage() {
   const [studentId, setStudentId] = useState('');
   const [certificateId, setCertificateId] = useState(`BCERT-2026-${Math.floor(100000 + Math.random() * 900000)}`);
   const [certificateType, setCertificateType] = useState('Final Degree Certificate');
+  const [grade, setGrade] = useState('');
+  const [completionDate, setCompletionDate] = useState('');
 
   // Processing State
   const [issuanceStep, setIssuanceStep] = useState(0); // 0: Idle, 1: Processing, 2: Success
   const [resultData, setResultData] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     fetchFilteredStudents();
@@ -81,8 +78,12 @@ export default function IssueCertificatePage() {
     e.preventDefault();
     setErrorMsg('');
 
-    if (!studentId) {
-      alert('Please select a student from the filtered list.');
+    if (!studentId || !selectedCourse?._id) {
+      setErrorMsg('Select a student and an assigned course before preparing a certificate.');
+      return;
+    }
+    if (!grade.trim() || !completionDate) {
+      setErrorMsg('Enter the approved grade and completion date from the academic record.');
       return;
     }
 
@@ -94,32 +95,21 @@ export default function IssueCertificatePage() {
       // Prepare certificate record via backend API
       const res = await certificateApi.prepare({
         studentId: selectedStudentObj._id,
-        courseId: selectedCourse?._id || selectedStudentObj.courseRef || '65c000000000000000000001',
+        courseId: selectedCourse._id,
         certificateId,
-        grade: 'Pass',
-        completionDate: new Date().toISOString().split('T')[0],
+        grade: grade.trim(),
+        completionDate,
         certificateType,
-        institutionId: selectedCollege?.collegeName || selectedStudentObj.institution || 'ABC Engineering College',
       });
 
-      if (!res.success) {
-        throw new Error(res.message || 'Failed to generate academic record');
-      }
-
-      // Backend anchoring
-      await certificateApi.confirm({
-        certificateId,
-        transactionHash: `0x${Math.random().toString(16).substr(2, 64)}`,
-        blockNumber: 1542389,
-        issuerAddress: 'Backend Issuer Signer (Polygon)',
-      });
+      if (!res.success || !res.data?.certificateId) throw new Error(res.message || 'Certificate request could not be prepared.');
 
       setResultData({
-        certificateId,
+        certificateId: res.data.certificateId,
         studentName: selectedStudentObj.name,
         registerNumber: selectedStudentObj.registerNumber,
-        academicRecordId: selectedStudentObj.academicRecordId || certificateId,
         qrVerificationUrl: res.data.qrVerificationUrl,
+        lifecycleStatus: 'PENDING_APPROVAL',
       });
 
       setIssuanceStep(2);
@@ -131,23 +121,20 @@ export default function IssueCertificatePage() {
   };
 
   const workflowSteps = [
-    { num: 1, title: 'Student Selection', icon: User },
-    { num: 2, title: 'Identity Check', icon: ShieldCheck },
-    { num: 3, title: 'Academic Record', icon: FileCheck },
-    { num: 4, title: 'IPFS Storage', icon: Database },
-    { num: 5, title: 'SHA-256 Hashing', icon: Hash },
-    { num: 6, title: 'Merkle Root', icon: Cpu },
-    { num: 7, title: 'Blockchain Anchor', icon: Lock },
+    { num: 1, title: 'Roster and course', icon: User },
+    { num: 2, title: 'Private draft and hash', icon: FileCheck },
+    { num: 3, title: 'Institutional approval', icon: ShieldCheck },
+    { num: 4, title: 'Blockchain confirmation', icon: Lock },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
-      <Navbar />
+      <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} isSidebarOpen={sidebarOpen} />
 
       <div className="flex-1 flex">
-        <Sidebar />
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        <main className="flex-1 p-6 max-w-5xl mx-auto w-full space-y-6">
+        <main className="flex-1 min-w-0 p-6 max-w-5xl mx-auto w-full space-y-6">
           {/* Header Card */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
             <div>
@@ -157,10 +144,10 @@ export default function IssueCertificatePage() {
               </div>
               <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
                 <Award className="w-6 h-6 text-indigo-600" />
-                Issue & Anchor Academic Credential Record
+                Prepare Academic Certificate Request
               </h1>
               <p className="text-xs text-slate-500 mt-1">
-                Filter by College ➔ Department ➔ Course ➔ Batch to generate SHA-256 tamper-proof credentials anchored to blockchain backend.
+                Prepare an access-scoped certificate request. Approval and blockchain issuance happen as separate recorded steps.
               </p>
             </div>
           </div>
@@ -177,13 +164,14 @@ export default function IssueCertificatePage() {
             setSelectedBatch={setSelectedBatch}
           />
 
-          {/* 7-Step Workflow Visualization Stepper */}
+          {/* Certificate lifecycle */}
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs overflow-x-auto">
-            <div className="flex items-center justify-between min-w-[700px] gap-2">
+            <div className="flex items-center justify-between min-w-[560px] gap-2">
               {workflowSteps.map((step, index) => {
                 const IconComp = step.icon;
-                const isActive = issuanceStep === 1 || (issuanceStep === 2 && step.num <= 7);
-                const isComplete = issuanceStep === 2;
+                const currentStep = issuanceStep === 1 ? 2 : issuanceStep === 2 ? 3 : 1;
+                const isActive = issuanceStep > 0 && step.num === currentStep;
+                const isComplete = step.num < currentStep;
 
                 return (
                   <React.Fragment key={step.num}>
@@ -227,24 +215,24 @@ export default function IssueCertificatePage() {
             <div className="bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-xs space-y-3">
               <RefreshCw className="w-10 h-10 text-indigo-600 animate-spin mx-auto" />
               <div className="text-base font-black text-slate-900">
-                Generating Academic Credential & Computing Merkle Proof...
+                Preparing a private certificate draft...
               </div>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
-                Computing SHA-256 hash digest, pinning metadata to IPFS, and executing backend Polygon anchoring transaction...
+                Validating the selected roster records and hashing canonical certificate data. No blockchain transaction is submitted at this step.
               </p>
             </div>
           )}
 
           {/* Success Result Step */}
           {issuanceStep === 2 && resultData && (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 shadow-xs text-emerald-950 space-y-5">
+            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 sm:p-8 shadow-xs text-amber-950 space-y-5">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
-                  <CheckCircle className="w-7 h-7" />
+                <div className="w-12 h-12 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-md">
+                  <AlertCircle className="w-7 h-7" />
                 </div>
                 <div>
                   <h3 className="text-xl font-black text-slate-900">
-                    Academic Credential Issued & Anchored Successfully!
+                    Certificate request prepared; approval is still required.
                   </h3>
                   <p className="text-xs text-slate-600 mt-0.5">
                     Student <span className="font-bold text-slate-900">{resultData.studentName} ({resultData.registerNumber})</span> • Certificate ID <span className="font-mono font-bold text-indigo-600">{resultData.certificateId}</span>
@@ -252,38 +240,41 @@ export default function IssueCertificatePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-4 rounded-xl border border-emerald-200 text-xs grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="bg-white p-4 rounded-xl border border-amber-200 text-xs grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Academic Record ID</span>
-                  <span className="font-mono font-bold text-indigo-600">{resultData.academicRecordId}</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Lifecycle Status</span>
+                  <span className="font-mono font-bold text-amber-700">{resultData.lifecycleStatus}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Verification Gateway</span>
-                  <span className="font-mono text-emerald-700 font-bold">SHA-256 IPFS & Polygon Proof</span>
+                  <span className="text-slate-500 block text-[10px] uppercase font-bold">Next step</span>
+                  <span className="font-mono text-slate-700 font-bold">Review, approve, then issue on-chain</span>
                 </div>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <a
-                  href={`/verify/${resultData.certificateId}`}
+                <Button
+                  variant="outline"
+                  size="md"
+                  className="flex-1"
+                  icon={ExternalLink}
+                  to={`/verify/${encodeURIComponent(resultData.certificateId)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1"
                 >
-                  <Button variant="success" size="md" className="w-full" icon={ExternalLink}>
-                    View Public Verification Page
-                  </Button>
-                </a>
+                  View Current Status
+                </Button>
                 <Button
                   variant="outline"
                   size="md"
                   onClick={() => {
                     setIssuanceStep(0);
                     setCertificateId(`BCERT-2026-${Math.floor(100000 + Math.random() * 900000)}`);
+                    setGrade('');
+                    setCompletionDate('');
                   }}
                   icon={RefreshCw}
                 >
-                  Issue Another Credential
+                  Prepare Another Request
                 </Button>
               </div>
             </div>
@@ -330,11 +321,11 @@ export default function IssueCertificatePage() {
                       <Badge variant="indigo">{selectedStudentObj.registerNumber}</Badge>
                     </div>
                     <p className="text-slate-500 text-[11px]">
-                      {selectedStudentObj.degree || 'Degree N/A'} • {selectedStudentObj.institution || 'ABC Engineering College'} ({selectedStudentObj.batch})
+                      {selectedStudentObj.degree || 'Degree not provided'} • {selectedStudentObj.institution || 'Institution not provided'} ({selectedStudentObj.batch})
                     </p>
                   </div>
                   <Badge variant="emerald" icon={ShieldCheck}>
-                    Verified Roster Record
+                    Roster Record
                   </Badge>
                 </div>
               )}
@@ -350,16 +341,34 @@ export default function IssueCertificatePage() {
                 ]}
               />
 
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+                <Input
+                  label="Approved grade or result"
+                  required
+                  value={grade}
+                  onChange={(e) => setGrade(e.target.value)}
+                  maxLength={40}
+                  placeholder="Enter from the verified academic record"
+                />
+                <Input
+                  label="Completion date"
+                  type="date"
+                  required
+                  value={completionDate}
+                  onChange={(e) => setCompletionDate(e.target.value)}
+                />
+              </div>
+
               <div className="pt-2">
                 <Button
                   type="submit"
                   variant="primary"
                   size="lg"
                   className="w-full"
-                  disabled={!studentId}
+                  disabled={!studentId || !selectedCourse?._id}
                   icon={Award}
                 >
-                  Issue & Anchor Academic Credential Record
+                  Prepare Certificate for Approval
                 </Button>
               </div>
             </form>
@@ -369,4 +378,3 @@ export default function IssueCertificatePage() {
     </div>
   );
 }
-

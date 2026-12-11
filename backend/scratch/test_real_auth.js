@@ -6,7 +6,7 @@ async function testRealAuthWorkflow() {
 
   // 1. Register New Real User
   const regEmail = `user_${Date.now()}@example.com`;
-  const regPass = "RealUserPass123!";
+  const regPass = process.env.BLOCKCERT_SCRATCH_USER_PASSWORD;
 
   const regRes = await fetch("http://localhost:5000/api/auth/register", {
     method: "POST",
@@ -66,7 +66,7 @@ async function testRealAuthWorkflow() {
   console.log("   Reset Link Available:", Boolean(forgotData.resetLink));
 
   const resetTokenParam = forgotData.resetLink ? new URL(forgotData.resetLink).searchParams.get("token") : null;
-  const newPass = "NewSecurePass456!";
+  const newPass = process.env.BLOCKCERT_SCRATCH_RESET_PASSWORD;
 
   // 6. Reset Password Execution
   const resetRes = await fetch("http://localhost:5000/api/auth/reset-password", {
@@ -90,11 +90,14 @@ async function testRealAuthWorkflow() {
   const demoLoginRes = await fetch("http://localhost:5000/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: "admin@blockcert.io", password: "admin123" }),
+    body: JSON.stringify({ email: "admin@blockcert.io", password: process.env.BLOCKCERT_SCRATCH_DEMO_PASSWORD }),
   });
   console.log("8. Demo Login Test (admin@blockcert.io):", demoLoginRes.status === 401 ? "✅ DEMO ACCOUNTS PURGED SUCCESSFULLY" : "FAILED (Demo account still active)");
 
   console.log("=== ALL REAL AUTHENTICATION TESTS PASSED SUCCESSFULLY ===");
 }
 
-testRealAuthWorkflow().catch(console.error);
+if (require.main === module) {
+  console.error("Legacy scratch workflow disabled: it writes through a running backend without isolated test fixtures.");
+  process.exitCode = 1;
+}

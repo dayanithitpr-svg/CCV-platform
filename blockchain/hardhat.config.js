@@ -1,10 +1,46 @@
-require("@nomicfoundation/hardhat-toolbox");
-require("dotenv").config({ path: "../.env" });
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import dotenv from "dotenv";
+import { defineConfig } from "hardhat/config";
+import hardhatEthers from "@nomicfoundation/hardhat-ethers";
+import hardhatEthersChaiMatchers from "@nomicfoundation/hardhat-ethers-chai-matchers";
+import hardhatMocha from "@nomicfoundation/hardhat-mocha";
 
-const PRIVATE_KEY = process.env.PRIVATE_KEY || "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80";
-const POLYGON_RPC_URL = process.env.POLYGON_RPC_URL || "https://rpc-amoy.polygon.technology";
+if (process.env.NODE_ENV !== "test") {
+  dotenv.config({
+    path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.env"),
+  });
+}
 
-module.exports = {
+const PRIVATE_KEY = process.env.BLOCKCHAIN_PRIVATE_KEY;
+const POLYGON_RPC_URL = process.env.POLYGON_RPC_URL;
+const LOCAL_E2E_CHAIN = process.env.NODE_ENV === "test" && process.env.BLOCKCERT_TEST_CHAIN_ID === "80002";
+const LOCAL_CHAIN_ID = LOCAL_E2E_CHAIN ? 80002 : 31337;
+const LOCAL_RPC_PORT = LOCAL_E2E_CHAIN ? Number(process.env.BLOCKCERT_TEST_RPC_PORT || 8545) : 8545;
+const BUILD_OUTPUT_ROOT = process.env.BLOCKCERT_HARDHAT_BUILD_PATH
+  ? path.resolve(process.env.BLOCKCERT_HARDHAT_BUILD_PATH)
+  : null;
+const configuredNetworks = {
+  hardhat: { type: "edr-simulated", chainId: LOCAL_CHAIN_ID },
+  localhost: {
+    type: "http",
+    url: `http://127.0.0.1:${LOCAL_RPC_PORT}`,
+    chainId: LOCAL_CHAIN_ID,
+    accounts: "remote",
+  },
+};
+
+if (POLYGON_RPC_URL && PRIVATE_KEY && /^0x[a-fA-F0-9]{64}$/.test(PRIVATE_KEY)) {
+  configuredNetworks.amoy = {
+    type: "http",
+    url: POLYGON_RPC_URL,
+    accounts: [PRIVATE_KEY],
+    chainId: 80002,
+  };
+}
+
+export default defineConfig({
+  plugins: [hardhatEthers, hardhatEthersChaiMatchers, hardhatMocha],
   solidity: {
     version: "0.8.20",
     settings: {
@@ -14,34 +50,11 @@ module.exports = {
       },
     },
   },
-  networks: {
-    hardhat: {
-      chainId: 31337,
-    },
-    localhost: {
-      url: "http://127.0.0.1:8545",
-      chainId: 31337,
-    },
-    amoy: {
-      url: POLYGON_RPC_URL,
-      accounts: [PRIVATE_KEY],
-      chainId: 80002,
-    },
-    polygonAmoy: {
-      url: POLYGON_RPC_URL,
-      accounts: [PRIVATE_KEY],
-      chainId: 80002,
-    },
-    polygon: {
-      url: process.env.POLYGON_MAINNET_RPC_URL || "https://polygon-rpc.com",
-      accounts: [PRIVATE_KEY],
-      chainId: 137,
-    },
-  },
+  networks: configuredNetworks,
   paths: {
     sources: "./contracts",
     tests: "./test",
-    cache: "./cache",
-    artifacts: "./artifacts",
+    cache: BUILD_OUTPUT_ROOT ? path.join(BUILD_OUTPUT_ROOT, "cache") : "./cache",
+    artifacts: BUILD_OUTPUT_ROOT ? path.join(BUILD_OUTPUT_ROOT, "artifacts") : "./artifacts",
   },
-};
+});

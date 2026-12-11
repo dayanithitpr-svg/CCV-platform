@@ -1,24 +1,46 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const { getJwtSecret } = require("../config/security");
+const { ACCESS_COOKIE, csrfIsValid, parseCookies } = require("../utils/authSession");
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+
+function logAuthenticationFailure(req, reason) {
+  console.warn("Authentication rejected:", {
+    requestId: req.requestId || null,
+    reason,
+  });
+}
 
 const protect = async (req, res, next) => {
-  let token;
-  if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
-    try {
-      token = req.headers.authorization.split(" ")[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || "blockcert_super_secret_jwt_key_2026_change_in_production");
-      req.user = await User.findById(decoded.id).select("-passwordHash");
-      if (!req.user) {
-        return res.status(401).json({ success: false, message: "User not found" });
-      }
-      return next();
-    } catch (error) {
-      return res.status(401).json({ success: false, message: "Not authorized, token failed" });
-    }
+  const authorization = req.headers.authorization;
+  const match = typeof authorization === "string" ? /^Bearer\s+([^\s]+)$/i.exec(authorization) : null;
+  const cookieToken = parseCookies(req.headers.cookie)[ACCESS_COOKIE];
+  const usesCookie = !authorization && typeof cookieToken === "string" && cookieToken.length > 0;
+  const token = match?.[1] || (usesCookie ? cookieToken : null);
+  if (!token) {
+    logAuthenticationFailure(req, "missing_bearer_token");
+    return res.status(401).json({ success: false, message: "Not authorized, no token provided" });
   }
 
-  if (!token) {
-    return res.status(401).json({ success: false, message: "Not authorized, no token provided" });
+  try {
+    const decoded = jwt.verify(token, getJwtSecret(), { algorithms: ["HS256"] });
+    if (!decoded || typeof decoded.id !== "string" || !Number.isSafeInteger(decoded.ver)) {
+      logAuthenticationFailure(req, "invalid_token_claims");
+      return res.status(401).json({ success: false, message: "Not authorized, token failed" });
+    }
+    if (usesCookie && !SAFE_METHODS.has(req.method) && !csrfIsValid(req, { requireOrigin: true })) {
+      return res.status(403).json({ success: false, message: "Request origin or CSRF token is invalid." });
+    }
+    req.user = await User.findById(decoded.id).select("-passwordHash");
+    if (!req.user || req.user.status !== "ACTIVE" || !req.user.emailVerified || req.user.tokenVersion !== decoded.ver) {
+      logAuthenticationFailure(req, "inactive_or_revoked_session");
+      return res.status(401).json({ success: false, message: "Not authorized, token failed" });
+    }
+    req.authMethod = usesCookie ? "cookie" : "bearer";
+    return next();
+  } catch {
+    logAuthenticationFailure(req, "token_validation_failed");
+    return res.status(401).json({ success: false, message: "Not authorized, token failed" });
   }
 };
 
@@ -30,5 +52,10 @@ const adminOnly = (req, res, next) => {
   return res.status(403).json({ success: false, message: "Access forbidden. Admin authorization required." });
 };
 
-module.exports = { protect, adminOnly };
+const optionalProtect = (req, res, next) => {
+  const cookies = parseCookies(req.headers?.cookie);
+  if (!req.headers?.authorization && !cookies[ACCESS_COOKIE]) return next();
+  return protect(req, res, next);
+};
 
+module.exports = { protect, optionalProtect, adminOnly };

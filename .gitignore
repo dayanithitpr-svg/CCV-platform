@@ -6,6 +6,9 @@ blockchain/node_modules/
 
 # Environment Variables & Secrets
 .env
+.env.*
+!.env.example
+!**/.env.example
 *.env.local
 
 # Build outputs & temporary files

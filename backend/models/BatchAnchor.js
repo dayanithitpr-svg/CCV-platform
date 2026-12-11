@@ -35,7 +35,7 @@ const BatchAnchorSchema = new mongoose.Schema(
     },
     transactionHash: {
       type: String,
-      required: true,
+      default: "",
       index: true,
     },
     blockNumber: {
@@ -44,12 +44,12 @@ const BatchAnchorSchema = new mongoose.Schema(
     },
     anchoredAt: {
       type: Date,
-      default: Date.now,
+      default: null,
     },
     status: {
       type: String,
       enum: ["CONFIRMED", "FAILED", "PENDING"],
-      default: "CONFIRMED",
+      default: "PENDING",
     },
     merkleVersion: {
       type: Number,

@@ -8,7 +8,7 @@ async function testWorkflow() {
   const loginRes = await fetch("http://localhost:5000/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: "admin@blockcert.io", password: "admin123" }),
+    body: JSON.stringify({ email: "admin@blockcert.io", password: process.env.BLOCKCERT_SCRATCH_ADMIN_PASSWORD }),
   });
   const loginData = await loginRes.json();
   const token = loginData.data ? loginData.data.token : loginData.token;
@@ -74,4 +74,7 @@ async function testWorkflow() {
   console.log("=== ALL TEST STEPS PASSED SUCCESSFULLY ===");
 }
 
-testWorkflow().catch(console.error);
+if (require.main === module) {
+  console.error("Legacy scratch workflow disabled: it writes through a running backend and calls external storage.");
+  process.exitCode = 1;
+}

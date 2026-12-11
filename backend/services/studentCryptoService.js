@@ -28,7 +28,7 @@ const updateStudentCryptoRecord = async (studentId, batchId) => {
         documentHashes,
         studentRecordHash,
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
 
     return record;

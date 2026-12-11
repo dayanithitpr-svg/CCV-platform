@@ -1,41 +1,39 @@
 import React from 'react';
-import { ShieldCheck, AlertCircle, Ban, Clock } from 'lucide-react';
+import { ShieldCheck, AlertCircle, Ban, Clock, CheckCircle2 } from 'lucide-react';
 
 export default function StatusBadge({ status, size = 'normal' }) {
   const isLarge = size === 'large';
   const paddingClass = isLarge ? 'px-4 py-1.5 text-sm font-bold' : 'px-2.5 py-0.5 text-xs font-semibold';
 
-  if (status === 'VERIFIED') {
-    return (
-      <span className={`inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm verified-glow ${paddingClass}`}>
-        <ShieldCheck className={isLarge ? 'w-5 h-5 text-emerald-600' : 'w-3.5 h-3.5 text-emerald-600'} />
-        <span>BLOCKCHAIN VERIFIED</span>
-      </span>
-    );
-  }
-
-  if (status === 'REVOKED') {
-    return (
-      <span className={`inline-flex items-center gap-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 shadow-sm ${paddingClass}`}>
-        <Ban className={isLarge ? 'w-5 h-5 text-rose-600' : 'w-3.5 h-3.5 text-rose-600'} />
-        <span>REVOKED</span>
-      </span>
-    );
-  }
-
-  if (status === 'PENDING') {
-    return (
-      <span className={`inline-flex items-center gap-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shadow-sm ${paddingClass}`}>
-        <Clock className={isLarge ? 'w-5 h-5 text-amber-600' : 'w-3.5 h-3.5 text-amber-600'} />
-        <span>PENDING CONFIRMATION</span>
-      </span>
-    );
-  }
+  const normalizedStatus = String(status || 'UNKNOWN').toUpperCase();
+  const configs = {
+    VERIFIED: { label: 'VERIFIED', icon: ShieldCheck, styles: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+    ISSUED: { label: 'ISSUED', icon: CheckCircle2, styles: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+    APPROVED: { label: 'APPROVED', icon: CheckCircle2, styles: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+    PENDING_APPROVAL: { label: 'PENDING APPROVAL', icon: Clock, styles: 'bg-amber-50 text-amber-800 border-amber-200' },
+    PENDING_BLOCKCHAIN: { label: 'PENDING BLOCKCHAIN', icon: Clock, styles: 'bg-violet-50 text-violet-800 border-violet-200' },
+    FAILED: { label: 'FAILED', icon: AlertCircle, styles: 'bg-rose-50 text-rose-800 border-rose-200' },
+    REVOKED: { label: 'REVOKED', icon: Ban, styles: 'bg-rose-50 text-rose-800 border-rose-200' },
+    REJECTED: { label: 'REJECTED', icon: Ban, styles: 'bg-rose-50 text-rose-800 border-rose-200' },
+    FAILED_CHAIN: { label: 'CHAIN FAILED', icon: AlertCircle, styles: 'bg-rose-50 text-rose-800 border-rose-200' },
+    PENDING: { label: 'PENDING', icon: Clock, styles: 'bg-amber-50 text-amber-800 border-amber-200' },
+    REQUESTED: { label: 'REQUESTED', icon: Clock, styles: 'bg-amber-50 text-amber-800 border-amber-200' },
+    UNDER_REVIEW: { label: 'UNDER REVIEW', icon: Clock, styles: 'bg-amber-50 text-amber-800 border-amber-200' },
+    PENDING_CHAIN: { label: 'PENDING CHAIN', icon: Clock, styles: 'bg-violet-50 text-violet-800 border-violet-200' },
+    SUPERSEDED: { label: 'SUPERSEDED', icon: AlertCircle, styles: 'bg-violet-50 text-violet-800 border-violet-200' },
+    DRAFT: { label: 'DRAFT', icon: AlertCircle, styles: 'bg-slate-100 text-slate-700 border-slate-200' },
+  };
+  const config = configs[normalizedStatus] || {
+    label: normalizedStatus.replaceAll('_', ' '),
+    icon: AlertCircle,
+    styles: 'bg-slate-100 text-slate-700 border-slate-200',
+  };
+  const Icon = config.icon;
 
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300 shadow-sm ${paddingClass}`}>
-      <AlertCircle className={isLarge ? 'w-5 h-5 text-slate-500' : 'w-3.5 h-3.5 text-slate-500'} />
-      <span>{status || 'UNVERIFIED'}</span>
+    <span className={`inline-flex items-center gap-1.5 rounded-full border ${config.styles} ${paddingClass}`}>
+      <Icon className={isLarge ? 'h-5 w-5' : 'h-3.5 w-3.5'} aria-hidden="true" />
+      <span>{config.label}</span>
     </span>
   );
 }

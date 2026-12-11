@@ -5,30 +5,48 @@ import Footer from '../components/Footer';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 import Badge from '../components/ui/Badge';
-import { verifyApi } from '../services/api';
+import { apiUrl, verifyApi } from '../services/api';
 import {
   ShieldCheck,
   Search,
   CheckCircle,
   AlertCircle,
   FileText,
-  ExternalLink,
-  GraduationCap,
   Upload,
   ShieldAlert,
   ChevronDown,
   ChevronUp,
-  Download,
   Share2,
   Check,
-  QrCode,
-  Eye,
+  GraduationCap,
 } from 'lucide-react';
+
+function normalizeVerificationResult(result) {
+  const anchor = result?.data?.blockchainAnchor;
+  const recordFound = result?.success === true && Boolean(result?.data?.certificateId);
+  const hasConfirmedAnchor = anchor?.anchored === true
+    && Boolean(anchor.transactionHash)
+    && anchor.blockNumber !== undefined
+    && anchor.blockNumber !== null
+    && anchor.blockNumber !== '';
+
+  return {
+    ...result,
+    recordFound,
+    isVerified: recordFound && result?.isVerified === true && result?.status === 'VERIFIED' && hasConfirmedAnchor,
+    status: recordFound && result?.status === 'VERIFIED' && !hasConfirmedAnchor
+      ? 'BLOCKCHAIN_UNAVAILABLE'
+      : result?.status,
+    message: recordFound && result?.isVerified === true && !hasConfirmedAnchor
+      ? result?.message || 'The institutional record was found, but the verification response does not include a confirmed blockchain anchor.'
+      : result?.message,
+  };
+}
 
 export default function EmployerVerify() {
   const { certificateId: paramId } = useParams();
   const [activeTab, setActiveTab] = useState('CERTIFICATE_ID');
-  const [certIdInput, setCertIdInput] = useState(paramId || 'BCERT-TN-2026-000001');
+  const [certIdInput, setCertIdInput] = useState(paramId || '');
   const [uploadedFile, setUploadedFile] = useState(null);
 
   const [loading, setLoading] = useState(false);
@@ -55,9 +73,20 @@ export default function EmployerVerify() {
 
     try {
       const res = await verifyApi.verify(idToVerify.trim());
-      setReport(res);
+      setReport(normalizeVerificationResult(res));
     } catch (err) {
-      setError(err.message || 'Verification search failed');
+      if ([400, 404].includes(err.status) && err.data?.status === 'INVALID') {
+        setReport({
+          success: false,
+          isVerified: false,
+          recordFound: false,
+          status: 'INVALID',
+          message: err.data.message || 'The certificate identifier could not be verified.',
+          data: null,
+        });
+      } else {
+        setError(err.message || 'Verification search failed');
+      }
     } finally {
       setLoading(false);
     }
@@ -66,7 +95,7 @@ export default function EmployerVerify() {
   const handleIdSearchSubmit = (e) => {
     e.preventDefault();
     if (certIdInput.trim()) {
-      navigate(`/verify/${certIdInput.trim()}`);
+      navigate(`/verify/${encodeURIComponent(certIdInput.trim())}`);
     }
   };
 
@@ -83,7 +112,7 @@ export default function EmployerVerify() {
       formData.append('file', uploadedFile);
       if (certIdInput) formData.append('certificateId', certIdInput);
 
-      const response = await fetch('/api/verify/upload', {
+      const response = await fetch(apiUrl('/verify/upload'), {
         method: 'POST',
         body: formData,
       });
@@ -93,7 +122,7 @@ export default function EmployerVerify() {
         throw new Error(result.message || 'PDF file verification failed');
       }
 
-      setReport(result);
+      setReport(normalizeVerificationResult(result));
     } catch (err) {
       setError(err.message || 'File verification error');
     } finally {
@@ -103,11 +132,31 @@ export default function EmployerVerify() {
 
   const handleShareLink = () => {
     if (navigator.clipboard && certIdInput) {
-      navigator.clipboard.writeText(`${window.location.origin}/verify/${certIdInput}`);
+      navigator.clipboard.writeText(`${window.location.origin}/verify/${encodeURIComponent(certIdInput)}`);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
     }
   };
+
+  const reportStatus = String(report?.status || '').toUpperCase();
+  const failedStatus = ['INVALID', 'REVOKED', 'SUPERSEDED'].includes(reportStatus);
+  const reportBannerClass = report?.isVerified
+    ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+    : failedStatus
+      ? 'bg-rose-50 border-rose-200 text-rose-950'
+      : 'bg-amber-50 border-amber-200 text-amber-950';
+  const reportBadgeVariant = report?.isVerified ? 'emerald' : failedStatus ? 'rose' : 'amber';
+  const reportHeading = report?.isVerified
+    ? 'VERIFIED'
+    : reportStatus === 'REVOKED'
+      ? 'CERTIFICATE REVOKED'
+      : reportStatus === 'SUPERSEDED'
+        ? 'CERTIFICATE SUPERSEDED'
+        : reportStatus === 'PENDING'
+          ? 'VERIFICATION PENDING'
+          : reportStatus === 'BLOCKCHAIN_UNAVAILABLE'
+            ? 'BLOCKCHAIN UNAVAILABLE'
+            : 'CERTIFICATE NOT VERIFIED';
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
@@ -161,7 +210,7 @@ export default function EmployerVerify() {
                   icon={Search}
                   value={certIdInput}
                   onChange={(e) => setCertIdInput(e.target.value)}
-                  placeholder="Enter Certificate ID (e.g. BCERT-TN-2026-000001)..."
+                  placeholder="Enter the certificate ID shown on the credential"
                   className="font-mono font-bold text-indigo-600"
                   required
                 />
@@ -235,17 +284,21 @@ export default function EmployerVerify() {
           <div className="space-y-6">
             {/* Status Banner */}
             <div
-              className={`rounded-3xl p-6 border shadow-xs ${
-                report.isVerified
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
-                  : 'bg-rose-50 border-rose-200 text-rose-950'
-              }`}
+              className={`rounded-3xl p-6 border shadow-xs ${reportBannerClass}`}
             >
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   {report.isVerified ? (
                     <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
                       <CheckCircle className="w-7 h-7" />
+                    </div>
+                  ) : failedStatus ? (
+                    <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-md shrink-0">
+                      <ShieldAlert className="w-7 h-7" />
+                    </div>
+                  ) : report.recordFound ? (
+                    <div className="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-md shrink-0">
+                      <AlertCircle className="w-7 h-7" />
                     </div>
                   ) : (
                     <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-md shrink-0">
@@ -256,15 +309,15 @@ export default function EmployerVerify() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h2 className="text-xl font-black tracking-tight text-slate-900">
-                        {report.isVerified ? '✓ VERIFIED' : 'VERIFICATION ALERT'}
+                        {reportHeading}
                       </h2>
-                      <Badge variant={report.isVerified ? 'emerald' : 'rose'}>
-                        {report.isVerified ? 'AUTHENTIC RECORD' : report.status}
+                      <Badge variant={reportBadgeVariant}>
+                        {report.isVerified ? 'BLOCKCHAIN ANCHORED' : reportStatus || 'INVALID'}
                       </Badge>
                     </div>
-                    <p className="text-xs mt-1 font-semibold text-emerald-800">
+                    <p className={`text-xs mt-1 font-semibold ${report.isVerified ? 'text-emerald-800' : failedStatus ? 'text-rose-800' : 'text-amber-800'}`}>
                       {report.isVerified
-                        ? 'Certificate is authentic and has not been modified or revoked.'
+                        ? 'The institutional record and a confirmed blockchain anchor are present in the verification response.'
                         : report.message}
                     </p>
                   </div>
@@ -284,14 +337,14 @@ export default function EmployerVerify() {
             </div>
 
             {/* Certificate Student & Academic Details */}
-            {report.data && report.data.student && (
+            {report.recordFound && report.data && (
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
                 <div className="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <GraduationCap className="w-6 h-6 text-indigo-600" />
                     <div>
-                      <h3 className="text-lg font-black text-slate-900">{report.data.student.name}</h3>
-                      <p className="text-xs text-slate-500">Student ID: <span className="font-mono text-indigo-600 font-bold">{report.data.student.registerNumber}</span></p>
+                      <h3 className="text-lg font-black text-slate-900">Academic credential record</h3>
+                      <p className="text-xs text-slate-500">Public certificate details</p>
                     </div>
                   </div>
 
@@ -304,49 +357,32 @@ export default function EmployerVerify() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
                     <span className="text-slate-500 text-[10px] uppercase font-bold block">College / Institution</span>
-                    <span className="font-bold text-slate-900 mt-1 block">{report.data.student.institution}</span>
-                  </div>
-
-                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <span className="text-slate-500 text-[10px] uppercase font-bold block">Department</span>
-                    <span className="font-bold text-slate-800 mt-1 block">{report.data.student.department}</span>
+                    <span className="font-bold text-slate-900 mt-1 block">{report.data.institution || report.data.student?.institution || 'Not provided'}</span>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
                     <span className="text-slate-500 text-[10px] uppercase font-bold block">Degree / Course</span>
-                    <span className="font-bold text-slate-900 mt-1 block">{report.data.student.degree}</span>
-                  </div>
-
-                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <span className="text-slate-500 text-[10px] uppercase font-bold block">Batch</span>
-                    <span className="font-bold text-slate-800 mt-1 block">{report.data.student.batch}</span>
+                    <span className="font-bold text-slate-900 mt-1 block">{report.data.program || report.data.student?.degree || 'Not provided'}</span>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
                     <span className="text-slate-500 text-[10px] uppercase font-bold block">Certificate Type</span>
                     <span className="font-bold text-slate-800 mt-1 block">
-                      {report.data.document ? report.data.document.documentType : 'Degree Certificate'}
+                      {report.data.certificateType || report.data.document?.documentType || 'Academic credential'}
                     </span>
                   </div>
 
                   <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200">
                     <span className="text-slate-500 text-[10px] uppercase font-bold block">Certificate Status</span>
-                    <span className="font-bold text-emerald-600 mt-1 block">Active & Verified</span>
+                    <span className={`font-bold mt-1 block ${report.isVerified ? 'text-emerald-700' : 'text-amber-700'}`}>
+                      {report.status || (report.isVerified ? 'Blockchain anchor confirmed' : 'Verification incomplete')}
+                    </span>
                   </div>
                 </div>
 
-                {/* Actions */}
-                {report.data.document && (
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                      href={report.data.document.ipfsUrl || `/api/documents/ipfs/${report.data.document.ipfsCid}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <Button variant="primary" size="md" icon={Eye}>
-                        View Certificate Document
-                      </Button>
-                    </a>
+                {report.data.supersededByCertificateId && (
+                  <div className="rounded-xl border border-violet-200 bg-violet-50 p-3 text-xs text-violet-950">
+                    Replacement certificate: <a className="font-bold underline" href={`/verify/${encodeURIComponent(report.data.supersededByCertificateId)}`}>{report.data.supersededByCertificateId}</a>
                   </div>
                 )}
 
@@ -362,8 +398,9 @@ export default function EmployerVerify() {
 
                   {showTechnicalDetails && (
                     <div className="mt-3 p-4 bg-slate-900 text-slate-300 rounded-2xl text-[11px] font-mono space-y-2">
-                      <div>Document Hash: <span className="text-indigo-400 font-bold">{report.data.document?.sha256Hash || 'Verified'}</span></div>
-                      <div>Proof Root: <span className="text-teal-400 font-bold">{report.data.cryptographicProof?.merkleRoot || 'Verified'}</span></div>
+                      <div>Document Hash: <span className="text-indigo-400 font-bold">{report.data.document?.sha256Hash || report.data.hashComparison?.registeredFileSha256 || 'Not provided'}</span></div>
+                      <div>Proof Root: <span className="text-teal-400 font-bold">{report.data.cryptographicProof?.merkleRoot || 'Not provided'}</span></div>
+                      <div>Blockchain Anchor: <span className="text-emerald-400 font-bold">{report.isVerified ? 'Confirmed in verification response' : 'Not confirmed in verification response'}</span></div>
                       <div>Verification Authority: <span className="text-emerald-400 font-bold">BlockCert Cryptographic Registry</span></div>
                     </div>
                   )}

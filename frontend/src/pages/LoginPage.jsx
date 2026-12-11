@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
-import { Lock, Mail, Shield, AlertCircle, ArrowRight } from 'lucide-react';
+import { ArrowRight, Lock, Mail, ShieldCheck, ArrowUpRight, Building2, GraduationCap } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -14,6 +14,8 @@ export default function LoginPage() {
 
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const sessionExpired = searchParams.get('reason') === 'session-expired';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,15 +30,15 @@ export default function LoginPage() {
 
     try {
       const user = await login({ email, password });
-      if (user.role === 'super_admin') {
-        navigate('/admin/colleges');
-      } else if (user.role === 'college_admin' || user.role === 'admin') {
-        navigate('/admin/dashboard');
-      } else if (user.role === 'student') {
-        navigate('/student/dashboard');
-      } else {
-        navigate('/admin/dashboard');
-      }
+      const roleHome = {
+        super_admin: '/admin/colleges',
+        admin: '/admin/dashboard',
+        college_admin: '/admin/dashboard',
+        department_admin: '/admin/dashboard',
+        department_staff: '/admin/dashboard',
+        student: '/student/dashboard',
+      };
+      navigate(roleHome[user.role] || '/');
     } catch (err) {
       setError(err.message || 'Login failed. Please check your credentials.');
     } finally {
@@ -48,75 +50,104 @@ export default function LoginPage() {
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
       <Navbar />
 
-      <div className="flex-1 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl p-8 max-w-md w-full border border-slate-200 shadow-lg space-y-6">
-          {/* Brand Header */}
-          <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mx-auto">
-              <Shield className="w-6 h-6" />
+      <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 lg:grid-cols-[1fr_.92fr]">
+          <section className="relative hidden flex-col justify-between overflow-hidden bg-blue-700 p-10 text-white lg:flex xl:p-14">
+            <div className="absolute -right-28 -top-32 h-80 w-80 rounded-full border-[48px] border-white/10" aria-hidden="true" />
+            <div className="absolute -bottom-44 -left-24 h-96 w-96 rounded-full border-[54px] border-white/10" aria-hidden="true" />
+            <div className="relative">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20"><ShieldCheck className="h-6 w-6" aria-hidden="true" /></span>
+              <p className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-blue-100">Academic credentials, made verifiable</p>
+              <h1 className="mt-4 max-w-md text-4xl font-bold leading-tight tracking-tight">A trusted workspace for every credential.</h1>
+              <p className="mt-4 max-w-md text-sm leading-6 text-blue-100">Sign in to manage institutional records or view your issued certificates.</p>
             </div>
-            <h1 className="text-2xl font-black text-slate-900">BlockCert Portal Sign In</h1>
-            <p className="text-xs text-slate-500">
-              Blockchain-Based Academic Credential Verification
-            </p>
-          </div>
-
-          {error && (
-            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-center gap-2.5 font-medium">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <Input
-              label="Email Address"
-              type="email"
-              icon={Mail}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@university.edu"
-              required
-            />
-
-            <div className="space-y-1">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-700">Password</span>
-                <Link to="/forgot-password" className="text-[11px] text-indigo-600 hover:underline font-semibold">
-                  Forgot Password?
-                </Link>
+            <div className="relative grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur">
+                <Building2 className="h-5 w-5 text-blue-100" aria-hidden="true" />
+                <p className="mt-3 text-sm font-semibold">Institution workspace</p>
+                <p className="mt-1 text-xs leading-5 text-blue-100">Manage academic records and certificate issuance.</p>
               </div>
-              <Input
-                type="password"
-                icon={Lock}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                required
-              />
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur">
+                <GraduationCap className="h-5 w-5 text-blue-100" aria-hidden="true" />
+                <p className="mt-3 text-sm font-semibold">Student access</p>
+                <p className="mt-1 text-xs leading-5 text-blue-100">View certificates linked to your account.</p>
+              </div>
             </div>
+          </section>
 
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              isLoading={loading}
-              icon={ArrowRight}
-              iconPosition="right"
-              className="w-full mt-2"
-            >
-              Sign In to Account
-            </Button>
-          </form>
+          <section className="flex items-center justify-center p-6 sm:p-10 lg:p-12">
+            <div className="w-full max-w-md space-y-7">
+              <div className="text-center lg:text-left">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 lg:mx-0">
+                  <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <h2 className="mt-5 text-2xl font-bold tracking-tight text-slate-950">Welcome back</h2>
+                <p className="mt-2 text-sm text-slate-600">Sign in to continue to your BlockCert workspace.</p>
+              </div>
 
-          <div className="pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
-            Don't have an account yet?{' '}
-            <Link to="/register" className="text-indigo-600 hover:underline font-bold">
-              Register Account
-            </Link>
-          </div>
+              {sessionExpired && (
+                <div role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs font-medium text-amber-900">
+                  Your session expired. Sign in again to continue.
+                </div>
+              )}
+
+              {error && (
+                <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs font-medium text-rose-800">
+                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <Input
+                  label="Email address"
+                  type="email"
+                  icon={Mail}
+                  autoComplete="username"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@university.edu"
+                  required
+                />
+
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <label htmlFor="password" className="font-semibold text-slate-700">Password</label>
+                    <Link to="/forgot-password" className="font-semibold text-blue-700 hover:text-blue-800 hover:underline">Forgot password?</Link>
+                  </div>
+                  <Input
+                    id="password"
+                    type="password"
+                    icon={Lock}
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    required
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  isLoading={loading}
+                  icon={ArrowRight}
+                  iconPosition="right"
+                  className="mt-1 w-full"
+                >
+                  Sign in
+                </Button>
+              </form>
+
+              <div className="border-t border-slate-100 pt-5 text-center text-xs text-slate-500 lg:text-left">
+                New to BlockCert?{' '}
+                <Link to="/register" className="font-bold text-blue-700 hover:text-blue-800 hover:underline">Create an account <ArrowUpRight className="inline h-3 w-3" aria-hidden="true" /></Link>
+              </div>
+            </div>
+        </section>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

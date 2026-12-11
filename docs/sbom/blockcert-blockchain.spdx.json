@@ -1,0 +1,3841 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "blockcert-blockchain@1.0.0",
+  "documentNamespace": "http://spdx.org/spdxdocs/blockcert-blockchain-1.0.0-0dd5285e-7aaa-4f98-8f50-f0a14606daa2",
+  "creationInfo": {
+    "created": "2026-12-10T12:46:33.700Z",
+    "creators": [
+      "Tool: npm/cli-11.13.0"
+    ]
+  },
+  "documentDescribes": [
+    "SPDXRef-Package-blockcert-blockchain-1.0.0"
+  ],
+  "packages": [
+    {
+      "name": "blockcert-blockchain",
+      "SPDXID": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "versionInfo": "1.0.0",
+      "packageFileName": "",
+      "description": "Smart contract suite for BlockCert",
+      "primaryPackagePurpose": "LIBRARY",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/blockcert-blockchain@1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "@adraffy/ens-normalize",
+      "SPDXID": "SPDXRef-Package-adraffy.ens-normalize-1.11.1",
+      "versionInfo": "1.11.1",
+      "packageFileName": "node_modules/@adraffy/ens-normalize",
+      "downloadLocation": "https://registry.npmjs.org/@adraffy/ens-normalize/-/ens-normalize-1.11.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40adraffy/ens-normalize@1.11.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "9e1081577aae1207acb9fedceca61fa5eaea492d784fc6d8baf27c3dc2c9a7ace7919a4573402e5b8a81b6bf1e295c8f3deffc452afbb2094258f53979ac7029"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/aix-ppc64",
+      "SPDXID": "SPDXRef-Package-esbuild.aix-ppc64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/aix-ppc64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/aix-ppc64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "5c4c5c3be76f2cabd5b4d4e26d24c17a3d4d0806da1a15a7f56c3564fc7cd2ab1a8613c57bff238163f421c84d7b41771f0914ee7f1e8e11fc6e3a27aa1b7c99"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/android-arm",
+      "SPDXID": "SPDXRef-Package-esbuild.android-arm-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/android-arm",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/android-arm@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "9175e888f55519072721818e79aa2fc0e511a678830694aae00d37aa443e04c42ab461ba1d86a9df19def42d4ed72a384d1deac65097e48aaa997e9f168d8baa"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/android-arm64",
+      "SPDXID": "SPDXRef-Package-esbuild.android-arm64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/android-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/android-arm64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "e587ca79e23ca967c16485febb6c590b76656f73acfe02d2dac6c428cf88e1939cb169874b658bcac09c4190c0151b250d45393a2ab8e207fa3d8375bc6c06e4"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/android-x64",
+      "SPDXID": "SPDXRef-Package-esbuild.android-x64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/android-x64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/android-x64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "3b7f3b8ad7bb4b353209ccb72505f83f86cbb4403b6cb2e4c7e7acbdee491e7c987cd4f1715a57668f6385d07495328de38833b442d3754ee74bc36bd7a16cd5"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/darwin-arm64",
+      "SPDXID": "SPDXRef-Package-esbuild.darwin-arm64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/darwin-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/darwin-arm64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "9f82aa90e42badac4725c82333546fc1b8a07d028828956933bc69f8ab318b2512ad17485e7b7bdd586b3c0c747d5e388607e62152a3c4c37d275b798f249593"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/darwin-x64",
+      "SPDXID": "SPDXRef-Package-esbuild.darwin-x64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/darwin-x64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/darwin-x64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "baaeacb885983f7eeacc675d04a3f0e501103e2e8788b1ac3bb5269297f2698350dc3fab37ac3a59fc07fa7baa7065d6bdac06c31384ae83b86069c587de5acf"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/freebsd-arm64",
+      "SPDXID": "SPDXRef-Package-esbuild.freebsd-arm64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/freebsd-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/freebsd-arm64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "9fe234053491228cbe77a44f2a7115c2a979530049a25cadbd8e2600e204268aca96a80f208f22c7ab25555adf6794e78fb825219be5a3295b07f1093cc5845f"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/freebsd-x64",
+      "SPDXID": "SPDXRef-Package-esbuild.freebsd-x64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/freebsd-x64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/freebsd-x64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "efc5c94c992f3ecd24cf6c3ad77d353c98d797883bab726a898319fccff2548ef710706b0914e0921bbda2a1bbbcfaaaf9aff269d116f1a0fe6a02a5939c6b9a"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-arm",
+      "SPDXID": "SPDXRef-Package-esbuild.linux-arm-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/linux-arm",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/linux-arm@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "5e50e7bb6ab9ca8a9e9acfb16b2eb0480720f430c3ecaf512ca64404e3199b7724369241bce5f6d2d49f6f2f0a7ebae120d0f2bfd57661564a63f4a9a06248f3"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-arm64",
+      "SPDXID": "SPDXRef-Package-esbuild.linux-arm64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/linux-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/linux-arm64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "a56e000b43f78adf1cedda3d315338a79d45cc7cdd33f4d9adeaeeae045c1c9d964dad55435088ab5f319dc7e9049c38a23922659aca5b6c8805604ff768fa52"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-ia32",
+      "SPDXID": "SPDXRef-Package-esbuild.linux-ia32-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/linux-ia32",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/linux-ia32@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "0986e78fbf07b08780f8386050a80509fbcdb131c584c32b8a752b319a435c95ca37c4f75d589367ffb0b47795c44598f1ec12cd314dfa74664b03b6b5968b51"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-loong64",
+      "SPDXID": "SPDXRef-Package-esbuild.linux-loong64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/linux-loong64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/linux-loong64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "6eec2477c9eca61e11f9a8d1bf0d2a3391e36bf4d7428c37a6dcd63b611b1bf72a70890796846b76506d425b21c98193345bdf91f279b693cb5646380edb0f7d"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-mips64el",
+      "SPDXID": "SPDXRef-Package-esbuild.linux-mips64el-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/linux-mips64el",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/linux-mips64el@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "655ca46c3ca4ef9d7d57088d6fd2dc8fd9bc5cceafe55f6e28fbeb10c92411e7557b07fed22b6485a869e070e98044578702d1a56172a6c19b1bf27cb3442324"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-ppc64",
+      "SPDXID": "SPDXRef-Package-esbuild.linux-ppc64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/linux-ppc64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/linux-ppc64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "0805e5f83b5df5452e25df2928a77087a30b9b7314322a8c3e6859ded4d25cfa9fc90def0e5e91e6165d67f918a232b8a1f5ed75f4afd6d16af17cd6c7785e35"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-riscv64",
+      "SPDXID": "SPDXRef-Package-esbuild.linux-riscv64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/linux-riscv64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/linux-riscv64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "19e5c27a3e0842d53507e4250d5f16fd146f6f32373bf4adb2cfbf6c25efe25665b3958646dbb66bedc9900de2e2a21494c5e970779b5a917c024261013a30b8"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-s390x",
+      "SPDXID": "SPDXRef-Package-esbuild.linux-s390x-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/linux-s390x",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/linux-s390x@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "dc7d707936193f1b7f58e841caccd06726d2f70e652b3527d450ccb2010285b1d64301d841045f071802719bcf8631df2b22632227afbcc98451ac09add63d0e"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "SPDXID": "SPDXRef-Package-esbuild.linux-x64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/linux-x64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/linux-x64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "e314d9af5154992a105b85c85a68addedcd0ad44d933e3773f45d5f3144e298179d177c8ef178ef74fb56d9bcdc3122e7d0f610d0551247e588603d517c03f1d"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/netbsd-arm64",
+      "SPDXID": "SPDXRef-Package-esbuild.netbsd-arm64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/netbsd-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/netbsd-arm64/-/netbsd-arm64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/netbsd-arm64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "b120134633de0c1837a5d807a107e8601a1bd752a4d4519af65ba2e51207642a029096bd40a96f977fef2b3daeb02998623b3bca6251ff6367b2a7be1e3b799f"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/netbsd-x64",
+      "SPDXID": "SPDXRef-Package-esbuild.netbsd-x64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/netbsd-x64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/netbsd-x64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "96a9f3095fa633480800368a8a188283a89f81f5362f7879137deb35004dd58e0c6951a7cebcb39afbdfed41f1a6ba50744f21a6a2e8949f5197e4a42110e9cb"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/openbsd-arm64",
+      "SPDXID": "SPDXRef-Package-esbuild.openbsd-arm64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/openbsd-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/openbsd-arm64/-/openbsd-arm64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/openbsd-arm64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "00bdaa2482c7ee5363ac3982403bddc4c7c0508bfc28c3593afaf0010f22f3ffe7b4bf457e584ec8c27c39948c05bf3f0165dedffe6fe52db4cb7cc2a1958aa1"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/openbsd-x64",
+      "SPDXID": "SPDXRef-Package-esbuild.openbsd-x64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/openbsd-x64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/openbsd-x64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "42d8ae3f2b5c851c82e2bc142a17b125d40abc3b99ea15a5a22de282a3d03542424b5feff4488edd44ce5d1e80dc5a0ca387e700a6d625da9a23084ece1f2a13"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/openharmony-arm64",
+      "SPDXID": "SPDXRef-Package-esbuild.openharmony-arm64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/openharmony-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/openharmony-arm64/-/openharmony-arm64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/openharmony-arm64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "5a48580e6a538cbbc6952700d6bc234549a197893ca174777086eda969842e053f7457871e51259710ef75670d255f6b6f309ec41e6fcfc82d35ec162e0093ed"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/sunos-x64",
+      "SPDXID": "SPDXRef-Package-esbuild.sunos-x64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/sunos-x64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/sunos-x64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "18f3129133ad327bf653617c8317b8228eaa995b3e60aca9f37d84b6aab1af48459e0997437af3c32b5e966dc6227ed3e15be245495fdec3a004e89376f69fee"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/win32-arm64",
+      "SPDXID": "SPDXRef-Package-esbuild.win32-arm64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/win32-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/win32-arm64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "3c886112413db8f06579106b404269527ecc06789b6736c6cd858f998df1f98a1583ff79cdb8c1e02c4f3ce43c979b5860ce2631a0ad845f3fd4321f05043259"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/win32-ia32",
+      "SPDXID": "SPDXRef-Package-esbuild.win32-ia32-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/win32-ia32",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/win32-ia32@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "62625b7d396f53b49d9fd041fb83d1112e2807aa71812dfb30038d8fe841aff7295d2d5a04f297c4d9c36eef900963e3d28f5d832c5eabbf60e9ce4ff0a7ae60"
+        }
+      ]
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "SPDXID": "SPDXRef-Package-esbuild.win32-x64-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/@esbuild/win32-x64",
+      "downloadLocation": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40esbuild/win32-x64@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "e5e6e9c6bde758cceb2ffae7508ef9e4992e79ed1b1cbfc6ab459317d96f729bfbdf0029e5ebbc31f0548162bd6e15af6638fbc97f1eb5fffcb48f0d7b2ebde6"
+        }
+      ]
+    },
+    {
+      "name": "@isaacs/nonrecursive-glob-match",
+      "SPDXID": "SPDXRef-Package-isaacs.nonrecursive-glob-match-1.1.0",
+      "versionInfo": "1.1.0",
+      "packageFileName": "node_modules/@isaacs/nonrecursive-glob-match",
+      "downloadLocation": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "BlueOak-1.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "18f9bf0dbbe4e512e68519f15c86bb9d3a4ad31b65e04d308f432c96cb8d889d45211394fb6fbd960502fdd805ec4cb84025a17c4b20c6294c44c09d1cf7c37f"
+        }
+      ]
+    },
+    {
+      "name": "@noble/curves",
+      "SPDXID": "SPDXRef-Package-noble.curves-1.9.0",
+      "versionInfo": "1.9.0",
+      "packageFileName": "node_modules/@noble/curves",
+      "downloadLocation": "https://registry.npmjs.org/@noble/curves/-/curves-1.9.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40noble/curves@1.9.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "ed80e55e234c74ed5865e1fab7f92fa291c76c8673971ac257d58ba8263a4217173a85e2342303a89220959f588f1e7ec3b0f3df44c84c5ae54e39d183bb0a12"
+        }
+      ]
+    },
+    {
+      "name": "@noble/hashes",
+      "SPDXID": "SPDXRef-Package-noble.hashes-1.8.0",
+      "versionInfo": "1.8.0",
+      "packageFileName": "node_modules/@noble/curves/node_modules/@noble/hashes",
+      "downloadLocation": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.8.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40noble/hashes@1.8.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "8c2b3d95d77b370ce98170c87fa3f7f8dac787dfec0fa0907711f28d023e87feab0cda3cf32a41c71cf8e540ee647cfdaf7b4dcfb37f5489d256855db57108e0"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/edr",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.edr-0.27.2",
+      "versionInfo": "0.27.2",
+      "packageFileName": "node_modules/@nomicfoundation/edr",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/edr/-/edr-0.27.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/edr@0.27.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "a57d81ace64d9a779d05500d2633450c53c77fd1f9e3d492aadd891cceafb6d3ef0ccebce9063936e22e6cbdd4c15307441c10803f740efe0267fb71bd7b577f"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/edr-darwin-arm64",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.edr-darwin-arm64-0.27.2",
+      "versionInfo": "0.27.2",
+      "packageFileName": "node_modules/@nomicfoundation/edr-darwin-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/edr-darwin-arm64/-/edr-darwin-arm64-0.27.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/edr-darwin-arm64@0.27.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "886a091d553753e5fd95eceda3a6ec885787282cb649d8d1a34d59c87c61cefabdd4ff211793a9219c6d46d5b76e535b167cc0abf0495ee0313670aaa6024b17"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/edr-darwin-x64",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.edr-darwin-x64-0.27.2",
+      "versionInfo": "0.27.2",
+      "packageFileName": "node_modules/@nomicfoundation/edr-darwin-x64",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/edr-darwin-x64/-/edr-darwin-x64-0.27.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/edr-darwin-x64@0.27.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "59663096c7bbf4815d941d8d83335e6d5df7a58203e25f37d1d24eec7bfec74942f3c7014da5019926ee1d00c3ceb16a9adebb508d09f16a613f0975b3e4db08"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/edr-linux-arm64-gnu",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.edr-linux-arm64-gnu-0.27.2",
+      "versionInfo": "0.27.2",
+      "packageFileName": "node_modules/@nomicfoundation/edr-linux-arm64-gnu",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/edr-linux-arm64-gnu/-/edr-linux-arm64-gnu-0.27.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/edr-linux-arm64-gnu@0.27.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "7452b6631619f5ef4ac28150c91f4610c3ff496603b295c2d205eea639440feb57524d8c8fce2fc3ea5512b1d8247667461c4fbc5a3ce45797b179538afb8a21"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/edr-linux-arm64-musl",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.edr-linux-arm64-musl-0.27.2",
+      "versionInfo": "0.27.2",
+      "packageFileName": "node_modules/@nomicfoundation/edr-linux-arm64-musl",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/edr-linux-arm64-musl/-/edr-linux-arm64-musl-0.27.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/edr-linux-arm64-musl@0.27.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "17f9450e3d69339f16b85e98d5e6f69173e8e97fd277bb348677d58b21db024d290d4545f7e5e6104d53d664a49f6dbbf06c131fc14bb4f4de452e8e54342cd5"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/edr-linux-x64-gnu",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.edr-linux-x64-gnu-0.27.2",
+      "versionInfo": "0.27.2",
+      "packageFileName": "node_modules/@nomicfoundation/edr-linux-x64-gnu",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/edr-linux-x64-gnu/-/edr-linux-x64-gnu-0.27.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/edr-linux-x64-gnu@0.27.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "8baa6911c6ea0e9deac6bdb398eb36e69247dd1885f80ff2a8413edad931cc567b2dfd3e5169336cfa59fc9e8f81062b8437ecb861aa9e202e73443ee27f5661"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/edr-linux-x64-musl",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.edr-linux-x64-musl-0.27.2",
+      "versionInfo": "0.27.2",
+      "packageFileName": "node_modules/@nomicfoundation/edr-linux-x64-musl",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/edr-linux-x64-musl/-/edr-linux-x64-musl-0.27.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/edr-linux-x64-musl@0.27.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "3d624250dec32a1fe203c2d3046670117962a830fc81ed921b46ae03e70811ce2ae80069ae638d1e5466a70f35ac52a4c1cc517ac36cc3050edc826913be1d7d"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/edr-win32-x64-msvc",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.edr-win32-x64-msvc-0.27.2",
+      "versionInfo": "0.27.2",
+      "packageFileName": "node_modules/@nomicfoundation/edr-win32-x64-msvc",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/edr-win32-x64-msvc/-/edr-win32-x64-msvc-0.27.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/edr-win32-x64-msvc@0.27.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "2c2e811cfb51abdddc9db13ef73ee1afb24f1861fc6271125f6b0308c1ad3eda70a4bd3ed0af6a632e1cceea513758fa1d2aea2688fe54bae18c22edd8b6ea1a"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/hardhat-errors",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.hardhat-errors-3.2.0",
+      "versionInfo": "3.2.0",
+      "packageFileName": "node_modules/@nomicfoundation/hardhat-errors",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/hardhat-errors/-/hardhat-errors-3.2.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/hardhat-errors@3.2.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "3648ea76609451d34ae13aea5b747e4e3e79547ba52a070395cded374984da6a4e35321fc0534cc09433113a99795a792030bf43df8b773cd9141182ecc0129e"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/hardhat-ethers",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "versionInfo": "4.2.3",
+      "packageFileName": "node_modules/@nomicfoundation/hardhat-ethers",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/hardhat-ethers/-/hardhat-ethers-4.2.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/hardhat-ethers@4.2.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "35006b606f7a6a57a0e2a916dfb8518ec3053ca5e71bc955e622e6783cc1451eddd46d5ef417b6b231d62ada4af40c84402b1bfc5207a1517feb012e3666a085"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/hardhat-ethers-chai-matchers",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "versionInfo": "3.0.14",
+      "packageFileName": "node_modules/@nomicfoundation/hardhat-ethers-chai-matchers",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/hardhat-ethers-chai-matchers/-/hardhat-ethers-chai-matchers-3.0.14.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/hardhat-ethers-chai-matchers@3.0.14"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "b24bccb0a0f60c1d9041fdc6bc7c45e7f53d38cd40cf6f64dadd2ae6aae3fe9381a2d3be64de6412ae91da08ae5dbd5baf25e1a9f76dc29794c8740d93aef280"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/hardhat-mocha",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.hardhat-mocha-4.0.2",
+      "versionInfo": "4.0.2",
+      "packageFileName": "node_modules/@nomicfoundation/hardhat-mocha",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/hardhat-mocha/-/hardhat-mocha-4.0.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/hardhat-mocha@4.0.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "a5baa4637cdc13730645431b9b3ad16a7c48651a58e5cecccc2c59caf21ebb137cab65f2c52bdc72a89ff1aeb82712cd66ec105afc0b7984429b6209b4bb0bee"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/hardhat-utils",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "versionInfo": "5.4.0",
+      "packageFileName": "node_modules/@nomicfoundation/hardhat-utils",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/hardhat-utils/-/hardhat-utils-5.4.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/hardhat-utils@5.4.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "61d07455b850db5c6a1d77abadfeaa51cc09c7a38964814a1d932125162bc6647841fa846b1c2672bd4ff78ffb337d6ac4db230d2f028a25d18c953f94d26980"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/hardhat-vendored",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.hardhat-vendored-3.0.4",
+      "versionInfo": "3.0.4",
+      "packageFileName": "node_modules/@nomicfoundation/hardhat-vendored",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/hardhat-vendored/-/hardhat-vendored-3.0.4.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/hardhat-vendored@3.0.4"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "44ef0eb63d45bd1bf12665f3931875bd3c0affe72a4953d82ea63a46b5a49b31c411cc67030005b0161d5bbc724c4c96fe955b49235dda0b376a819d1996a834"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/hardhat-zod-utils",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.hardhat-zod-utils-3.0.9",
+      "versionInfo": "3.0.9",
+      "packageFileName": "node_modules/@nomicfoundation/hardhat-zod-utils",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/hardhat-zod-utils/-/hardhat-zod-utils-3.0.9.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/hardhat-zod-utils@3.0.9"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "2929535b1ea6bce1abd3a695b3744aa0d13e51576412c2ea30da5a939020fba66a92506cf9238f25e2e38f2b9772778191fed1c296bca9075348a0c9c770edf9"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/solidity-analyzer",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.solidity-analyzer-0.1.2",
+      "versionInfo": "0.1.2",
+      "packageFileName": "node_modules/@nomicfoundation/solidity-analyzer",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer/-/solidity-analyzer-0.1.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/solidity-analyzer@0.1.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "ab89f7dbf14d288850df34061b0e42bcf17a193bc30a963021fedb118fdd65365b81f0ec1f28c9c144715097f7550bae263f9f0c8165e3e2a40556f0e047fa8c"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/solidity-analyzer-darwin-arm64",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.solidity-analyzer-darwin-arm64-0.1.2",
+      "versionInfo": "0.1.2",
+      "packageFileName": "node_modules/@nomicfoundation/solidity-analyzer-darwin-arm64",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-darwin-arm64/-/solidity-analyzer-darwin-arm64-0.1.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/solidity-analyzer-darwin-arm64@0.1.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "25aa9c58f0d910d0af9befa51451a3ac377c9b1b5ff82b4b7763225ef30d4c10f7ddd0a89ed4d9f535844f0345c20ec94c94f943d1c479c1fb140f874d2b0853"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/solidity-analyzer-darwin-x64",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.solidity-analyzer-darwin-x64-0.1.2",
+      "versionInfo": "0.1.2",
+      "packageFileName": "node_modules/@nomicfoundation/solidity-analyzer-darwin-x64",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-darwin-x64/-/solidity-analyzer-darwin-x64-0.1.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/solidity-analyzer-darwin-x64@0.1.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "7d9366573b6b4970b4ddef5138d053f828a4b12798731235c25ceacabd0bee1b1094ad5fcd5f9fd3883626d43573f15eef8670755e9a40175de94c25d74e76b3"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/solidity-analyzer-linux-arm64-gnu",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.solidity-analyzer-linux-arm64-gnu-0.1.2",
+      "versionInfo": "0.1.2",
+      "packageFileName": "node_modules/@nomicfoundation/solidity-analyzer-linux-arm64-gnu",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-arm64-gnu/-/solidity-analyzer-linux-arm64-gnu-0.1.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/solidity-analyzer-linux-arm64-gnu@0.1.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "ddde78a1cfbd65506e07a9dba7cc07ca5938c61d0dd0673e6e4fbfb8969efab5206ce0704127ee1886c066dd70057b394449129b29c419cab1e83bada0ad2d3c"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/solidity-analyzer-linux-arm64-musl",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.solidity-analyzer-linux-arm64-musl-0.1.2",
+      "versionInfo": "0.1.2",
+      "packageFileName": "node_modules/@nomicfoundation/solidity-analyzer-linux-arm64-musl",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-arm64-musl/-/solidity-analyzer-linux-arm64-musl-0.1.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/solidity-analyzer-linux-arm64-musl@0.1.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "88325f476a9fe79be0b20ec1b496bb88f88502c61fd9dd13bffd01faf86d9c8d7afb07d07936cfeed7a8a246c6bc0a34789a3b68b2e6d317d2fc64e4bc722e70"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/solidity-analyzer-linux-x64-gnu",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.solidity-analyzer-linux-x64-gnu-0.1.2",
+      "versionInfo": "0.1.2",
+      "packageFileName": "node_modules/@nomicfoundation/solidity-analyzer-linux-x64-gnu",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-x64-gnu/-/solidity-analyzer-linux-x64-gnu-0.1.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/solidity-analyzer-linux-x64-gnu@0.1.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "f5d947300b79ff67295b2b89f5f40d3945c507fbe04853918358e98d7d4c87d849fcc7d95e50dd1d0f83a450acdf6664e69c5105bd3bc86bd21e4f7f7deccbfa"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/solidity-analyzer-linux-x64-musl",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.solidity-analyzer-linux-x64-musl-0.1.2",
+      "versionInfo": "0.1.2",
+      "packageFileName": "node_modules/@nomicfoundation/solidity-analyzer-linux-x64-musl",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-linux-x64-musl/-/solidity-analyzer-linux-x64-musl-0.1.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/solidity-analyzer-linux-x64-musl@0.1.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "1b3cd579e2686f795fad2943290c366d127cac17fa98461a598fa05b42674c31c8340d2cda03d1e249b944b223d7179964e633e33470f8011e6202d1a81d8d5e"
+        }
+      ]
+    },
+    {
+      "name": "@nomicfoundation/solidity-analyzer-win32-x64-msvc",
+      "SPDXID": "SPDXRef-Package-nomicfoundation.solidity-analyzer-win32-x64-msvc-0.1.2",
+      "versionInfo": "0.1.2",
+      "packageFileName": "node_modules/@nomicfoundation/solidity-analyzer-win32-x64-msvc",
+      "downloadLocation": "https://registry.npmjs.org/@nomicfoundation/solidity-analyzer-win32-x64-msvc/-/solidity-analyzer-win32-x64-msvc-0.1.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40nomicfoundation/solidity-analyzer-win32-x64-msvc@0.1.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "15d8e58b80c27051dbe1982ccf4b842576762bb5443bec39295bfb1e64fb58ed7488e0dd53d72c0b66b3e23ae112c46d891f467ddef81651b4358970d4131dc8"
+        }
+      ]
+    },
+    {
+      "name": "@scure/base",
+      "SPDXID": "SPDXRef-Package-scure.base-1.2.6",
+      "versionInfo": "1.2.6",
+      "packageFileName": "node_modules/@scure/base",
+      "downloadLocation": "https://registry.npmjs.org/@scure/base/-/base-1.2.6.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40scure/base@1.2.6"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "83f9e6e458146bffcc0a3d60574f734c94da33a281007a8b37dd3b61542a7fbcc2e3df8370ee01d6ca38657d3b11fd744f0afa9eea98107f461208055c0e059a"
+        }
+      ]
+    },
+    {
+      "name": "@scure/bip32",
+      "SPDXID": "SPDXRef-Package-scure.bip32-1.7.0",
+      "versionInfo": "1.7.0",
+      "packageFileName": "node_modules/@scure/bip32",
+      "downloadLocation": "https://registry.npmjs.org/@scure/bip32/-/bip32-1.7.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40scure/bip32@1.7.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "1381455ff3777f807cd00296a7974fea8c3e7e50f52d0668ff0f149cb19864eebbe234ba62761e7a9c9c38e92cbfebcb3d2a60377e7080a832fb26df4dbd9233"
+        }
+      ]
+    },
+    {
+      "name": "@noble/hashes",
+      "SPDXID": "SPDXRef-Package-noble.hashes-1.8.2",
+      "versionInfo": "1.8.2",
+      "packageFileName": "node_modules/@scure/bip32/node_modules/@noble/hashes",
+      "downloadLocation": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.8.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40noble/hashes@1.8.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "562915c88c9dcd38258de46fdb84e6ddd0ba3a553357d99acfa58db5780db175ea496b0b8206794a25518e720eb8f22c702c6957ff0fb33bd15b69a9b1580a04"
+        }
+      ]
+    },
+    {
+      "name": "@scure/bip39",
+      "SPDXID": "SPDXRef-Package-scure.bip39-1.6.0",
+      "versionInfo": "1.6.0",
+      "packageFileName": "node_modules/@scure/bip39",
+      "downloadLocation": "https://registry.npmjs.org/@scure/bip39/-/bip39-1.6.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40scure/bip39@1.6.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "fa517405b2e224dc1595ebf878a7a5c355962da88a5f0eec4a5f13e85bc195691d5fef78686278a3c5e351d9728530a377c73e077293dc97d2f0fd1b2d1354e8"
+        }
+      ]
+    },
+    {
+      "name": "@sentry/core",
+      "SPDXID": "SPDXRef-Package-sentry.core-9.47.2",
+      "versionInfo": "9.47.2",
+      "packageFileName": "node_modules/@sentry/core",
+      "downloadLocation": "https://registry.npmjs.org/@sentry/core/-/core-9.47.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40sentry/core@9.47.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "59810fd991e44d030fec68397ebceb432d78ef94e72b942ff3082f1e24e535ead868404236901e5a3525b5381f090f076efd62ab88a771aecaaa69b2bfd80b9d"
+        }
+      ]
+    },
+    {
+      "name": "@streamparser/json",
+      "SPDXID": "SPDXRef-Package-streamparser.json-0.0.26",
+      "versionInfo": "0.0.26",
+      "packageFileName": "node_modules/@streamparser/json",
+      "downloadLocation": "https://registry.npmjs.org/@streamparser/json/-/json-0.0.26.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40streamparser/json@0.0.26"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "e3ae7decb34523e3057549f35f64095b099d4d176ad17543faf54d253b4657322b9c2ba11bda45a35380cdb341a9c8bc509824fd7e4a259e8b715fb2ecf4ee0d"
+        }
+      ]
+    },
+    {
+      "name": "@streamparser/json-node",
+      "SPDXID": "SPDXRef-Package-streamparser.json-node-0.0.26",
+      "versionInfo": "0.0.26",
+      "packageFileName": "node_modules/@streamparser/json-node",
+      "downloadLocation": "https://registry.npmjs.org/@streamparser/json-node/-/json-node-0.0.26.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40streamparser/json-node@0.0.26"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "f4ec47de8c882dbc621f135f86f7d5a725a06a22c3c6b7962e4eadeb1752671265cca7225d178c37ac38e3afa5bbe720769271265c0da327c12cfb53ac250980"
+        }
+      ]
+    },
+    {
+      "name": "@types/chai",
+      "SPDXID": "SPDXRef-Package-types.chai-5.2.3",
+      "versionInfo": "5.2.3",
+      "packageFileName": "node_modules/@types/chai",
+      "downloadLocation": "https://registry.npmjs.org/@types/chai/-/chai-5.2.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40types/chai@5.2.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "330e79f28780f5f15bbfae7fcb8987b570ecf5b3e714c6402ff8f174f154a4e1c72175fdd667201076d2e4b6a1afea7064547c03b19095e456788e9c1850b650"
+        }
+      ]
+    },
+    {
+      "name": "@types/chai-as-promised",
+      "SPDXID": "SPDXRef-Package-types.chai-as-promised-8.0.2",
+      "versionInfo": "8.0.2",
+      "packageFileName": "node_modules/@types/chai-as-promised",
+      "downloadLocation": "https://registry.npmjs.org/@types/chai-as-promised/-/chai-as-promised-8.0.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40types/chai-as-promised@8.0.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "99e435c03af52b9291092bc6da55fb9fbff9c1fef405ea6d4cab2dd1ac46be737acea695a51a9e82821bba08803d2a8e5bd2bd68bf200d5ae6edad8b5ceb67d9"
+        }
+      ]
+    },
+    {
+      "name": "@types/deep-eql",
+      "SPDXID": "SPDXRef-Package-types.deep-eql-4.0.2",
+      "versionInfo": "4.0.2",
+      "packageFileName": "node_modules/@types/deep-eql",
+      "downloadLocation": "https://registry.npmjs.org/@types/deep-eql/-/deep-eql-4.0.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40types/deep-eql@4.0.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "73d87d75554c8a030f7386f04ef0b9771aada8967040f78fb168cf96948e9e88dba2bea91aa764e78d657c0ec0a8542be6907505176ad23b98f5d6fcd41c3217"
+        }
+      ]
+    },
+    {
+      "name": "@types/node",
+      "SPDXID": "SPDXRef-Package-types.node-22.7.5",
+      "versionInfo": "22.7.5",
+      "packageFileName": "node_modules/@types/node",
+      "downloadLocation": "https://registry.npmjs.org/@types/node/-/node-22.7.5.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40types/node@22.7.5"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "8cc2fbb36340ccc59cfff4122756b7a6ba64efc70e3dc846bd726c0b70ba47a3d2328a28cedbd1550133f3d826053058d523cc6aaa39b5e078b8d1cf75eb5285"
+        }
+      ]
+    },
+    {
+      "name": "adm-zip",
+      "SPDXID": "SPDXRef-Package-adm-zip-0.6.1",
+      "versionInfo": "0.6.1",
+      "packageFileName": "node_modules/adm-zip",
+      "downloadLocation": "https://registry.npmjs.org/adm-zip/-/adm-zip-0.6.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/adm-zip@0.6.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "5f0ae36bc9f1f5ee68d8dd66cb80ec28278aa5dae7002cabd70b5b3f1043806ccaccac84f6446d04503c99695d23e455943ec205935663fc10dbec9dc0e47a91"
+        }
+      ]
+    },
+    {
+      "name": "aes-js",
+      "SPDXID": "SPDXRef-Package-aes-js-4.0.0-beta.5",
+      "versionInfo": "4.0.0-beta.5",
+      "packageFileName": "node_modules/aes-js",
+      "downloadLocation": "https://registry.npmjs.org/aes-js/-/aes-js-4.0.0-beta.5.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/aes-js@4.0.0-beta.5"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "1bdeb916a6a5b0dcab3ea80418e37b9c8c757bf39510d4a0884233c82eb785a50cbaf367c088088ccb39da195308a864067cbb0363913657d8f59bbe8e61a4d5"
+        }
+      ]
+    },
+    {
+      "name": "ansi-colors",
+      "SPDXID": "SPDXRef-Package-ansi-colors-4.1.3",
+      "versionInfo": "4.1.3",
+      "packageFileName": "node_modules/ansi-colors",
+      "downloadLocation": "https://registry.npmjs.org/ansi-colors/-/ansi-colors-4.1.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/ansi-colors@4.1.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "ffac3f0b6d4f9b503b6998ad948e4d8bfd89e8515037c8b50afcf79070010006f0f77bff365bca7553aacfb0825b3ff78affc9a6545210467cdd720e375e68bf"
+        }
+      ]
+    },
+    {
+      "name": "ansi-regex",
+      "SPDXID": "SPDXRef-Package-ansi-regex-5.0.1",
+      "versionInfo": "5.0.1",
+      "packageFileName": "node_modules/ansi-regex",
+      "downloadLocation": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/ansi-regex@5.0.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "aae2505e54d25062f62c7f52517a3c570b18e2ca1a9e1828e8b3529bce04d4b05c13cb373b4c29762473c91f73fd9649325316bf7eea38e6fda5d26531410a15"
+        }
+      ]
+    },
+    {
+      "name": "argparse",
+      "SPDXID": "SPDXRef-Package-argparse-3.0.4",
+      "versionInfo": "3.0.4",
+      "packageFileName": "node_modules/argparse",
+      "downloadLocation": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "PSF-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/argparse@3.0.4"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "7f058add9ab6da5e172498f1e667011c68a4224fa126a3bedf674f9b426eafbfabb46e71d6c70e8d27dd4fd64a7961cfa6cc9afe5d071cae2d0c8981913aedbc"
+        }
+      ]
+    },
+    {
+      "name": "assertion-error",
+      "SPDXID": "SPDXRef-Package-assertion-error-2.0.1",
+      "versionInfo": "2.0.1",
+      "packageFileName": "node_modules/assertion-error",
+      "downloadLocation": "https://registry.npmjs.org/assertion-error/-/assertion-error-2.0.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/assertion-error@2.0.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "2338bc45071f7ea09e3558058a02a58b5b2c92521ba479c261ce809275c662807a82b26ac9e6f2ee3bf5d895108264c09c80e76dc935bb192c4f87733773d604"
+        }
+      ]
+    },
+    {
+      "name": "balanced-match",
+      "SPDXID": "SPDXRef-Package-balanced-match-4.0.4",
+      "versionInfo": "4.0.4",
+      "packageFileName": "node_modules/balanced-match",
+      "downloadLocation": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/balanced-match@4.0.4"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "04bae011c453c17da8ea01b118e08dc8cbc64a9df96287ee633c3d87520c4d198aaadb40659554ebb6dd6fd3ebdaf50703cfa3de2dad25f8cee82ebee26c864c"
+        }
+      ]
+    },
+    {
+      "name": "brace-expansion",
+      "SPDXID": "SPDXRef-Package-brace-expansion-5.1.4",
+      "versionInfo": "5.1.4",
+      "packageFileName": "node_modules/brace-expansion",
+      "downloadLocation": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.4.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/brace-expansion@5.1.4"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "ebbc5b0661ec2d4c9bc14b15dc66a4cc3abf21c684edb770aa3dc155ab1fe3b464c6d8474bc8d65130d5c9da0e0c68885096ec82a0e5208f5200803cdd895f1d"
+        }
+      ]
+    },
+    {
+      "name": "browser-stdout",
+      "SPDXID": "SPDXRef-Package-browser-stdout-1.3.1",
+      "versionInfo": "1.3.1",
+      "packageFileName": "node_modules/browser-stdout",
+      "downloadLocation": "https://registry.npmjs.org/browser-stdout/-/browser-stdout-1.3.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "ISC",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/browser-stdout@1.3.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "aa1015235f80bf65fba9e94e7c0218c1738da2877a5e5644fdf5da052996fd3e52ccb0260a0ce2f9e89613b7d4bdb1da78d0501f5dd47ed8e95f1b1f2e432983"
+        }
+      ]
+    },
+    {
+      "name": "chai",
+      "SPDXID": "SPDXRef-Package-chai-6.3.0",
+      "versionInfo": "6.3.0",
+      "packageFileName": "node_modules/chai",
+      "downloadLocation": "https://registry.npmjs.org/chai/-/chai-6.3.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/chai@6.3.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "5d602dc09e8e1cefad8f410a0acd18d946a69f23b1b1e65696d538c76536c21f20e008a0763c2fb548ef2cfdadaa403f6afc4712dcf135aa86abf6063707242a"
+        }
+      ]
+    },
+    {
+      "name": "chai-as-promised",
+      "SPDXID": "SPDXRef-Package-chai-as-promised-8.0.2",
+      "versionInfo": "8.0.2",
+      "packageFileName": "node_modules/chai-as-promised",
+      "downloadLocation": "https://registry.npmjs.org/chai-as-promised/-/chai-as-promised-8.0.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/chai-as-promised@8.0.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "d4669d2feb042552f30e371ac0f3389237e72fea7ff6faf18845289e8c0a380cef560d0f8b125476db83cdd90379084adf37ce13be86a86919210eff01d72bab"
+        }
+      ]
+    },
+    {
+      "name": "check-error",
+      "SPDXID": "SPDXRef-Package-check-error-2.1.3",
+      "versionInfo": "2.1.3",
+      "packageFileName": "node_modules/check-error",
+      "downloadLocation": "https://registry.npmjs.org/check-error/-/check-error-2.1.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/check-error@2.1.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "3c025d0c9baca319f09b55705b4ed55b050dd6c97bb26982dce2a082f9dd24569dc710d1c852415ff8209eefca138910001edadc3a7c7ff6170b5165529ad698"
+        }
+      ]
+    },
+    {
+      "name": "chokidar",
+      "SPDXID": "SPDXRef-Package-chokidar-5.0.0",
+      "versionInfo": "5.0.0",
+      "packageFileName": "node_modules/chokidar",
+      "downloadLocation": "https://registry.npmjs.org/chokidar/-/chokidar-5.0.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/chokidar@5.0.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "4d0326737c3ee40c63a4bf22222c1e6c5ef77510c5e1f04889e02a1a7f5118259a115c10e856f67067b7d589ecd11448ce28b982827563bc5b330a354f132997"
+        }
+      ]
+    },
+    {
+      "name": "debug",
+      "SPDXID": "SPDXRef-Package-debug-4.4.3",
+      "versionInfo": "4.4.3",
+      "packageFileName": "node_modules/debug",
+      "downloadLocation": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/debug@4.4.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "446c305a7c10be455f6af295b76d8518bc3ec5849dcc04709b4aeee83853540dee994e6165cdbc57790ee2cb6062bcab4e52e9baf808f468a28e5b408cd6dca8"
+        }
+      ]
+    },
+    {
+      "name": "deep-eql",
+      "SPDXID": "SPDXRef-Package-deep-eql-5.0.2",
+      "versionInfo": "5.0.2",
+      "packageFileName": "node_modules/deep-eql",
+      "downloadLocation": "https://registry.npmjs.org/deep-eql/-/deep-eql-5.0.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/deep-eql@5.0.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "87993fe54e74209245a737cbea73bd8da6ae99f8cefdfd8d8cafe8601d838f39b8a7d2fedd3f6a5a966a6768406cb3eeb98abdc2b534f164320532f919b3e4e5"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "SPDXID": "SPDXRef-Package-diff-9.0.0",
+      "versionInfo": "9.0.0",
+      "packageFileName": "node_modules/diff",
+      "downloadLocation": "https://registry.npmjs.org/diff/-/diff-9.0.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/diff@9.0.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "b2fb5c7694bc0a0272a808c44085dd6f73a3845555623cc600f3bc5860a645bae697ae123f0fe3243e06a04f7c691eebdb90345dc82b2b7174db2c3d47fbe143"
+        }
+      ]
+    },
+    {
+      "name": "dotenv",
+      "SPDXID": "SPDXRef-Package-dotenv-16.6.1",
+      "versionInfo": "16.6.1",
+      "packageFileName": "node_modules/dotenv",
+      "downloadLocation": "https://registry.npmjs.org/dotenv/-/dotenv-16.6.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "BSD-2-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/dotenv@16.6.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "b81ab87a05874dc4eddf76bbdafa521b4cf71e73ee225e8da98713aca120d9ace81329768695b4cea971cacab6a4af47943207c87c9a91e61a627480c1df1ba3"
+        }
+      ]
+    },
+    {
+      "name": "enquirer",
+      "SPDXID": "SPDXRef-Package-enquirer-2.4.1",
+      "versionInfo": "2.4.1",
+      "packageFileName": "node_modules/enquirer",
+      "downloadLocation": "https://registry.npmjs.org/enquirer/-/enquirer-2.4.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/enquirer@2.4.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "ad1a8983fea0779dfc547bd1dcf4ab75105bff5572d987f31eacef6e11884290d12886b816057fe786f9435c584b138ec0abe35f0792dba13443e9c0330a76a5"
+        }
+      ]
+    },
+    {
+      "name": "env-paths",
+      "SPDXID": "SPDXRef-Package-env-paths-4.0.0",
+      "versionInfo": "4.0.0",
+      "packageFileName": "node_modules/env-paths",
+      "downloadLocation": "https://registry.npmjs.org/env-paths/-/env-paths-4.0.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/env-paths@4.0.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "a713fc78bd92c30693462fca1d8c0b6178a70ecee02f78f115c0589847587d99995db6950ef769a5dd17054f2a573d37ac37ca64c5e0d6898709bb098d9accb3"
+        }
+      ]
+    },
+    {
+      "name": "esbuild",
+      "SPDXID": "SPDXRef-Package-esbuild-0.28.2",
+      "versionInfo": "0.28.2",
+      "packageFileName": "node_modules/esbuild",
+      "downloadLocation": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/esbuild@0.28.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "1ca54b4bc76f208fb1a0a5bd926ab16d12ab9d61177c926bfc56618499a2a880747b4e7740d605a8e068b9330efe4e6c203e0cbc28940afbfc6fd338877db020"
+        }
+      ]
+    },
+    {
+      "name": "ethereum-cryptography",
+      "SPDXID": "SPDXRef-Package-ethereum-cryptography-3.2.0",
+      "versionInfo": "3.2.0",
+      "packageFileName": "node_modules/ethereum-cryptography",
+      "downloadLocation": "https://registry.npmjs.org/ethereum-cryptography/-/ethereum-cryptography-3.2.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/ethereum-cryptography@3.2.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "52baf9615b1a947f89a34b1891392fd4cc88f5b2d86705bc04435909e1354186931c44c4631d0dbff495b16912aa962bcf07a0e9df0a318d704e31ffd66fc122"
+        }
+      ]
+    },
+    {
+      "name": "@noble/ciphers",
+      "SPDXID": "SPDXRef-Package-noble.ciphers-1.3.0",
+      "versionInfo": "1.3.0",
+      "packageFileName": "node_modules/ethereum-cryptography/node_modules/@noble/ciphers",
+      "downloadLocation": "https://registry.npmjs.org/@noble/ciphers/-/ciphers-1.3.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40noble/ciphers@1.3.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "d88d209c854fb5f9ccc3d79ef61d5d246eeda7cd7ef0e6f73896f732fdfbaf1e4be34fdbd22edd8e3095bc6395a9cf40108432bf2bb58baca929d170f11f2043"
+        }
+      ]
+    },
+    {
+      "name": "ethers",
+      "SPDXID": "SPDXRef-Package-ethers-6.17.0",
+      "versionInfo": "6.17.0",
+      "packageFileName": "node_modules/ethers",
+      "downloadLocation": "https://registry.npmjs.org/ethers/-/ethers-6.17.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/ethers@6.17.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "069caba483c9df2744568c3ccc66b3d43b8f4bb614f03716c6e06763d6b4500fe5bc03f0accafe10f5ec7ebba5eb6f1245a7a43cd78833850587ff7519665a9e"
+        }
+      ]
+    },
+    {
+      "name": "@noble/curves",
+      "SPDXID": "SPDXRef-Package-noble.curves-1.2.0",
+      "versionInfo": "1.2.0",
+      "packageFileName": "node_modules/ethers/node_modules/@noble/curves",
+      "downloadLocation": "https://registry.npmjs.org/@noble/curves/-/curves-1.2.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40noble/curves@1.2.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "a18725acd81168cf52b0150155b6fc33a0d357b6474532ae82eadea18127718e5ceb91ce991cef4a24c4df2e4261a3d8240fc6564ae15c4a05d0cdd86bd3cc9f"
+        }
+      ]
+    },
+    {
+      "name": "@noble/hashes",
+      "SPDXID": "SPDXRef-Package-noble.hashes-1.3.2",
+      "versionInfo": "1.3.2",
+      "packageFileName": "node_modules/ethers/node_modules/@noble/hashes",
+      "downloadLocation": "https://registry.npmjs.org/@noble/hashes/-/hashes-1.3.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40noble/hashes@1.3.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "3150bc100429eccbc4726df429610d163811f8c9267fe0f5f3d5c94e4148970a2153985c05b9f56642aaeca5538b61e67b73cc185dfdd0368be766de56b22285"
+        }
+      ]
+    },
+    {
+      "name": "fast-equals",
+      "SPDXID": "SPDXRef-Package-fast-equals-6.4.3",
+      "versionInfo": "6.4.3",
+      "packageFileName": "node_modules/fast-equals",
+      "downloadLocation": "https://registry.npmjs.org/fast-equals/-/fast-equals-6.4.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/fast-equals@6.4.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "767f180641a22a01694b2072c1e6f3a7b80e1bf8133934f1b85553c9a4ccf10b43c148a64ffbc1e4220e85760eeda6ef117439c940089ddefd553ed714d72973"
+        }
+      ]
+    },
+    {
+      "name": "find-up-simple",
+      "SPDXID": "SPDXRef-Package-find-up-simple-1.0.1",
+      "versionInfo": "1.0.1",
+      "packageFileName": "node_modules/find-up-simple",
+      "downloadLocation": "https://registry.npmjs.org/find-up-simple/-/find-up-simple-1.0.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/find-up-simple@1.0.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "69f7783bbce9a87791ca0e0f7c342c5e69437b63df747b49b7a024b7c8ce59a0292ce664e495ece95311dbd973d37a517bd9a9ca4ad1098218c5a25871fa6771"
+        }
+      ]
+    },
+    {
+      "name": "fsevents",
+      "SPDXID": "SPDXRef-Package-fsevents-2.3.3",
+      "versionInfo": "2.3.3",
+      "packageFileName": "node_modules/fsevents",
+      "downloadLocation": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/fsevents@2.3.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "e71a037d7f9f2fb7da0139da82658fa5b16dc21fd1efb5a630caaa1c64bae42defbc1d181eb805f81d58999df8e35b4c8f99fade4d36d765cda09c339617df43"
+        }
+      ]
+    },
+    {
+      "name": "glob",
+      "SPDXID": "SPDXRef-Package-glob-14.0.9",
+      "versionInfo": "14.0.9",
+      "packageFileName": "node_modules/glob",
+      "downloadLocation": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "BlueOak-1.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/glob@14.0.9"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "6ffe969e9e3861a0d612382c51db8f78eab65ffd7f66f851a523b0288e7e4290ad2ca1a90b274c5ee4037268aa14e568b133a823e83bbd7c19ae6a73f5b53d2f"
+        }
+      ]
+    },
+    {
+      "name": "hardhat",
+      "SPDXID": "SPDXRef-Package-hardhat-3.25.0",
+      "versionInfo": "3.25.0",
+      "packageFileName": "node_modules/hardhat",
+      "downloadLocation": "https://registry.npmjs.org/hardhat/-/hardhat-3.25.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/hardhat@3.25.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "8264f6d2bfa5081cc947947a6aee55a39cad3b2edbfa06f5b3fc59053b21dc791ada28dfe3e741d49f3f1fae8b4772636c57a9daa0171fe300f8c10906f0fe2a"
+        }
+      ]
+    },
+    {
+      "name": "has-flag",
+      "SPDXID": "SPDXRef-Package-has-flag-4.0.0",
+      "versionInfo": "4.0.0",
+      "packageFileName": "node_modules/has-flag",
+      "downloadLocation": "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/has-flag@4.0.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "1329094ff4352a34d672da698080207d23b4b4a56e6548e180caf5ee4a93ba6325e807efdc421295e53ba99533a170c54c01d30c2e0d3a81bf67153712f94c3d"
+        }
+      ]
+    },
+    {
+      "name": "is-path-inside",
+      "SPDXID": "SPDXRef-Package-is-path-inside-4.0.0",
+      "versionInfo": "4.0.0",
+      "packageFileName": "node_modules/is-path-inside",
+      "downloadLocation": "https://registry.npmjs.org/is-path-inside/-/is-path-inside-4.0.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/is-path-inside@4.0.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "949255ff97584be45c2fcb907410d6f5cf6e5852cb04d4721619c0297c39b55a8b94a67844c1992aff9843f200dce843f91a5b25ad4b2c53351503c6c885ef38"
+        }
+      ]
+    },
+    {
+      "name": "is-safe-filename",
+      "SPDXID": "SPDXRef-Package-is-safe-filename-0.1.1",
+      "versionInfo": "0.1.1",
+      "packageFileName": "node_modules/is-safe-filename",
+      "downloadLocation": "https://registry.npmjs.org/is-safe-filename/-/is-safe-filename-0.1.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/is-safe-filename@0.1.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "e12ad1ec0767635d4b1df0ca4d9635bba19add1bb165d97760a5964a13b98b2b86e61f104b8183dad39bd38a5e049e48ee95db47e08604d1214dcc0af85ccdde"
+        }
+      ]
+    },
+    {
+      "name": "is-unicode-supported",
+      "SPDXID": "SPDXRef-Package-is-unicode-supported-0.1.0",
+      "versionInfo": "0.1.0",
+      "packageFileName": "node_modules/is-unicode-supported",
+      "downloadLocation": "https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-0.1.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/is-unicode-supported@0.1.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "927c46daae140b7bbcb2d446c8054908e771166bf90d989171d94868041701b49f2726be3a1a29368b4b42bb2d061aaeaaee19a6e29b0dcffc4ba9a05e03c53f"
+        }
+      ]
+    },
+    {
+      "name": "js-yaml",
+      "SPDXID": "SPDXRef-Package-js-yaml-5.5.1",
+      "versionInfo": "5.5.1",
+      "packageFileName": "node_modules/js-yaml",
+      "downloadLocation": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.5.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/js-yaml@5.5.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "c867dcad49aa2def601765d6626a12d391c796d9e7f30f8e5bf17b1180545d74e7a9346339c96211c490fcae23a08e62a0a8709007a6c47027c4c36ec13e492e"
+        }
+      ]
+    },
+    {
+      "name": "json-stream-stringify",
+      "SPDXID": "SPDXRef-Package-json-stream-stringify-3.1.7",
+      "versionInfo": "3.1.7",
+      "packageFileName": "node_modules/json-stream-stringify",
+      "downloadLocation": "https://registry.npmjs.org/json-stream-stringify/-/json-stream-stringify-3.1.7.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/json-stream-stringify@3.1.7"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "1783167ad2ed638d9831a00ac39715e1ee3bccc0f968e4feb638d05a35f5f000ad76443963fbeb71f6dc435d3b461f8c5e3382231e0a856d303e63af1bc890e7"
+        }
+      ]
+    },
+    {
+      "name": "lru-cache",
+      "SPDXID": "SPDXRef-Package-lru-cache-11.5.4",
+      "versionInfo": "11.5.4",
+      "packageFileName": "node_modules/lru-cache",
+      "downloadLocation": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.4.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "BlueOak-1.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/lru-cache@11.5.4"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "07c9c90938bc26e49a0c1834b4176722657a8f93b60976aa29f763db86530856f28af37c299d99f912f76878f02407cbbad0fd70d9ce6c6e122205b880cb9f8b"
+        }
+      ]
+    },
+    {
+      "name": "micro-eth-signer",
+      "SPDXID": "SPDXRef-Package-micro-eth-signer-0.19.0",
+      "versionInfo": "0.19.0",
+      "packageFileName": "node_modules/micro-eth-signer",
+      "downloadLocation": "https://registry.npmjs.org/micro-eth-signer/-/micro-eth-signer-0.19.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/micro-eth-signer@0.19.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "be08a3f2af3c64c713bd60e73b2efa86d6a7790a9a82f53b1588efb71502790253da24e36021cccf0e3a02bc9b28935920243c5bca9416123d09758278f77db9"
+        }
+      ]
+    },
+    {
+      "name": "@noble/ciphers",
+      "SPDXID": "SPDXRef-Package-noble.ciphers-2.2.0",
+      "versionInfo": "2.2.0",
+      "packageFileName": "node_modules/micro-eth-signer/node_modules/@noble/ciphers",
+      "downloadLocation": "https://registry.npmjs.org/@noble/ciphers/-/ciphers-2.2.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40noble/ciphers@2.2.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "67aa63219ffc2097021b36f64bfd0fc7927cd728a3f39c404ae935b5e2cd7a0ef96df4f4ecc5776bf3b632d9f5236b1ee37937964544705691d7437872041c64"
+        }
+      ]
+    },
+    {
+      "name": "@noble/curves",
+      "SPDXID": "SPDXRef-Package-noble.curves-2.2.0",
+      "versionInfo": "2.2.0",
+      "packageFileName": "node_modules/micro-eth-signer/node_modules/@noble/curves",
+      "downloadLocation": "https://registry.npmjs.org/@noble/curves/-/curves-2.2.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40noble/curves@2.2.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "4ff0681e01578ab6f410d48f06abb35f4adc8d778ce8ba3cf766b68e560992a93cdcba99c7497539fec3ce5289ea3929bccae41d29c07206f925e80bf1278891"
+        }
+      ]
+    },
+    {
+      "name": "@noble/hashes",
+      "SPDXID": "SPDXRef-Package-noble.hashes-2.2.0",
+      "versionInfo": "2.2.0",
+      "packageFileName": "node_modules/micro-eth-signer/node_modules/@noble/hashes",
+      "downloadLocation": "https://registry.npmjs.org/@noble/hashes/-/hashes-2.2.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40noble/hashes@2.2.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "218a831a24d769be859e20209d2759c2059ba26c69cbd16d62f2cab3bc0252cd9af119084c6f831463b50ccf5cafe137fd18000d1a458eb295689d73eac8ed12"
+        }
+      ]
+    },
+    {
+      "name": "micro-packed",
+      "SPDXID": "SPDXRef-Package-micro-packed-0.9.0",
+      "versionInfo": "0.9.0",
+      "packageFileName": "node_modules/micro-packed",
+      "downloadLocation": "https://registry.npmjs.org/micro-packed/-/micro-packed-0.9.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/micro-packed@0.9.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "80575a593c445cec2d48e729c6e94ee00b9756da771d6211981f1eabcfb79b5664bb4b9b82f6b4506a62d3762172fb1325ab079e01bd8132142b990734a75eb2"
+        }
+      ]
+    },
+    {
+      "name": "@scure/base",
+      "SPDXID": "SPDXRef-Package-scure.base-2.2.0",
+      "versionInfo": "2.2.0",
+      "packageFileName": "node_modules/micro-packed/node_modules/@scure/base",
+      "downloadLocation": "https://registry.npmjs.org/@scure/base/-/base-2.2.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/%40scure/base@2.2.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "6fc5c4ba92626de8225d5fad0d4b1e23ca0b41cf1e8b777fe0991bd91a5b1e1dcc7c4d39e28bf7b88cf6761164077148f22c18904874806080a64ad882090f36"
+        }
+      ]
+    },
+    {
+      "name": "minimatch",
+      "SPDXID": "SPDXRef-Package-minimatch-11.0.12",
+      "versionInfo": "11.0.12",
+      "packageFileName": "node_modules/minimatch",
+      "downloadLocation": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.12.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "BlueOak-1.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/minimatch@11.0.12"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "746ca8836f2f8669c0157668bd86758361d16685815e255290d4adb411a43d4ff5bb7dc937b657fe263ec6c5dbac371392415f786f642eb27cf48b8766fa3146"
+        }
+      ]
+    },
+    {
+      "name": "minipass",
+      "SPDXID": "SPDXRef-Package-minipass-7.1.3",
+      "versionInfo": "7.1.3",
+      "packageFileName": "node_modules/minipass",
+      "downloadLocation": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "BlueOak-1.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/minipass@7.1.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "b44047a839c8a0cff5ad7304d738246bd83a43695ca029311cbb9cece0c9e41c5b3f977873667970682d5c092ee7ddb4d02c7b762b874ce61f4810fc9fa9a6f0"
+        }
+      ]
+    },
+    {
+      "name": "mocha",
+      "SPDXID": "SPDXRef-Package-mocha-12.0.3",
+      "versionInfo": "12.0.3",
+      "packageFileName": "node_modules/mocha",
+      "downloadLocation": "https://registry.npmjs.org/mocha/-/mocha-12.0.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/mocha@12.0.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "6de6a69a278376259d92300d59e58fa64c5444e6068b914df3c7cf3a42e2b62733ec74e0dd8f8f868dc4604e9251d72e5a7677876583f045c2039e49178a3ac2"
+        }
+      ]
+    },
+    {
+      "name": "ms",
+      "SPDXID": "SPDXRef-Package-ms-2.1.3",
+      "versionInfo": "2.1.3",
+      "packageFileName": "node_modules/ms",
+      "downloadLocation": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/ms@2.1.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "e85973b9b4cb646dc9d9afcd542025784863ceae68c601f268253dc985ef70bb2fa1568726afece715c8ebf5d73fab73ed1f7100eb479d23bfb57b45dd645394"
+        }
+      ]
+    },
+    {
+      "name": "p-map",
+      "SPDXID": "SPDXRef-Package-p-map-7.1.2",
+      "versionInfo": "7.1.2",
+      "packageFileName": "node_modules/p-map",
+      "downloadLocation": "https://registry.npmjs.org/p-map/-/p-map-7.1.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/p-map@7.1.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "a70919045b32dc75193de42358ba98792c56eed652fb7b028ad75121a1209e26f5f4824eb1922535fb0aafbc87afda58a494136d39336e844bbe7823823bfb6a"
+        }
+      ]
+    },
+    {
+      "name": "path-scurry",
+      "SPDXID": "SPDXRef-Package-path-scurry-3.0.3",
+      "versionInfo": "3.0.3",
+      "packageFileName": "node_modules/path-scurry",
+      "downloadLocation": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "BlueOak-1.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/path-scurry@3.0.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "21eddcdc5fbb5893940abd2bf15f2e12e9d8e528f83c6143a0166f170ec998726cffe1f91992be1ac20cf2d1cc719cbb736ed98fe53534e715cea942eed049a6"
+        }
+      ]
+    },
+    {
+      "name": "picocolors",
+      "SPDXID": "SPDXRef-Package-picocolors-1.1.1",
+      "versionInfo": "1.1.1",
+      "packageFileName": "node_modules/picocolors",
+      "downloadLocation": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "ISC",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/picocolors@1.1.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "c5c787dac9e1b5be4cf658aa0ec984c39ea57b7efa993664117fe311bfd1c4d1727a036e97b78db250973fd1438ff2dcbb45fc284c8c71e3f69eda5a1eb0c454"
+        }
+      ]
+    },
+    {
+      "name": "readdirp",
+      "SPDXID": "SPDXRef-Package-readdirp-5.1.1",
+      "versionInfo": "5.1.1",
+      "packageFileName": "node_modules/readdirp",
+      "downloadLocation": "https://registry.npmjs.org/readdirp/-/readdirp-5.1.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/readdirp@5.1.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "2a4a3e6395d0e9f33e09edddab79bd606c6769c619625f5c035c198da17755baf2d8bde2d6a560f3e08080d3ec5d102b3cc50c09a391ee86bd36a9ed738dc928"
+        }
+      ]
+    },
+    {
+      "name": "resolve.exports",
+      "SPDXID": "SPDXRef-Package-resolve.exports-2.0.4",
+      "versionInfo": "2.0.4",
+      "packageFileName": "node_modules/resolve.exports",
+      "downloadLocation": "https://registry.npmjs.org/resolve.exports/-/resolve.exports-2.0.4.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/resolve.exports@2.0.4"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "cdea6e18bd2e95ffa7b7e5da16b94a79a89325ec8f14f2cb63adbe9dcab5fd54c705db771ec7d7387eb4a6b899ead9d7428cdd19c0de205e495536a7bc871859"
+        }
+      ]
+    },
+    {
+      "name": "rfdc",
+      "SPDXID": "SPDXRef-Package-rfdc-1.4.1",
+      "versionInfo": "1.4.1",
+      "packageFileName": "node_modules/rfdc",
+      "downloadLocation": "https://registry.npmjs.org/rfdc/-/rfdc-1.4.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/rfdc@1.4.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "ab56f737942445459497b8b2ca569a8f790ea484f43768bd32a2044173fbdc656c37d730ddf771f17eb77049968491a2d8f3c2176dc88e9ee4b66777f6b6b020"
+        }
+      ]
+    },
+    {
+      "name": "semver",
+      "SPDXID": "SPDXRef-Package-semver-7.8.6",
+      "versionInfo": "7.8.6",
+      "packageFileName": "node_modules/semver",
+      "downloadLocation": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "ISC",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/semver@7.8.6"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
+        }
+      ]
+    },
+    {
+      "name": "serialize-javascript",
+      "SPDXID": "SPDXRef-Package-serialize-javascript-7.1.5",
+      "versionInfo": "7.1.5",
+      "packageFileName": "node_modules/serialize-javascript",
+      "downloadLocation": "https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-7.1.5.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "BSD-3-Clause",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/serialize-javascript@7.1.5"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "f18c735efa52bcd8ad7a98528c5de151deb168d249c7c20f5c595dc68ac69f7f0ea86911cf34a3b73a1ad91e410f9e2366b67b9086f775ffa878ecd65c443e6f"
+        }
+      ]
+    },
+    {
+      "name": "strip-ansi",
+      "SPDXID": "SPDXRef-Package-strip-ansi-6.0.1",
+      "versionInfo": "6.0.1",
+      "packageFileName": "node_modules/strip-ansi",
+      "downloadLocation": "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/strip-ansi@6.0.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "637f153d21dcaa416b0a916743dbee4979aabaebf9a1738aa46793e9a1abaf7a3719cf409556ba2417d448e0a76f1186645fbfd28a08ecaacfb944b3b54754e4"
+        }
+      ]
+    },
+    {
+      "name": "strip-json-comments",
+      "SPDXID": "SPDXRef-Package-strip-json-comments-5.1.0",
+      "versionInfo": "5.1.0",
+      "packageFileName": "node_modules/strip-json-comments",
+      "downloadLocation": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-5.1.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/strip-json-comments@5.1.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "12b730a49058afc11f5ff06bec96ae388197a1113ddb0d2156db92f63f7650581b013c40f9645221992c4940f311e22d7d607fd10084a6b4d94f9e514883541d"
+        }
+      ]
+    },
+    {
+      "name": "supports-color",
+      "SPDXID": "SPDXRef-Package-supports-color-8.1.1",
+      "versionInfo": "8.1.1",
+      "packageFileName": "node_modules/supports-color",
+      "downloadLocation": "https://registry.npmjs.org/supports-color/-/supports-color-8.1.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/supports-color@8.1.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "3295043763a876d533c6f29097bd9c505ed14391221ec1af4ac546d226bd73945b5862f6088e02ec4a4f4bc513048a659e5cd988db95e7ac3e16e371cb7b72d9"
+        }
+      ]
+    },
+    {
+      "name": "tslib",
+      "SPDXID": "SPDXRef-Package-tslib-2.7.0",
+      "versionInfo": "2.7.0",
+      "packageFileName": "node_modules/tslib",
+      "downloadLocation": "https://registry.npmjs.org/tslib/-/tslib-2.7.0.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "0BSD",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/tslib@2.7.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "80b5c229d375fe3e3b0221e23a424debd84999c6c64c72342262e66d82c7ca486078dd23546a256bdc958c5833094925b1940c5b9e68f9d5bb217bf74425c3cc"
+        }
+      ]
+    },
+    {
+      "name": "tsx",
+      "SPDXID": "SPDXRef-Package-tsx-4.23.15",
+      "versionInfo": "4.23.15",
+      "packageFileName": "node_modules/tsx",
+      "downloadLocation": "https://registry.npmjs.org/tsx/-/tsx-4.23.15.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/tsx@4.23.15"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "6227b1d4ebe7f33db13e9396724222cac575492c91318f4190b17efaad322a20f10aa461a2c29f320de36a72a488b07067973f62bca5a0ac0665cac49adc312b"
+        }
+      ]
+    },
+    {
+      "name": "undici",
+      "SPDXID": "SPDXRef-Package-undici-7.30.5",
+      "versionInfo": "7.30.5",
+      "packageFileName": "node_modules/undici",
+      "downloadLocation": "https://registry.npmjs.org/undici/-/undici-7.30.5.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/undici@7.30.5"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "8b743bcf2a95faa3b0552594b482ebd265d342dd2851ebc5a1b6f208a890d8c64a818b9f6de978f91b5d4dc7ef16df3d83490868b913cee62c35936b50d9f01c"
+        }
+      ]
+    },
+    {
+      "name": "undici-types",
+      "SPDXID": "SPDXRef-Package-undici-types-6.19.8",
+      "versionInfo": "6.19.8",
+      "packageFileName": "node_modules/undici-types",
+      "downloadLocation": "https://registry.npmjs.org/undici-types/-/undici-types-6.19.8.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/undici-types@6.19.8"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "bded8a3fa7ff2676cf045ca86c61ee7ab0bd8351581a7fc5f27d4b593c0dc4213377a21fa93c1441c357804b66990e83951ac2d61ad2ac19c264fa2446b0c78f"
+        }
+      ]
+    },
+    {
+      "name": "workerpool",
+      "SPDXID": "SPDXRef-Package-workerpool-10.0.3",
+      "versionInfo": "10.0.3",
+      "packageFileName": "node_modules/workerpool",
+      "downloadLocation": "https://registry.npmjs.org/workerpool/-/workerpool-10.0.3.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/workerpool@10.0.3"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "eb3d888acebc5aab61f77fc6ff024ff6ef91dcef9dd974e58160a1182c2e4f5a8b6c1b0e62e786459b89fbebf79ad0cfe4a8d8772f96cef582f955844d255724"
+        }
+      ]
+    },
+    {
+      "name": "ws",
+      "SPDXID": "SPDXRef-Package-ws-8.23.1",
+      "versionInfo": "8.23.1",
+      "packageFileName": "node_modules/ws",
+      "downloadLocation": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/ws@8.23.1"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "d6bcd60d237434e8b7b69c201ec404c63591a0a506b630a427681945a691b738582dba0ccad388f698fd3d4ef20a0637edabaa75de0ec8ba1f6436e47ae6663c"
+        }
+      ]
+    },
+    {
+      "name": "zod",
+      "SPDXID": "SPDXRef-Package-zod-4.6.7",
+      "versionInfo": "4.6.7",
+      "packageFileName": "node_modules/zod",
+      "downloadLocation": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/zod@4.6.7"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "83c5b60f6914e9af2e9ed734e777d7d6e5412b333bcaa0315bfdf3c24f37fba472176f9228eb95f9cd30043854c335753da19aa66647fab99c5333dffb7086c2"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relatedSpdxElement": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "relationshipType": "DESCRIBES"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "relatedSpdxElement": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "relationshipType": "DEV_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "relatedSpdxElement": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "relationshipType": "DEV_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-mocha-4.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "relationshipType": "DEV_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-chai-6.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "relationshipType": "DEV_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-dotenv-16.6.1",
+      "relatedSpdxElement": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "relationshipType": "DEV_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ethers-6.17.0",
+      "relatedSpdxElement": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "relationshipType": "DEV_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-hardhat-3.25.0",
+      "relatedSpdxElement": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "relationshipType": "DEV_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-mocha-12.0.3",
+      "relatedSpdxElement": "SPDXRef-Package-blockcert-blockchain-1.0.0",
+      "relationshipType": "DEV_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.hashes-1.8.0",
+      "relatedSpdxElement": "SPDXRef-Package-noble.curves-1.9.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.edr-darwin-arm64-0.27.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.edr-0.27.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.edr-darwin-x64-0.27.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.edr-0.27.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.edr-linux-arm64-gnu-0.27.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.edr-0.27.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.edr-linux-arm64-musl-0.27.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.edr-0.27.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.edr-linux-x64-gnu-0.27.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.edr-0.27.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.edr-linux-x64-musl-0.27.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.edr-0.27.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.edr-win32-x64-msvc-0.27.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.edr-0.27.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-errors-3.2.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-hardhat-3.25.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "relationshipType": "PREREQUISITE_FOR"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-errors-3.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-zod-utils-3.0.9",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ethereum-cryptography-3.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ethers-6.17.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-zod-4.6.7",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-ethers-4.2.3",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "relationshipType": "PREREQUISITE_FOR"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-chai-6.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "relationshipType": "PREREQUISITE_FOR"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ethers-6.17.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "relationshipType": "PREREQUISITE_FOR"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-hardhat-3.25.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "relationshipType": "PREREQUISITE_FOR"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-types.chai-as-promised-8.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-chai-as-promised-8.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-deep-eql-5.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-ethers-chai-matchers-3.0.14",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-hardhat-3.25.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-mocha-4.0.2",
+      "relationshipType": "PREREQUISITE_FOR"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-mocha-12.0.3",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-mocha-4.0.2",
+      "relationshipType": "PREREQUISITE_FOR"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-errors-3.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-mocha-4.0.2",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-mocha-4.0.2",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-zod-utils-3.0.9",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-mocha-4.0.2",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-tsx-4.23.15",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-mocha-4.0.2",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-zod-4.6.7",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-mocha-4.0.2",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-streamparser.json-node-0.0.26",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-env-paths-4.0.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ethereum-cryptography-3.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-fast-equals-6.4.3",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-json-stream-stringify-3.1.7",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-micro-eth-signer-0.19.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-rfdc-1.4.1",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-undici-7.30.5",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-zod-4.6.7",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-zod-utils-3.0.9",
+      "relationshipType": "PREREQUISITE_FOR"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-errors-3.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-zod-utils-3.0.9",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.hardhat-zod-utils-3.0.9",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.solidity-analyzer-darwin-arm64-0.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.solidity-analyzer-0.1.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.solidity-analyzer-darwin-x64-0.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.solidity-analyzer-0.1.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.solidity-analyzer-linux-arm64-gnu-0.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.solidity-analyzer-0.1.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.solidity-analyzer-linux-arm64-musl-0.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.solidity-analyzer-0.1.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.solidity-analyzer-linux-x64-gnu-0.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.solidity-analyzer-0.1.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.solidity-analyzer-linux-x64-musl-0.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.solidity-analyzer-0.1.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.solidity-analyzer-win32-x64-msvc-0.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-nomicfoundation.solidity-analyzer-0.1.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.curves-1.9.0",
+      "relatedSpdxElement": "SPDXRef-Package-scure.bip32-1.7.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.hashes-1.8.2",
+      "relatedSpdxElement": "SPDXRef-Package-scure.bip32-1.7.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-scure.base-1.2.6",
+      "relatedSpdxElement": "SPDXRef-Package-scure.bip32-1.7.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.hashes-1.8.2",
+      "relatedSpdxElement": "SPDXRef-Package-scure.bip39-1.6.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-scure.base-1.2.6",
+      "relatedSpdxElement": "SPDXRef-Package-scure.bip39-1.6.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-streamparser.json-0.0.26",
+      "relatedSpdxElement": "SPDXRef-Package-streamparser.json-node-0.0.26",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-types.deep-eql-4.0.2",
+      "relatedSpdxElement": "SPDXRef-Package-types.chai-5.2.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-assertion-error-2.0.1",
+      "relatedSpdxElement": "SPDXRef-Package-types.chai-5.2.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-types.chai-5.2.3",
+      "relatedSpdxElement": "SPDXRef-Package-types.chai-as-promised-8.0.2",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-undici-types-6.19.8",
+      "relatedSpdxElement": "SPDXRef-Package-types.node-22.7.5",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-balanced-match-4.0.4",
+      "relatedSpdxElement": "SPDXRef-Package-brace-expansion-5.1.4",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-chai-6.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-chai-as-promised-8.0.2",
+      "relationshipType": "PREREQUISITE_FOR"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-check-error-2.1.3",
+      "relatedSpdxElement": "SPDXRef-Package-chai-as-promised-8.0.2",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-readdirp-5.1.1",
+      "relatedSpdxElement": "SPDXRef-Package-chokidar-5.0.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ms-2.1.3",
+      "relatedSpdxElement": "SPDXRef-Package-debug-4.4.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ansi-colors-4.1.3",
+      "relatedSpdxElement": "SPDXRef-Package-enquirer-2.4.1",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-strip-ansi-6.0.1",
+      "relatedSpdxElement": "SPDXRef-Package-enquirer-2.4.1",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-is-safe-filename-0.1.1",
+      "relatedSpdxElement": "SPDXRef-Package-env-paths-4.0.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.aix-ppc64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.android-arm-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.android-arm64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.android-x64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.darwin-arm64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.darwin-x64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.freebsd-arm64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.freebsd-x64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.linux-arm-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.linux-arm64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.linux-ia32-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.linux-loong64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.linux-mips64el-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.linux-ppc64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.linux-riscv64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.linux-s390x-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.linux-x64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.netbsd-arm64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.netbsd-x64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.openbsd-arm64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.openbsd-x64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.openharmony-arm64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.sunos-x64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.win32-arm64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.win32-ia32-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild.win32-x64-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-esbuild-0.28.2",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.ciphers-1.3.0",
+      "relatedSpdxElement": "SPDXRef-Package-ethereum-cryptography-3.2.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.curves-1.9.0",
+      "relatedSpdxElement": "SPDXRef-Package-ethereum-cryptography-3.2.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.hashes-1.8.0",
+      "relatedSpdxElement": "SPDXRef-Package-ethereum-cryptography-3.2.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-scure.bip32-1.7.0",
+      "relatedSpdxElement": "SPDXRef-Package-ethereum-cryptography-3.2.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-scure.bip39-1.6.0",
+      "relatedSpdxElement": "SPDXRef-Package-ethereum-cryptography-3.2.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-adraffy.ens-normalize-1.11.1",
+      "relatedSpdxElement": "SPDXRef-Package-ethers-6.17.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.curves-1.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-ethers-6.17.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.hashes-1.3.2",
+      "relatedSpdxElement": "SPDXRef-Package-ethers-6.17.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-types.node-22.7.5",
+      "relatedSpdxElement": "SPDXRef-Package-ethers-6.17.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-aes-js-4.0.0-beta.5",
+      "relatedSpdxElement": "SPDXRef-Package-ethers-6.17.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-tslib-2.7.0",
+      "relatedSpdxElement": "SPDXRef-Package-ethers-6.17.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ws-8.23.1",
+      "relatedSpdxElement": "SPDXRef-Package-ethers-6.17.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.hashes-1.3.2",
+      "relatedSpdxElement": "SPDXRef-Package-noble.curves-1.2.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-minimatch-11.0.12",
+      "relatedSpdxElement": "SPDXRef-Package-glob-14.0.9",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-minipass-7.1.3",
+      "relatedSpdxElement": "SPDXRef-Package-glob-14.0.9",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-path-scurry-3.0.3",
+      "relatedSpdxElement": "SPDXRef-Package-glob-14.0.9",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.edr-0.27.2",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-errors-3.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-utils-5.4.0",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-vendored-3.0.4",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.hardhat-zod-utils-3.0.9",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nomicfoundation.solidity-analyzer-0.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-sentry.core-9.47.2",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-adm-zip-0.6.1",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-chokidar-5.0.0",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-enquirer-2.4.1",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ethereum-cryptography-3.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-micro-eth-signer-0.19.0",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-p-map-7.1.2",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-resolve.exports-2.0.4",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-semver-7.8.6",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-tsx-4.23.15",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ws-8.23.1",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-zod-4.6.7",
+      "relatedSpdxElement": "SPDXRef-Package-hardhat-3.25.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-argparse-3.0.4",
+      "relatedSpdxElement": "SPDXRef-Package-js-yaml-5.5.1",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.ciphers-2.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-micro-eth-signer-0.19.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.curves-2.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-micro-eth-signer-0.19.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.hashes-2.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-micro-eth-signer-0.19.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-micro-packed-0.9.0",
+      "relatedSpdxElement": "SPDXRef-Package-micro-eth-signer-0.19.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-noble.hashes-2.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-noble.curves-2.2.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-scure.base-2.2.0",
+      "relatedSpdxElement": "SPDXRef-Package-micro-packed-0.9.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-isaacs.nonrecursive-glob-match-1.1.0",
+      "relatedSpdxElement": "SPDXRef-Package-minimatch-11.0.12",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-brace-expansion-5.1.4",
+      "relatedSpdxElement": "SPDXRef-Package-minimatch-11.0.12",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-browser-stdout-1.3.1",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-chokidar-5.0.0",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-debug-4.4.3",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-diff-9.0.0",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-find-up-simple-1.0.1",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-glob-14.0.9",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-is-path-inside-4.0.0",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-is-unicode-supported-0.1.0",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-js-yaml-5.5.1",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-minimatch-11.0.12",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ms-2.1.3",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-picocolors-1.1.1",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-serialize-javascript-7.1.5",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-strip-json-comments-5.1.0",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-supports-color-8.1.1",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-workerpool-10.0.3",
+      "relatedSpdxElement": "SPDXRef-Package-mocha-12.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-lru-cache-11.5.4",
+      "relatedSpdxElement": "SPDXRef-Package-path-scurry-3.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-minipass-7.1.3",
+      "relatedSpdxElement": "SPDXRef-Package-path-scurry-3.0.3",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ansi-regex-5.0.1",
+      "relatedSpdxElement": "SPDXRef-Package-strip-ansi-6.0.1",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-has-flag-4.0.0",
+      "relatedSpdxElement": "SPDXRef-Package-supports-color-8.1.1",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-esbuild-0.28.2",
+      "relatedSpdxElement": "SPDXRef-Package-tsx-4.23.15",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-fsevents-2.3.3",
+      "relatedSpdxElement": "SPDXRef-Package-tsx-4.23.15",
+      "relationshipType": "OPTIONAL_DEPENDENCY_OF"
+    }
+  ]
+}

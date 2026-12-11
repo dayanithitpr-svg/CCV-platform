@@ -35,6 +35,7 @@ contract CredentialVerification {
     // Storage for individual certificates indexed by Certificate ID
     mapping(string => Certificate) private certificates;
     mapping(string => bool) private exists;
+    mapping(string => string) private supersededBy;
     uint256 public totalCertificates;
 
     // Storage for Merkle Batches indexed by Batch ID
@@ -53,6 +54,13 @@ contract CredentialVerification {
     event CertificateRevoked(
         string indexed certificateId,
         address indexed revoker,
+        uint256 timestamp
+    );
+
+    event CertificateSuperseded(
+        string indexed certificateId,
+        string indexed replacementCertificateId,
+        address indexed superseder,
         uint256 timestamp
     );
 
@@ -282,6 +290,42 @@ contract CredentialVerification {
             cert.issuer,
             cert.issuedAt,
             cert.valid
+        );
+    }
+
+    /**
+     * @dev Return the replacement ID for a superseded certificate, or an empty string.
+     */
+    function getSupersededBy(string memory _certificateId) external view returns (string memory) {
+        require(exists[_certificateId], "Certificate does not exist");
+        return supersededBy[_certificateId];
+    }
+
+    /**
+     * @dev Permanently mark an active certificate as superseded by another active certificate.
+     */
+    function supersedeCertificate(
+        string memory _certificateId,
+        string memory _replacementCertificateId
+    ) external onlyAuthorizedIssuer {
+        require(exists[_certificateId], "Certificate does not exist");
+        require(exists[_replacementCertificateId], "Replacement certificate does not exist");
+        require(
+            keccak256(bytes(_certificateId)) != keccak256(bytes(_replacementCertificateId)),
+            "Certificate cannot supersede itself"
+        );
+        require(certificates[_certificateId].valid, "Certificate is not active");
+        require(certificates[_replacementCertificateId].valid, "Replacement certificate is not active");
+        require(bytes(supersededBy[_certificateId]).length == 0, "Certificate is already superseded");
+
+        supersededBy[_certificateId] = _replacementCertificateId;
+        certificates[_certificateId].valid = false;
+
+        emit CertificateSuperseded(
+            _certificateId,
+            _replacementCertificateId,
+            msg.sender,
+            block.timestamp
         );
     }
 

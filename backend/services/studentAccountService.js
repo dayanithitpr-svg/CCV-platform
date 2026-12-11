@@ -1,8 +1,14 @@
 const crypto = require("crypto");
 const User = require("../models/User");
 const emailService = require("./emailService");
+const { hashOneTimeToken } = require("../utils/oneTimeToken");
 
 const createStudentAccount = async (student) => {
+  const existingUser = await User.findOne({ email: student.email });
+  if (existingUser) {
+    return { success: false, accountCreated: false, reason: "DUPLICATE_EMAIL" };
+  }
+
   const invitationToken = crypto.randomBytes(32).toString("hex");
   const invitationTokenExpires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 
@@ -15,12 +21,31 @@ const createStudentAccount = async (student) => {
     studentRef: student._id,
     collegeRef: student.college,
     institutionId: student.institution,
-    invitationToken,
+    invitationTokenHash: hashOneTimeToken(invitationToken),
     invitationTokenExpires,
     status: "PENDING",
   });
 
-  return emailService.sendStudentInvitationEmail(student.email, invitationToken);
+  if (!emailService.isSmtpConfigured()) {
+    return {
+      success: false,
+      accountCreated: true,
+      configured: false,
+      reason: "SMTP_UNAVAILABLE",
+    };
+  }
+
+  const result = await emailService.sendStudentInvitationEmail(student.email, invitationToken);
+  if (!result.success) {
+    return {
+      success: false,
+      accountCreated: true,
+      configured: Boolean(result.configured),
+      reason: "EMAIL_DELIVERY_FAILED",
+    };
+  }
+
+  return { ...result, accountCreated: true };
 };
 
 module.exports = createStudentAccount;

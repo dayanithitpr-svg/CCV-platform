@@ -5,8 +5,9 @@
   "main": "server.js",
   "scripts": {
     "install:all": "npm install && cd blockchain && npm install && cd ../backend && npm install && cd ../frontend && npm install",
-    "compile:contracts": "cd blockchain && npx hardhat compile",
+    "compile:contracts": "cd blockchain && npx hardhat build",
     "test:contracts": "cd blockchain && npx hardhat test",
+    "test:backend:security": "cd backend && npm run test:security",
     "deploy:local": "cd blockchain && npx hardhat run scripts/deploy.js --network localhost",
     "node:local": "cd blockchain && npx hardhat node",
     "seed:backend": "cd backend && node seed.js",

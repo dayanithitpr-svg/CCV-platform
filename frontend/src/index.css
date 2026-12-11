@@ -2,17 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --bc-page: #f8fafc;
+  --bc-surface: #ffffff;
+  --bc-primary: #2563eb;
+  --bc-success: #16a34a;
+  --bc-warning: #d97706;
+  --bc-danger: #dc2626;
+  --bc-info: #0891b2;
+  --bc-text: #0f172a;
+  --bc-muted: #64748b;
+  --bc-border: #e2e8f0;
+  --bc-radius-card: 1rem;
+  --bc-shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.04);
+}
+
 @layer base {
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    background: var(--bc-page);
+  }
+
   body {
-    @apply bg-slate-50 text-slate-900 font-sans antialiased min-h-screen;
+    @apply min-h-screen bg-slate-50 font-sans antialiased text-slate-900;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(37 99 235 / 0.65);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    color: #0f172a;
+    background: #bfdbfe;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgb(255 255 255 / 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  border: 1px solid rgb(226 232 240 / 0.9);
 }
 
 .glass-card-dark {
@@ -22,16 +74,26 @@
   border: 1px solid rgba(30, 41, 59, 0.8);
 }
 
-/* Pulse Glow Effect for Verified Badges */
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(34, 197, 94, 0.6);
-  }
+.verified-glow {
+  box-shadow: 0 0 0 3px rgb(22 163 74 / 0.12);
 }
 
-.verified-glow {
-  animation: pulseGlow 2.5s infinite ease-in-out;
+.page-container {
+  width: min(100%, 80rem);
+  margin-inline: auto;
+}
+
+.surface-card {
+  border: 1px solid var(--bc-border);
+  border-radius: var(--bc-radius-card);
+  background: var(--bc-surface);
+  box-shadow: var(--bc-shadow-card);
+}
+
+@media (max-width: 640px) {
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
 }

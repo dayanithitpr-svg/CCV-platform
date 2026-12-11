@@ -1,13 +1,22 @@
 const crypto = require("crypto");
+const mongoose = require("mongoose");
 const College = require("../models/College");
 const User = require("../models/User");
 const emailService = require("../services/emailService");
+const { hashOneTimeToken } = require("../utils/oneTimeToken");
+
+function safeSearch(value) {
+  if (typeof value !== "string") return "";
+  return value.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&").slice(0, 100);
+}
 
 // @desc Get all registered colleges (Searchable, Sorted A-Z)
 // @route GET /api/colleges
 const getColleges = async (req, res, next) => {
   try {
-    const { search, state, district } = req.query;
+    const search = safeSearch(req.query.search);
+    const state = safeSearch(req.query.state);
+    const district = safeSearch(req.query.district);
     let query = { status: "ACTIVE" };
 
     if (search) {
@@ -33,6 +42,9 @@ const getColleges = async (req, res, next) => {
 // @route GET /api/colleges/:id
 const getCollegeById = async (req, res, next) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(404).json({ success: false, message: "College record not found" });
+    }
     const college = await College.findById(req.params.id);
     if (!college) return res.status(404).json({ success: false, message: "College record not found" });
     res.json({ success: true, data: college });
@@ -45,29 +57,37 @@ const getCollegeById = async (req, res, next) => {
 // @route POST /api/colleges
 const createCollege = async (req, res, next) => {
   try {
-    const { collegeCode, collegeName, university, state, district, address, location } = req.body;
-    if (!collegeCode || !collegeName) {
+    const { collegeCode, collegeName, university, state, district, address, location } = req.body || {};
+    if (typeof collegeCode !== "string" || !collegeCode.trim() || typeof collegeName !== "string" || !collegeName.trim()) {
       return res.status(400).json({ success: false, message: "Please provide collegeCode and collegeName" });
     }
 
+    if ([university, state, district, address, location].some((value) => value !== undefined && typeof value !== "string")) {
+      return res.status(400).json({ success: false, message: "College fields must be strings." });
+    }
+    const normalizedCode = collegeCode.trim().toUpperCase();
+
     const existing = await College.findOne({
-      $or: [{ collegeCode }, { collegeName }],
+      $or: [{ collegeCode: normalizedCode }, { collegeName: collegeName.trim() }],
     });
     if (existing) {
       return res.status(400).json({ success: false, message: "College with this code or name already exists" });
     }
 
-    const collegeId = `COL-${collegeCode.toUpperCase()}`;
+    const collegeId = `COL-${normalizedCode}`;
     const college = await College.create({
       collegeId,
-      collegeCode: collegeCode.toUpperCase(),
-      collegeName,
-      state: state || "Tamil Nadu",
-      district: district || "Chennai",
-      university: university || "Anna University",
+      collegeCode: normalizedCode,
+      collegeName: collegeName.trim(),
+      state: state || "",
+      district: district || "",
+      university: university || "",
       address: address || "",
-      location: location || "Main Campus",
+      location: location || "",
     });
+    req.auditAction = "COLLEGE_CREATE";
+    req.auditResourceType = "college";
+    req.auditResourceId = college._id;
 
     res.status(201).json({ success: true, data: college });
   } catch (err) {
@@ -79,18 +99,27 @@ const createCollege = async (req, res, next) => {
 // @route POST /api/colleges/:id/admin
 const createCollegeAdmin = async (req, res, next) => {
   try {
-    const { name, email, password } = req.body;
-    if (!name || !email) {
+    const { name, email } = req.body || {};
+    if (typeof name !== "string" || !name.trim() || typeof email !== "string") {
       return res.status(400).json({ success: false, message: "Name and Email are required" });
     }
 
     const cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({ success: false, message: "Please provide a valid email address." });
+    }
+    if (!emailService.isSmtpConfigured()) {
+      return res.status(503).json({ success: false, message: "College invitations are unavailable until SMTP is configured." });
+    }
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(404).json({ success: false, message: "College not found" });
+    }
     const college = await College.findById(req.params.id);
     if (!college) return res.status(404).json({ success: false, message: "College not found" });
 
     const existingUser = await User.findOne({ email: cleanEmail });
     if (existingUser) {
-      return res.status(400).json({ success: false, message: "User email already registered" });
+      return res.status(409).json({ success: false, message: "User email already registered" });
     }
 
     const invitationToken = crypto.randomBytes(32).toString("hex");
@@ -99,28 +128,35 @@ const createCollegeAdmin = async (req, res, next) => {
     const user = await User.create({
       name: name.trim(),
       email: cleanEmail,
-      passwordHash: password || crypto.randomBytes(16).toString("hex"),
+      passwordHash: crypto.randomBytes(32).toString("hex"),
       role: "college_admin",
       institutionId: college.collegeName,
       collegeRef: college._id,
-      emailVerified: true,
-      invitationToken,
+      emailVerified: false,
+      invitationTokenHash: hashOneTimeToken(invitationToken),
       invitationTokenExpires,
-      status: "ACTIVE",
+      status: "PENDING",
     });
 
     const emailResult = await emailService.sendAdminInvitationEmail(cleanEmail, college.collegeName, invitationToken);
+    if (!emailResult.success) {
+      await User.deleteOne({ _id: user._id });
+      return res.status(502).json({ success: false, message: "College invitation email could not be delivered." });
+    }
+
+    req.auditAction = "COLLEGE_ADMIN_INVITE";
+    req.auditResourceType = "user";
+    req.auditResourceId = user._id;
 
     res.status(201).json({
       success: true,
-      message: emailResult.configured
-        ? `College Admin onboarded! Invitation email sent to ${cleanEmail}`
-        : `College Admin onboarded! Email service unconfigured. Setup link generated.`,
-      emailConfigured: emailResult.configured,
-      setupLink: emailResult.setupLink || null,
-      data: user,
+      message: "College Admin invitation sent.",
+      data: { _id: user._id, name: user.name, email: user.email, role: user.role, collegeRef: user.collegeRef },
     });
   } catch (err) {
+    if (err?.code === 11000) {
+      return res.status(409).json({ success: false, message: "User email already registered" });
+    }
     next(err);
   }
 };

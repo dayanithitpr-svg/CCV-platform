@@ -27,7 +27,7 @@ async function runFullE2ETest() {
   console.log("\n1️⃣ TESTING ADMIN AUTHENTICATION...");
   const admin = await User.findOne({ role: "super_admin" });
   if (!admin) throw new Error("Admin user not found in DB");
-  const isPasswordValid = await admin.comparePassword("admin123");
+  const isPasswordValid = await admin.comparePassword(process.env.BLOCKCERT_E2E_ADMIN_PASSWORD);
   if (!isPasswordValid) throw new Error("Admin password comparison failed");
   console.log(`✅ Admin authenticated successfully! (${admin.email})`);
 
@@ -142,7 +142,7 @@ async function runFullE2ETest() {
   process.exit(0);
 }
 
-runFullE2ETest().catch((err) => {
-  console.error("❌ E2E Test Failed:", err);
-  process.exit(1);
-});
+if (require.main === module) {
+  console.error("Legacy scratch workflow disabled: it is not isolated from database and external-provider writes.");
+  process.exitCode = 1;
+}

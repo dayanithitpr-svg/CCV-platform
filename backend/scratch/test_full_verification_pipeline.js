@@ -146,4 +146,7 @@ async function testFullPipeline() {
   console.log("=== ALL END-TO-END CRYPTOGRAPHIC VERIFICATION TESTS PASSED SUCCESSFULLY ===");
 }
 
-testFullPipeline().catch(console.error);
+if (require.main === module) {
+  console.error("Legacy scratch workflow disabled: it writes through a running backend and calls external providers.");
+  process.exitCode = 1;
+}

@@ -28,6 +28,9 @@ const DocumentSchema = new mongoose.Schema(
     ipfsCid: { type: String, required: true },
     ipfsUrl: { type: String, default: "" },
     localFilePath: { type: String, default: "" },
+    encryptionAlgorithm: { type: String, default: "" },
+    encryptionIv: { type: String, default: "" },
+    encryptionAuthTag: { type: String, default: "" },
     uploadedBy: { type: String, default: "College Administrator" },
     uploadedAt: { type: Date, default: Date.now },
     status: {
@@ -40,6 +43,9 @@ const DocumentSchema = new mongoose.Schema(
       enum: ["STORED", "VERIFIED", "TAMPERED"],
       default: "STORED",
     },
+    revocationReason: { type: String, default: "" },
+    revocationTransactionHash: { type: String, default: "" },
+    revocationStatus: { type: String, enum: ["NONE", "PENDING", "FAILED", "CONFIRMED"], default: "NONE" },
   },
   { timestamps: true }
 );

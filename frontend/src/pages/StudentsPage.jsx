@@ -11,23 +11,22 @@ import Pagination from '../components/ui/Pagination';
 import EmptyState from '../components/ui/EmptyState';
 import { TableSkeleton } from '../components/ui/Skeleton';
 import { studentApi, documentApi } from '../services/api';
+import { useToast } from '../context/ToastContext';
+import { useAuth } from '../context/AuthContext';
 import {
   Users,
   Plus,
   Search,
   Trash2,
-  X,
   FileText,
   Upload,
   CheckCircle,
   ExternalLink,
   ShieldCheck,
   QrCode,
-  GraduationCap,
   Eye,
   FileSpreadsheet,
   RefreshCw,
-  AlertCircle,
   Check,
   Mail,
   User,
@@ -36,8 +35,15 @@ import {
 } from 'lucide-react';
 
 export default function StudentsPage() {
+  const { user } = useAuth();
+  const canManageStudents = ['admin', 'super_admin', 'college_admin', 'department_admin'].includes(user?.role);
+  const canDeleteStudents = ['admin', 'super_admin', 'college_admin'].includes(user?.role);
+  const canUploadDocuments = ['admin', 'super_admin', 'college_admin', 'department_admin'].includes(user?.role);
+  const { showToast } = useToast();
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [deleteStudentId, setDeleteStudentId] = useState(null);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -59,16 +65,14 @@ export default function StudentsPage() {
 
   // Manual Add Form State
   const [studentForm, setStudentForm] = useState({
-    name: 'Sri Abhirami',
-    registerNumber: '23CSE001',
-    email: 'student@example.com',
-    phone: '+91 9876543210',
+    name: '',
+    registerNumber: '',
+    email: '',
+    phone: '',
   });
 
   // Bulk CSV Import State
-  const [csvContent, setCsvContent] = useState(
-    'registerNumber,name,email,department,course,batch\n23CSE004,Student Four,student4@example.com,CSE,B.E CSE,2023-2027\n23CSE005,Student Five,student5@example.com,CSE,B.E CSE,2023-2027\n23CSE006,Student Six,student6@example.com,CSE,B.E CSE,2023-2027'
-  );
+  const [csvContent, setCsvContent] = useState('registerNumber,name,email,department,course,batch\n');
   const [importing, setImporting] = useState(false);
   const [importResult, setImportResult] = useState(null);
 
@@ -109,6 +113,10 @@ export default function StudentsPage() {
 
   const handleCreateStudent = async (e) => {
     e.preventDefault();
+    if (!selectedCollege || !selectedDept || !selectedCourse || !selectedBatch) {
+      showToast('Choose a college, department, course, and batch before creating a student record.', 'warning');
+      return;
+    }
     try {
       const payload = {
         ...studentForm,
@@ -116,31 +124,40 @@ export default function StudentsPage() {
         departmentId: selectedDept?._id,
         courseId: selectedCourse?._id,
         batchId: selectedBatch?._id,
-        department: selectedDept?.departmentName || 'Computer Science and Engineering',
-        degree: selectedCourse?.courseName || 'B.E Computer Science and Engineering',
-        institution: selectedCollege?.collegeName || 'ABC Engineering College',
-        batch: selectedBatch?.name || '2023-2027',
+        department: selectedDept.departmentName,
+        degree: selectedCourse.courseName || selectedCourse.name,
+        institution: selectedCollege.collegeName,
+        batch: selectedBatch.name,
       };
 
       const res = await studentApi.create(payload);
       if (res.success) {
-        if (res.account?.setupLink) {
-          alert(`Student account created for ${res.account.email}. Share this password setup link with them:\n${res.account.setupLink}`);
-        } else if (!res.account?.invitationSent) {
-          alert(`Student record created, but the account invitation could not be sent to ${res.account?.email || payload.email}.`);
+        if (res.account?.invitationSent) {
+          showToast(`Student and login account created. Invitation sent to ${res.account.email}.`, 'success');
+        } else if (res.account?.deliveryStatus === 'SMTP_UNAVAILABLE') {
+          showToast(`Student and login account created, but SMTP is unavailable and no invitation was sent.`, 'warning', 12000);
+        } else {
+          showToast(`Student and login account created, but the invitation email failed to deliver.`, 'warning', 12000);
         }
         setIsAddModalOpen(false);
         setStudentForm({ name: '', registerNumber: '', email: '', phone: '' });
         fetchStudents();
       }
     } catch (err) {
-      alert(err.message || 'Failed to create student');
+      showToast(err.message || 'Failed to create student', 'error');
     }
   };
 
   const handleBulkImport = async (e) => {
     e.preventDefault();
-    if (!csvContent.trim()) return;
+    if (!selectedCollege || !selectedDept || !selectedCourse || !selectedBatch) {
+      showToast('Choose a college, department, course, and batch before importing students.', 'warning');
+      return;
+    }
+    if (csvContent.split(/\r?\n/).filter((line) => line.trim()).length < 2) {
+      showToast('Add at least one student row to the CSV before importing.', 'warning');
+      return;
+    }
 
     setImporting(true);
     setImportResult(null);
@@ -157,6 +174,7 @@ export default function StudentsPage() {
       const res = await studentApi.importCsv(payload);
       if (res.success) {
         setImportResult(res);
+        setCsvContent('registerNumber,name,email,department,course,batch\n');
         fetchStudents();
       }
     } catch (err) {
@@ -169,14 +187,19 @@ export default function StudentsPage() {
     }
   };
 
-  const handleDeleteStudent = async (id) => {
-    if (!window.confirm('Are you sure you want to delete this student record?')) return;
+  const handleDeleteStudent = (id) => {
+    setDeleteStudentId(id);
+  };
+
+  const confirmDeleteStudent = async () => {
+    if (!deleteStudentId) return;
     try {
-      await studentApi.delete(id);
-      if (selectedStudent?._id === id) setSelectedStudent(null);
+      await studentApi.delete(deleteStudentId);
+      if (selectedStudent?._id === deleteStudentId) setSelectedStudent(null);
+      setDeleteStudentId(null);
       fetchStudents();
     } catch (err) {
-      alert(err.message || 'Failed to delete student');
+      showToast(err.message || 'Failed to delete student', 'error');
     }
   };
 
@@ -206,7 +229,7 @@ export default function StudentsPage() {
   const handleDocumentUpload = async (e) => {
     e.preventDefault();
     if (!uploadForm.file) {
-      alert('Please select an academic PDF/image file to upload.');
+      setUploadMessage({ type: 'error', text: 'Please select an academic PDF/image file to upload.' });
       return;
     }
 
@@ -225,7 +248,7 @@ export default function StudentsPage() {
       if (res.success) {
         setUploadMessage({
           type: 'success',
-          text: `✅ Document Stored on IPFS! CID: ${res.data.ipfsCid}`,
+          text: 'Document encrypted and stored. Downloads require authorized access.',
           data: res.data,
         });
         setUploadForm({ ...uploadForm, file: null });
@@ -245,12 +268,12 @@ export default function StudentsPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
-      <Navbar />
+      <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} isSidebarOpen={sidebarOpen} />
 
       <div className="flex-1 flex">
-        <Sidebar />
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        <main className="flex-1 p-6 max-w-7xl mx-auto w-full space-y-6">
+        <main className="flex-1 min-w-0 p-6 max-w-7xl mx-auto w-full space-y-6">
           {/* Top Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
             <div>
@@ -262,11 +285,11 @@ export default function StudentsPage() {
                 Student Roster & Verification Records
               </h1>
               <p className="text-xs text-slate-500 mt-1">
-                Filter students by College ➔ Department ➔ Course ➔ Batch. Import bulk student rosters via CSV or register manually.
+                View student records within your assigned access scope.
               </p>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            {canManageStudents && <div className="flex items-center gap-2.5">
               <Button
                 variant="outline"
                 size="md"
@@ -284,7 +307,7 @@ export default function StudentsPage() {
               >
                 Add Student
               </Button>
-            </div>
+            </div>}
           </div>
 
           {/* Cascading Hierarchy Selector */}
@@ -359,7 +382,7 @@ export default function StudentsPage() {
                           <div className="text-[10px] text-slate-500">{student.department}</div>
                         </td>
                         <td className="p-3.5 text-slate-600">
-                          {student.institution || student.college?.collegeName || 'ABC Engineering College'}
+                          {student.institution || student.college?.collegeName || 'Institution not provided'}
                         </td>
                         <td className="p-3.5 font-mono text-slate-600">{student.batch}</td>
                         <td className="p-3.5">
@@ -381,13 +404,13 @@ export default function StudentsPage() {
                           >
                             View Profile
                           </Button>
-                          <button
+                          {canDeleteStudents && <button
                             onClick={() => handleDeleteStudent(student._id)}
                             className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition"
                             title="Delete Student"
                           >
                             <Trash2 className="w-4 h-4" />
-                          </button>
+                          </button>}
                         </td>
                       </tr>
                     ))
@@ -421,7 +444,7 @@ export default function StudentsPage() {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         title="Register New Student"
-        subtitle={`Target: ${selectedCollege?.collegeName || 'ABC College'} • ${selectedBatch?.name || '2023-2027'}`}
+        subtitle={selectedCollege && selectedBatch ? `${selectedCollege.collegeName} • ${selectedBatch.name}` : 'Choose the academic scope above before saving'}
       >
         <form onSubmit={handleCreateStudent} className="space-y-4">
           <Input
@@ -488,8 +511,8 @@ export default function StudentsPage() {
               rows="6"
               value={csvContent}
               onChange={(e) => setCsvContent(e.target.value)}
-              placeholder="registerNumber,name,email,department,course,batch&#10;23CSE001,Sri Abhirami,student1@example.com,CSE,B.E CSE,2023-2027"
-              className="w-full bg-slate-900 text-emerald-400 font-mono text-[11px] p-3 rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="registerNumber,name,email,department,course,batch&#10;REG123,Student Name,student@example.edu,Department,Program,Batch"
+              className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-[11px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
@@ -521,25 +544,26 @@ export default function StudentsPage() {
                   <div className="bg-white p-2 rounded-lg border border-slate-200"><span className="text-rose-600 block">Invalid</span><span className="font-bold text-rose-600">{importResult.stats.invalidCount}</span></div>
                 </div>
               )}
-              {importResult.invitations?.some((invitation) => invitation.setupLink) && (
-                <details className="mt-3 text-xs">
-                  <summary className="cursor-pointer font-semibold">Password setup links</summary>
-                  <ul className="mt-2 max-h-40 space-y-1 overflow-y-auto">
-                    {importResult.invitations.filter((invitation) => invitation.setupLink).map((invitation) => (
-                      <li key={invitation.email}>
-                        <span className="mr-2">{invitation.email}</span>
-                        <a className="break-all text-indigo-700 underline" href={invitation.setupLink} target="_blank" rel="noreferrer">
-                          Open setup link
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+              {importResult.deliveryFailures > 0 && (
+                <div className="mt-2 text-xs font-semibold text-amber-800">
+                  {importResult.deliveryFailures} account(s) created, but invitation email delivery failed.
+                </div>
               )}
               {importResult.accountFailures > 0 && (
-                <div className="mt-2 text-xs font-semibold">
-                  {importResult.accountFailures} student account(s) could not be created. Check the import results before retrying.
+                <div className="mt-2 text-xs font-semibold text-rose-800">
+                  {importResult.accountFailures} account(s) could not be created and their new student rows were rolled back.
                 </div>
+              )}
+              {importResult.invitations?.length > 0 && (
+                <ul className="mt-3 max-h-40 space-y-1 overflow-y-auto text-xs">
+                  {importResult.invitations.map((invitation) => (
+                    <li key={`${invitation.registerNumber}-${invitation.email}`}>
+                      <span className="font-semibold">{invitation.registerNumber}</span>
+                      <span className="mx-1 text-slate-400">{invitation.email}</span>
+                      <span>{invitation.status.replaceAll('_', ' ')}</span>
+                    </li>
+                  ))}
+                </ul>
               )}
             </div>
           )}
@@ -574,16 +598,16 @@ export default function StudentsPage() {
             <div className="flex items-center justify-between bg-slate-50 p-3.5 rounded-xl border border-slate-200">
               <div className="text-slate-600">
                 <span className="font-semibold text-slate-900">Institution: </span>
-                {selectedStudent.institution || 'ABC Engineering College'}
+                {selectedStudent.institution || selectedStudent.college?.collegeName || 'Institution not provided'}
               </div>
-              <Button
+              {canUploadDocuments && <Button
                 variant="success"
                 size="sm"
                 icon={Upload}
                 onClick={() => setIsUploadModalOpen(true)}
               >
                 Upload Academic Document
-              </Button>
+              </Button>}
             </div>
 
             {/* Verification Metadata Summary Cards */}
@@ -636,7 +660,7 @@ export default function StudentsPage() {
                     <tr>
                       <th className="p-3 pl-4">Document Type</th>
                       <th className="p-3">Semester</th>
-                      <th className="p-3">IPFS CID</th>
+                      <th className="p-3">Storage</th>
                       <th className="p-3">SHA-256 Hash</th>
                       <th className="p-3">Status</th>
                       <th className="p-3 pr-4 text-right">Action</th>
@@ -652,7 +676,7 @@ export default function StudentsPage() {
                           <td className="p-3 text-slate-500">{doc.semester}</td>
                           <td className="p-3 font-mono text-[11px] text-teal-700">
                             <span className="bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
-                              {doc.ipfsCid.slice(0, 14)}...{doc.ipfsCid.slice(-6)}
+                              Encrypted private IPFS
                             </span>
                           </td>
                           <td className="p-3 font-mono text-[11px] text-indigo-600">
@@ -660,19 +684,19 @@ export default function StudentsPage() {
                           </td>
                           <td className="p-3">
                             <Badge variant="emerald" icon={CheckCircle}>
-                              IPFS Stored
+                              Encrypted & stored
                             </Badge>
                           </td>
                           <td className="p-3 pr-4 text-right">
-                            <a
-                              href={doc.ipfsUrl || `/api/documents/ipfs/${doc.ipfsCid}`}
-                              target="_blank"
-                              rel="noreferrer"
+                            <button
+                              type="button"
+                              onClick={() => documentApi.download(doc.downloadUrl, doc.fileName || `${doc.certificateId}.pdf`)
+                                .catch((err) => showToast(err.message || 'Document download failed.', 'error'))}
                               className="inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] px-2.5 py-1 rounded-lg border border-indigo-200 transition font-semibold"
                             >
                               <ExternalLink className="w-3 h-3" />
-                              View
-                            </a>
+                              Download securely
+                            </button>
                           </td>
                         </tr>
                       ))
@@ -760,6 +784,18 @@ export default function StudentsPage() {
             </Button>
           </div>
         </form>
+      </Modal>
+
+      <Modal
+        isOpen={Boolean(deleteStudentId)}
+        onClose={() => setDeleteStudentId(null)}
+        title="Delete student record?"
+        subtitle="This action cannot be undone."
+      >
+        <div className="flex justify-end gap-2">
+          <Button variant="ghost" onClick={() => setDeleteStudentId(null)}>Cancel</Button>
+          <Button variant="danger" onClick={confirmDeleteStudent}>Delete student</Button>
+        </div>
       </Modal>
     </div>
   );

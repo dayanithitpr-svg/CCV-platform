@@ -74,7 +74,7 @@ Read-Only RPC + Backend
 
 ### Prerequisites
 
-* Node.js (v18 or higher)
+* Node.js v22.13 or newer; use a currently supported LTS release (Node.js 24+ is recommended for new deployments).
 * npm or yarn
 
 ### 1. Installation
@@ -97,6 +97,14 @@ npm run compile:contracts
 npm run test:contracts
 ```
 
+For a full browser/API lifecycle run against a disposable MongoDB and a loopback Hardhat node, run:
+
+```bash
+cd frontend && npm run test:e2e:live
+```
+
+This test-only chain reports chain ID `80002` to exercise the production network checks, but it runs on `127.0.0.1` and is not Polygon Amoy. The runner creates and removes its isolated database and generated test PDFs; it does not use Pinata or SMTP.
+
 ### 3. Deploy Smart Contract
 
 Deploy contract to local Hardhat node or Polygon Amoy testnet. The deployment script automatically exports the address and ABI to frontend and backend configurations:
@@ -109,29 +117,28 @@ npm run deploy:local
 cd blockchain && npm run deploy:amoy
 ```
 
-### 4. Seed Database & Start Applications
+### 4. Configure a Disposable Development Database & Start Applications
 
-Populate sample students, courses, certificates, and default admin accounts:
+The existing `blockcert_db` database contains project data. Do not run seed or account-creation commands against it. For local development, configure `.env` to use a separate, disposable database before starting the backend:
+
+```env
+NODE_ENV=development
+MONGODB_URI=mongodb://127.0.0.1:27017/blockcert_dev
+MONGODB_EXPECTED_DB=blockcert_dev
+```
+
+Only use the seed or initial-admin commands after checking their behavior and confirming that the configured target is disposable. The initial-admin command creates a Super Admin; it does not reset an existing account. No default login credentials are provided.
+
+Start the applications after configuring the database and the integrations required for the functionality being exercised:
 
 ```bash
-# Seed database with sample records
-npm run seed:backend
-
-# Start backend and frontend concurrently
 npm run dev
 ```
 
 * **Frontend**: [http://localhost:5173](http://localhost:5173)
 * **Backend API**: [http://localhost:5000](http://localhost:5000)
 
----
-
-## 🔑 Default Login Credentials
-
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Institution Admin** | `admin@blockcert.io` | `admin123` |
-| **Student** | `student@blockcert.io` | `student123` |
+The frontend uses `/api` by default, which works with the included Vite development proxy and with a same-origin production reverse proxy. For a separately hosted production API, set `VITE_API_BASE_URL=https://api.your-domain.edu/api` in the frontend build environment and allow the frontend origin in the backend's `CORS_ORIGIN` setting. `VITE_*` values are public and must not contain secrets.
 
 ---
 

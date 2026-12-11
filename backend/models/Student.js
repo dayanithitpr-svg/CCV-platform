@@ -16,11 +16,11 @@ const StudentSchema = new mongoose.Schema(
 
     // Text Fallbacks for Search & Filtering
     department: { type: String, required: true },
-    degree: { type: String, default: "B.E Computer Science and Engineering" },
-    institution: { type: String, default: "ABC Engineering College" },
-    university: { type: String, default: "XYZ University" },
+    degree: { type: String, default: "" },
+    institution: { type: String, default: "" },
+    university: { type: String, default: "" },
     batch: { type: String, required: true },
-    graduationYear: { type: Number, default: 2027 },
+    graduationYear: { type: Number, default: null },
     walletAddress: { type: String, default: "" },
 
     // Academic Record Verification Metadata

@@ -1,44 +1,109 @@
 const nodemailer = require("nodemailer");
+const { getFrontendBaseUrl } = require("./qrService");
+
+function resolveAppUrl(appUrl) {
+  const configuredUrl = typeof appUrl === "string" ? appUrl.trim() : "";
+  const baseUrl = configuredUrl || getFrontendBaseUrl();
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(baseUrl);
+  } catch {
+    throw new Error("Email application URL must be a valid absolute URL.");
+  }
+  if (!["http:", "https:"].includes(parsedUrl.protocol) ||
+      parsedUrl.username || parsedUrl.password || parsedUrl.search || parsedUrl.hash) {
+    throw new Error("Email application URL must be an HTTP(S) URL without credentials, query, or fragment.");
+  }
+  if (process.env.NODE_ENV === "production" && parsedUrl.protocol !== "https:") {
+    throw new Error("Email application URL must use HTTPS in production.");
+  }
+  return parsedUrl.toString().replace(/\/+$/, "");
+}
+
+function getSmtpConfig() {
+  const host = typeof process.env.SMTP_HOST === "string" ? process.env.SMTP_HOST.trim() : "";
+  const user = typeof process.env.SMTP_USER === "string" ? process.env.SMTP_USER.trim() : "";
+  const password = typeof process.env.SMTP_PASSWORD === "string" ? process.env.SMTP_PASSWORD : "";
+  const configuredPort = typeof process.env.SMTP_PORT === "string" ? process.env.SMTP_PORT.trim() : "";
+  const port = configuredPort ? Number(configuredPort) : 587;
+
+  if (!host || host.length > 253 || /\s/.test(host) || !/^[A-Za-z0-9.-]+$/.test(host) ||
+      !user || !password.trim() || !Number.isInteger(port) || port < 1 || port > 65535) {
+    return null;
+  }
+
+  return {
+    host,
+    port,
+    user,
+    password,
+    secure: port === 465,
+    requireTLS: port !== 465,
+  };
+}
 
 function isSmtpConfigured() {
-  return Boolean(
-    process.env.SMTP_HOST &&
-    process.env.SMTP_USER &&
-    process.env.SMTP_PASSWORD
-  );
+  const configuredFrom = typeof process.env.EMAIL_FROM === "string" ? process.env.EMAIL_FROM.trim() : "";
+  if (configuredFrom && !isValidEmailFrom(configuredFrom)) return false;
+  if (process.env.NODE_ENV === "production" && !configuredFrom) return false;
+  return Boolean(getSmtpConfig());
+}
+
+function isValidEmailFrom(value) {
+  if (typeof value !== "string" || value.length > 320 || /[\r\n\0]/.test(value)) return false;
+  const trimmed = value.trim();
+  const displayNameAddress = /<([^<>]+)>$/.exec(trimmed);
+  const address = (displayNameAddress ? displayNameAddress[1] : trimmed).trim();
+  return /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z]{2,63}$/i.test(address);
+}
+
+function getEmailFrom(fallback) {
+  const configuredFrom = typeof process.env.EMAIL_FROM === "string" ? process.env.EMAIL_FROM.trim() : "";
+  if (!configuredFrom) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("EMAIL_FROM is required in production.");
+    }
+    return fallback;
+  }
+  if (!isValidEmailFrom(configuredFrom)) throw new Error("EMAIL_FROM must contain one valid sender address.");
+  return configuredFrom;
 }
 
 function getTransporter() {
-  if (!isSmtpConfigured()) return null;
+  const config = getSmtpConfig();
+  if (!config) return null;
 
   return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT) || 587,
-    secure: Number(process.env.SMTP_PORT) === 465,
+    host: config.host,
+    port: config.port,
+    secure: config.secure,
+    requireTLS: config.requireTLS,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
     auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASSWORD,
+      user: config.user,
+      pass: config.password,
     },
   });
 }
 
-const sendVerificationEmail = async (email, token, appUrl = "http://localhost:5173") => {
-  const verifyLink = `${appUrl}/verify-email?token=${token}`;
+const sendVerificationEmail = async (email, token, appUrl) => {
+  const verifyLink = `${resolveAppUrl(appUrl)}/verify-email#token=${encodeURIComponent(token)}`;
 
   if (!isSmtpConfigured()) {
-    console.warn(`⚠️ [Email Service] SMTP not configured. Verification link for ${email}: ${verifyLink}`);
+    console.warn("[Email Service] SMTP is not configured; verification email was not sent.");
     return {
       success: false,
       configured: false,
       message: "Email service is not configured in .env. Please set SMTP_HOST, SMTP_USER, and SMTP_PASSWORD.",
-      verifyLink,
     };
   }
 
   try {
     const transporter = getTransporter();
     const mailOptions = {
-      from: process.env.EMAIL_FROM || '"BlockCert Verification" <no-reply@blockcert.io>',
+      from: getEmailFrom('"BlockCert Verification" <no-reply@blockcert.io>'),
       to: email,
       subject: "Verify your BlockCert Account",
       html: `
@@ -56,31 +121,53 @@ const sendVerificationEmail = async (email, token, appUrl = "http://localhost:51
     };
 
     const info = await transporter.sendMail(mailOptions);
-    console.log(`✅ [Email Service] Verification email sent to ${email}: ${info.messageId}`);
+    console.log("[Email Service] Verification email sent.");
     return { success: true, configured: true, messageId: info.messageId };
-  } catch (err) {
-    console.error(`❌ [Email Service] Failed to send verification email to ${email}:`, err.message);
-    return { success: false, configured: true, error: err.message };
+  } catch {
+    console.error("[Email Service] Verification email delivery failed.");
+    return { success: false, configured: true, error: "Email delivery failed." };
   }
 };
 
-const sendAdminInvitationEmail = async (email, collegeName, token, appUrl = "http://localhost:5173") => {
-  const setupLink = `${appUrl}/setup-password?token=${token}`;
+const sendVerificationOtpEmail = async (email, otp) => {
+  if (!isSmtpConfigured()) {
+    console.warn("[Email Service] SMTP is not configured; verification email was not sent.");
+    return { success: false, configured: false };
+  }
+
+  try {
+    const transporter = getTransporter();
+    await transporter.sendMail({
+      from: getEmailFrom('"BlockCert Verification" <no-reply@blockcert.io>'),
+      to: email,
+      subject: "Your BlockCert verification code",
+      text: `Your BlockCert verification code is ${otp}. It expires in 5 minutes.`,
+      html: `<p>Your BlockCert verification code is <strong>${otp}</strong>.</p><p>It expires in 5 minutes. If you did not request this code, ignore this email.</p>`,
+    });
+    console.log("[Email Service] Verification email sent.");
+    return { success: true, configured: true };
+  } catch {
+    console.error("[Email Service] Verification email delivery failed.");
+    return { success: false, configured: true, error: "Email delivery failed." };
+  }
+};
+
+const sendAdminInvitationEmail = async (email, collegeName, token, appUrl) => {
+  const setupLink = `${resolveAppUrl(appUrl)}/setup-password#token=${encodeURIComponent(token)}`;
 
   if (!isSmtpConfigured()) {
-    console.warn(`⚠️ [Email Service] SMTP not configured. Admin Invitation link for ${email} (${collegeName}): ${setupLink}`);
+    console.warn("[Email Service] SMTP is not configured; administrator invitation email was not sent.");
     return {
       success: false,
       configured: false,
       message: "Email service is not configured in .env. Please set SMTP_HOST, SMTP_USER, and SMTP_PASSWORD.",
-      setupLink,
     };
   }
 
   try {
     const transporter = getTransporter();
     const mailOptions = {
-      from: process.env.EMAIL_FROM || '"BlockCert Platform" <no-reply@blockcert.io>',
+      from: getEmailFrom('"BlockCert Platform" <no-reply@blockcert.io>'),
       to: email,
       subject: `Invitation: College Administrator Access for ${collegeName}`,
       html: `
@@ -99,26 +186,26 @@ const sendAdminInvitationEmail = async (email, collegeName, token, appUrl = "htt
     };
 
     const info = await transporter.sendMail(mailOptions);
-    console.log(`✅ [Email Service] Invitation email sent to ${email}: ${info.messageId}`);
+    console.log("[Email Service] Administrator invitation email sent.");
     return { success: true, configured: true, messageId: info.messageId };
-  } catch (err) {
-    console.error(`❌ [Email Service] Failed to send invitation to ${email}:`, err.message);
-    return { success: false, configured: true, error: err.message };
+  } catch {
+    console.error("[Email Service] Administrator invitation delivery failed.");
+    return { success: false, configured: true, error: "Email delivery failed." };
   }
 };
 
-const sendStudentInvitationEmail = async (email, token, appUrl = "http://localhost:5173") => {
-  const setupLink = `${appUrl}/setup-password?token=${token}`;
+const sendStudentInvitationEmail = async (email, token, appUrl) => {
+  const setupLink = `${resolveAppUrl(appUrl)}/setup-password#token=${encodeURIComponent(token)}`;
 
   if (!isSmtpConfigured()) {
-    console.warn(`⚠️ [Email Service] SMTP not configured. Student invitation email was not sent to ${email}.`);
-    return { success: false, configured: false, setupLink };
+    console.warn("[Email Service] SMTP is not configured; student invitation email was not sent.");
+    return { success: false, configured: false };
   }
 
   try {
     const transporter = getTransporter();
     const mailOptions = {
-      from: process.env.EMAIL_FROM || '"BlockCert Platform" <no-reply@blockcert.io>',
+      from: getEmailFrom('"BlockCert Platform" <no-reply@blockcert.io>'),
       to: email,
       subject: "Set up your BlockCert student account",
       html: `
@@ -137,31 +224,54 @@ const sendStudentInvitationEmail = async (email, token, appUrl = "http://localho
     };
 
     const info = await transporter.sendMail(mailOptions);
-    console.log(`✅ [Email Service] Student invitation sent to ${email}: ${info.messageId}`);
+    console.log("[Email Service] Student invitation email sent.");
     return { success: true, configured: true, messageId: info.messageId };
-  } catch (err) {
-    console.error(`❌ [Email Service] Failed to send student invitation to ${email}:`, err.message);
-    return { success: false, configured: true, setupLink, error: err.message };
+  } catch {
+    console.error("[Email Service] Student invitation delivery failed.");
+    return { success: false, configured: true, error: "Email delivery failed." };
   }
 };
 
-const sendPasswordResetEmail = async (email, token, appUrl = "http://localhost:5173") => {
-  const resetLink = `${appUrl}/reset-password?token=${token}`;
+const sendDepartmentInvitationEmail = async (email, departmentName, role, token, appUrl) => {
+  if (!isSmtpConfigured()) {
+    console.warn("[Email Service] SMTP is not configured; department invitation email was not sent.");
+    return { success: false, configured: false };
+  }
+
+  const setupLink = `${resolveAppUrl(appUrl)}/setup-password#token=${encodeURIComponent(token)}`;
+  const roleLabel = role === "department_admin" ? "Department Admin" : "Department Staff";
+  try {
+    const transporter = getTransporter();
+    await transporter.sendMail({
+      from: getEmailFrom('"BlockCert Platform" <no-reply@blockcert.io>'),
+      to: email,
+      subject: `BlockCert ${roleLabel} invitation`,
+      html: `<p>You have been invited as ${roleLabel} for ${departmentName}.</p><p><a href="${setupLink}">Set your password</a></p><p>This invitation expires in 7 days.</p>`,
+    });
+    console.log("[Email Service] Department invitation email sent.");
+    return { success: true, configured: true };
+  } catch {
+    console.error("[Email Service] Department invitation delivery failed.");
+    return { success: false, configured: true, error: "Email delivery failed." };
+  }
+};
+
+const sendPasswordResetEmail = async (email, token, appUrl) => {
+  const resetLink = `${resolveAppUrl(appUrl)}/reset-password#token=${encodeURIComponent(token)}`;
 
   if (!isSmtpConfigured()) {
-    console.warn(`⚠️ [Email Service] SMTP not configured. Password Reset link for ${email}: ${resetLink}`);
+    console.warn("[Email Service] SMTP is not configured; password reset email was not sent.");
     return {
       success: false,
       configured: false,
       message: "Email service is not configured in .env. Please set SMTP_HOST, SMTP_USER, and SMTP_PASSWORD.",
-      resetLink,
     };
   }
 
   try {
     const transporter = getTransporter();
     const mailOptions = {
-      from: process.env.EMAIL_FROM || '"BlockCert Security" <security@blockcert.io>',
+      from: getEmailFrom('"BlockCert Security" <security@blockcert.io>'),
       to: email,
       subject: "Password Reset Request for your BlockCert Account",
       html: `
@@ -180,18 +290,21 @@ const sendPasswordResetEmail = async (email, token, appUrl = "http://localhost:5
     };
 
     const info = await transporter.sendMail(mailOptions);
-    console.log(`✅ [Email Service] Password reset email sent to ${email}: ${info.messageId}`);
+    console.log("[Email Service] Password reset email sent.");
     return { success: true, configured: true, messageId: info.messageId };
-  } catch (err) {
-    console.error(`❌ [Email Service] Failed to send password reset email to ${email}:`, err.message);
-    return { success: false, configured: true, error: err.message };
+  } catch {
+    console.error("[Email Service] Password reset email delivery failed.");
+    return { success: false, configured: true, error: "Email delivery failed." };
   }
 };
 
 module.exports = {
+  getSmtpConfig,
   isSmtpConfigured,
   sendVerificationEmail,
+  sendVerificationOtpEmail,
   sendAdminInvitationEmail,
   sendStudentInvitationEmail,
+  sendDepartmentInvitationEmail,
   sendPasswordResetEmail,
 };

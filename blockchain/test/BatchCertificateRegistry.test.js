@@ -1,13 +1,18 @@
-const { expect } = require("chai");
-const { ethers } = require("hardhat");
+import { expect } from "chai";
+import hre from "hardhat";
 
 describe("BatchCertificateRegistry Smart Contract", function () {
+  let ethers;
   let contract;
   let owner;
   let issuer;
   let unauthorized;
   const batchId = "BATCH-2026-CSE-A";
   const merkleRoot = "0x8f3c2a1b9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b";
+
+  before(async function () {
+    ({ ethers } = await hre.network.create());
+  });
 
   beforeEach(async function () {
     [owner, issuer, unauthorized] = await ethers.getSigners();

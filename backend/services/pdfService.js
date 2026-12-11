@@ -1,23 +1,34 @@
 const PDFDocument = require("pdfkit");
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { generateQRCodeDataURI } = require("./qrService");
 
 /**
- * Generate PDF Certificate and store off-chain in uploads directory
+ * Generate PDF Certificate and store it under the private uploads directory
  * @param {Object} certificateData
  * @returns {Promise<string>} Relative file path to generated PDF
  */
 async function generateCertificatePDF(certificateData) {
-  const uploadsDir = path.join(__dirname, "../uploads");
+  const uploadsDir = path.join(__dirname, "../private-uploads");
   if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true });
   }
 
-  const filename = `cert_${certificateData.certificateId.replace(/[^a-zA-Z0-9-]/g, "_")}.pdf`;
+  const safeCertificateId = String(certificateData.certificateId || "credential")
+    .replace(/[^a-zA-Z0-9_-]/g, "_");
+  const filename = `cert_${safeCertificateId}_${crypto.randomUUID()}.pdf`;
   const filePath = path.join(uploadsDir, filename);
+  const qrDataUri = await generateQRCodeDataURI(certificateData.certificateId);
 
-  return new Promise(async (resolve, reject) => {
+  return new Promise((resolve, reject) => {
+    let ownsFile = false;
+    let writeStream = null;
+    const cleanupAndReject = (error) => {
+      if (ownsFile) fs.promises.unlink(filePath).catch(() => {});
+      reject(error);
+    };
+
     try {
       const doc = new PDFDocument({
         layout: "landscape",
@@ -25,7 +36,13 @@ async function generateCertificatePDF(certificateData) {
         margin: 40,
       });
 
-      const writeStream = fs.createWriteStream(filePath);
+      writeStream = fs.createWriteStream(filePath, { flags: "wx" });
+      writeStream.once("open", () => { ownsFile = true; });
+      writeStream.on("error", cleanupAndReject);
+      doc.on("error", (error) => {
+        writeStream.destroy();
+        cleanupAndReject(error);
+      });
       doc.pipe(writeStream);
 
       // Certificate Outer Border
@@ -55,7 +72,7 @@ async function generateCertificatePDF(certificateData) {
         .fillColor("#6366f1")
         .fontSize(14)
         .font("Helvetica-Bold")
-        .text("OFFICIAL BLOCKCHAIN-ANCHORED CREDENTIAL", { align: "center" });
+        .text(certificateData.statusLabel || "DRAFT CREDENTIAL — NOT ISSUED", { align: "center" });
 
       doc.moveDown(1);
       doc
@@ -101,7 +118,6 @@ async function generateCertificatePDF(certificateData) {
         );
 
       // Footer Section: Blockchain Info & QR Code
-      const qrDataUri = await generateQRCodeDataURI(certificateData.certificateId);
       const qrBase64 = qrDataUri.replace(/^data:image\/png;base64,/, "");
       const qrBuffer = Buffer.from(qrBase64, "base64");
 
@@ -112,7 +128,7 @@ async function generateCertificatePDF(certificateData) {
         .fillColor("#64748b")
         .fontSize(8)
         .font("Helvetica-Bold")
-        .text("SCAN QR CODE TO VERIFY ON-CHAIN", 60, yPosition + 95);
+        .text("SCAN QR CODE TO CHECK CURRENT VERIFICATION STATUS", 60, yPosition + 95);
 
       // Metadata box on the right
       doc
@@ -134,7 +150,7 @@ async function generateCertificatePDF(certificateData) {
         .fontSize(8)
         .font("Helvetica")
         .text(
-          `Blockchain: Polygon | Tx: ${certificateData.transactionHash || "Pending Confirmation"}`,
+          `Blockchain: ${certificateData.transactionHash || "Pending Confirmation"}`,
           200,
           yPosition + 45,
           { width: 500 }
@@ -144,19 +160,15 @@ async function generateCertificatePDF(certificateData) {
         .fillColor("#16a34a")
         .fontSize(10)
         .font("Helvetica-Bold")
-        .text("Status: BLOCKCHAIN VERIFIED", 200, yPosition + 65);
-
-      doc.end();
+        .text(`Status: ${certificateData.statusLabel || "DRAFT — NOT ISSUED"}`, 200, yPosition + 65);
 
       writeStream.on("finish", () => {
-        resolve(`/uploads/${filename}`);
+        resolve(`/private-uploads/${filename}`);
       });
-
-      writeStream.on("error", (err) => {
-        reject(err);
-      });
+      doc.end();
     } catch (err) {
-      reject(err);
+      if (writeStream && !writeStream.destroyed) writeStream.destroy();
+      cleanupAndReject(err);
     }
   });
 }

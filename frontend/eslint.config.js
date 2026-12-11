@@ -1,0 +1,72 @@
+import js from "@eslint/js";
+
+const readonlyGlobals = Object.fromEntries(
+  [
+    "alert",
+    "atob",
+    "Blob",
+    "Buffer",
+    "btoa",
+    "cancelAnimationFrame",
+    "clearImmediate",
+    "clearInterval",
+    "clearTimeout",
+    "confirm",
+    "console",
+    "crypto",
+    "CustomEvent",
+    "document",
+    "DOMParser",
+    "Event",
+    "fetch",
+    "File",
+    "FileReader",
+    "FormData",
+    "history",
+    "HTMLInputElement",
+    "HTMLSelectElement",
+    "HTMLElement",
+    "Image",
+    "IntersectionObserver",
+    "localStorage",
+    "location",
+    "MutationObserver",
+    "navigator",
+    "Node",
+    "performance",
+    "process",
+    "prompt",
+    "requestAnimationFrame",
+    "ResizeObserver",
+    "sessionStorage",
+    "setImmediate",
+    "setInterval",
+    "setTimeout",
+    "structuredClone",
+    "TextEncoder",
+    "URL",
+    "URLSearchParams",
+    "window",
+  ].map((name) => [name, "readonly"])
+);
+
+export default [
+  {
+    ignores: ["dist/**", "node_modules/**", "playwright-report/**", "test-results/**"],
+  },
+  {
+    ...js.configs.recommended,
+    files: ["**/*.js", "**/*.jsx"],
+    languageOptions: {
+      ...js.configs.recommended.languageOptions,
+      ecmaVersion: "latest",
+      sourceType: "module",
+      parserOptions: { ecmaFeatures: { jsx: true } },
+      globals: readonlyGlobals,
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+      "no-unused-vars": ["error", { args: "none", argsIgnorePattern: "^_", varsIgnorePattern: "^React$|^_" }],
+    },
+  },
+];

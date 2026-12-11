@@ -34,13 +34,11 @@ export default function CascadingSelector({
       if (res.success && res.data.length > 0) {
         setColleges(res.data);
 
-        // Auto-select college if college admin or if no college selected
         if (isCollegeAdmin && user.collegeRef) {
           const matched = res.data.find((c) => c._id === user.collegeRef._id || c._id === user.collegeRef);
-          if (matched) setSelectedCollege(matched);
-          else setSelectedCollege(res.data[0]);
-        } else if (!selectedCollege) {
-          setSelectedCollege(res.data[0]);
+          setSelectedCollege(matched || null);
+        } else if (selectedCollege && !res.data.some((college) => college._id === selectedCollege._id)) {
+          setSelectedCollege(null);
         }
       }
     } catch (err) {
@@ -63,9 +61,7 @@ export default function CascadingSelector({
       const res = await departmentApi.getAll(`collegeId=${collegeId}`);
       if (res.success && res.data.length > 0) {
         setDepartments(res.data);
-        if (!selectedDept || !res.data.some((d) => d._id === selectedDept._id)) {
-          setSelectedDept(res.data[0]);
-        }
+        setSelectedDept((current) => res.data.some((department) => department._id === current?._id) ? current : null);
       } else {
         setDepartments([]);
         setSelectedDept(null);
@@ -91,9 +87,7 @@ export default function CascadingSelector({
       const res = await courseApi.getAll(`collegeId=${collegeId}&departmentId=${deptId}`);
       if (res.success && res.data.length > 0) {
         setCourses(res.data);
-        if (!selectedCourse || !res.data.some((c) => c._id === selectedCourse._id)) {
-          setSelectedCourse(res.data[0]);
-        }
+        setSelectedCourse((current) => res.data.some((course) => course._id === current?._id) ? current : null);
       } else {
         setCourses([]);
         setSelectedCourse(null);
@@ -119,9 +113,7 @@ export default function CascadingSelector({
       const res = await batchApi.getAll(`collegeId=${collegeId}&departmentId=${deptId}&courseId=${courseId}`);
       if (res.success && res.data.length > 0) {
         setBatches(res.data);
-        if (!selectedBatch || !res.data.some((b) => b._id === selectedBatch._id)) {
-          setSelectedBatch(res.data[0]);
-        }
+        setSelectedBatch((current) => res.data.some((batch) => batch._id === current?._id) ? current : null);
       } else {
         setBatches([]);
         setSelectedBatch(null);
@@ -145,20 +137,25 @@ export default function CascadingSelector({
   }, [selectedCollege, selectedDept, selectedCourse, selectedBatch]);
 
   return (
-    <div className="bg-slate-800/80 p-4 rounded-3xl border border-slate-700/60 shadow-xl backdrop-blur-md">
-      <div className="flex items-center gap-2 mb-3 text-xs font-bold text-slate-300 uppercase tracking-wider">
-        <Filter className="w-4 h-4 text-indigo-400" />
-        <span>Academic Hierarchy Filter</span>
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700">
+        <Filter className="h-4 w-4 text-indigo-600" />
+        <span>Choose academic scope</span>
       </div>
+
+      {isCollegeAdmin && !selectedCollege && (
+        <p role="status" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+          No college is assigned to this account. Contact a platform administrator before managing academic records.
+        </p>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
         {/* 1. Select College */}
         <div className="relative">
           <SearchableSelect
-            placeholder="Search college..."
+            placeholder="Choose a college..."
             icon={Building}
             disabled={isCollegeAdmin}
-            dark
             options={colleges.map((c) => ({
               value: c._id,
               label: c.collegeName,
@@ -177,24 +174,26 @@ export default function CascadingSelector({
 
         {/* 2. Select Department */}
         <div className="relative">
-          <div className="flex items-center gap-2 bg-slate-900/90 border border-slate-700 rounded-2xl px-3 py-2 text-white shadow-inner">
-            <Layers className="w-4 h-4 text-teal-400 shrink-0" />
+          <div className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-slate-900">
+            <Layers className="h-4 w-4 shrink-0 text-cyan-700" />
             <select
+              aria-label="Select department"
               value={selectedDept?._id || ''}
               onChange={(e) => {
                 const found = departments.find((d) => d._id === e.target.value);
                 setSelectedDept(found || null);
               }}
-              className="w-full bg-transparent text-white font-semibold focus:outline-none cursor-pointer"
+              className="w-full cursor-pointer bg-transparent text-sm font-medium text-slate-800 focus:outline-none"
             >
+              <option value="">Choose a department</option>
               {departments.length > 0 ? (
                 departments.map((d) => (
-                  <option key={d._id} value={d._id} className="bg-slate-900 text-white">
+                  <option key={d._id} value={d._id} className="bg-white text-slate-900">
                     {d.departmentName} ({d.departmentCode})
                   </option>
                 ))
               ) : (
-                <option value="" className="bg-slate-900 text-slate-400">All Departments</option>
+                <option value="" disabled className="bg-white text-slate-500">No departments available</option>
               )}
             </select>
           </div>
@@ -203,9 +202,9 @@ export default function CascadingSelector({
         {/* 3. Select Course */}
         <div className="relative">
           <SearchableSelect
-            placeholder="Search course..."
+            placeholder="Choose a course..."
             icon={BookOpen}
-            dark
+            disabled={!selectedDept || !courses.length}
             options={courses.map((c) => ({
               value: c._id,
               label: c.courseName || c.name,
@@ -224,24 +223,26 @@ export default function CascadingSelector({
 
         {/* 4. Select Batch */}
         <div className="relative">
-          <div className="flex items-center gap-2 bg-slate-900/90 border border-slate-700 rounded-2xl px-3 py-2 text-white shadow-inner">
-            <Calendar className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-slate-900">
+            <Calendar className="h-4 w-4 shrink-0 text-emerald-700" />
             <select
+              aria-label="Select batch"
               value={selectedBatch?._id || ''}
               onChange={(e) => {
                 const found = batches.find((b) => b._id === e.target.value);
                 setSelectedBatch(found || null);
               }}
-              className="w-full bg-transparent text-white font-semibold focus:outline-none cursor-pointer"
+              className="w-full cursor-pointer bg-transparent text-sm font-medium text-slate-800 focus:outline-none"
             >
+              <option value="">Choose a batch</option>
               {batches.length > 0 ? (
                 batches.map((b) => (
-                  <option key={b._id} value={b._id} className="bg-slate-900 text-white">
+                  <option key={b._id} value={b._id} className="bg-white text-slate-900">
                     Batch {b.name}
                   </option>
                 ))
               ) : (
-                <option value="" className="bg-slate-900 text-slate-400">All Batches</option>
+                <option value="" disabled className="bg-white text-slate-500">No batches available</option>
               )}
             </select>
           </div>

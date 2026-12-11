@@ -1,15 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import Sidebar from '../components/Sidebar';
-import StatusBadge from '../components/StatusBadge';
+import CascadingSelector from '../components/CascadingSelector';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
-import Select from '../components/ui/Select';
 import Badge from '../components/ui/Badge';
 import Modal from '../components/ui/Modal';
 import EmptyState from '../components/ui/EmptyState';
 import { TableSkeleton } from '../components/ui/Skeleton';
 import { batchApi } from '../services/api';
+import { useToast } from '../context/ToastContext';
+import { useAuth } from '../context/AuthContext';
 import {
   Layers,
   Plus,
@@ -17,10 +18,7 @@ import {
   Cpu,
   CheckCircle,
   AlertCircle,
-  ExternalLink,
-  Award,
   Sparkles,
-  ChevronRight,
   X,
   Lock,
   GitCommit,
@@ -28,58 +26,84 @@ import {
 } from 'lucide-react';
 
 export default function BatchManagementPage() {
+  const { user } = useAuth();
+  const canOperateBatches = ['admin', 'super_admin', 'college_admin'].includes(user?.role);
+  const { showToast } = useToast();
   const [batches, setBatches] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Create Batch Modal State
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [newBatchData, setNewBatchData] = useState({
-    batchId: `BATCH-2026-CSE-${Math.floor(100 + Math.random() * 900)}`,
-    name: 'Computer Science Class of 2026',
-    department: 'Computer Science',
-    academicYear: '2026',
+    batchId: '',
+    name: '',
+    academicYear: '',
+    startYear: '',
+    endYear: '',
   });
+
+  const [selectedCollege, setSelectedCollege] = useState(null);
+  const [selectedDept, setSelectedDept] = useState(null);
+  const [selectedCourse, setSelectedCourse] = useState(null);
+  const [selectedBatch, setSelectedBatch] = useState(null);
 
   // Merkle Tree Preview Modal State
   const [treePreview, setTreePreview] = useState(null);
   const [processingBatchId, setProcessingBatchId] = useState(null);
   const [anchoringBatchId, setAnchoringBatchId] = useState(null);
+  const [anchorTarget, setAnchorTarget] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
 
-  useEffect(() => {
-    fetchBatches();
-  }, []);
-
-  const fetchBatches = async () => {
+  const fetchBatches = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await batchApi.getAll();
+      const params = new URLSearchParams();
+      if (selectedCollege) params.set('collegeId', selectedCollege._id);
+      if (selectedDept) params.set('departmentId', selectedDept._id);
+      if (selectedCourse) params.set('courseId', selectedCourse._id);
+      if (selectedBatch) params.set('batchId', selectedBatch._id);
+      const query = params.toString();
+      const res = await batchApi.getAll(query);
       if (res.success) {
         setBatches(res.data);
+      } else {
+        throw new Error(res.message || 'Batches could not be loaded.');
       }
     } catch (err) {
       console.error("Fetch batches error:", err);
+      setErrorMsg(err.message || 'Batches could not be loaded.');
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedCollege, selectedDept, selectedCourse, selectedBatch]);
+
+  useEffect(() => {
+    fetchBatches();
+  }, [fetchBatches]);
 
   const handleCreateBatch = async (e) => {
     e.preventDefault();
+    if (!selectedCollege || !selectedDept || !selectedCourse) {
+      showToast('Choose a college, department, and course before creating a batch.', 'warning');
+      return;
+    }
     try {
-      const res = await batchApi.create(newBatchData);
+      const res = await batchApi.create({
+        ...newBatchData,
+        startYear: Number(newBatchData.startYear),
+        endYear: Number(newBatchData.endYear),
+        collegeId: selectedCollege._id,
+        departmentId: selectedDept._id,
+        courseId: selectedCourse._id,
+      });
       if (res.success) {
         setIsCreateModalOpen(false);
-        setNewBatchData({
-          batchId: `BATCH-2026-CSE-${Math.floor(100 + Math.random() * 900)}`,
-          name: 'Computer Science Class of 2026',
-          department: 'Computer Science',
-          academicYear: '2026',
-        });
+        setNewBatchData({ batchId: '', name: '', academicYear: '', startYear: '', endYear: '' });
         fetchBatches();
       }
     } catch (err) {
-      alert(err.message || 'Failed to create batch');
+      setErrorMsg(err.message || 'Failed to create batch');
     }
   };
 
@@ -93,7 +117,7 @@ export default function BatchManagementPage() {
         fetchBatches();
       }
     } catch (err) {
-      alert(err.message || 'Failed to generate Merkle Root for batch');
+      setErrorMsg(err.message || 'Failed to generate Merkle Root for batch');
     } finally {
       setProcessingBatchId(null);
     }
@@ -101,22 +125,24 @@ export default function BatchManagementPage() {
 
   const handleAnchorBatch = async (batch) => {
     if (!batch.merkleRoot) {
-      alert("Please click 'Generate Merkle Root' first before anchoring to Polygon.");
+      setErrorMsg("Generate the Merkle Root before anchoring this batch to Polygon.");
       return;
     }
+    setAnchorTarget(batch);
+  };
 
-    if (!window.confirm(`Anchor Merkle Root for Batch '${batch.batchId}' on Polygon PoS?\n\nThis will execute 1 backend transaction representing all ${batch.totalCertificates || 'batch'} certificates.`)) {
-      return;
-    }
-
+  const confirmAnchorBatch = async () => {
+    if (!anchorTarget) return;
+    const batch = anchorTarget;
+    setAnchorTarget(null);
     setAnchoringBatchId(batch.batchId);
     setErrorMsg('');
 
     try {
       const res = await batchApi.anchor(batch.batchId);
       if (res.success) {
-        const txHash = res.data?.chainResult?.transactionHash || res.data?.batch?.transactionHash || 'Confirmed';
-        alert(`✅ Merkle Root Batch '${batch.batchId}' successfully anchored on Polygon!\n\nTx: ${txHash}`);
+        const txHash = res.data?.chainResult?.transactionHash || res.data?.batch?.transactionHash;
+        showToast(txHash ? `Batch '${batch.batchId}' anchored. Transaction: ${txHash}` : `Batch '${batch.batchId}' anchored successfully.`, 'success', 10000);
         fetchBatches();
       } else {
         throw new Error(res.message || 'Batch anchoring failed');
@@ -131,36 +157,37 @@ export default function BatchManagementPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
-      <Navbar />
+      <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} isSidebarOpen={sidebarOpen} />
 
       <div className="flex-1 flex">
-        <Sidebar />
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        <main className="flex-1 p-6 max-w-7xl mx-auto w-full space-y-6">
+        <main className="flex-1 min-w-0 p-6 max-w-7xl mx-auto w-full space-y-6">
           {/* Header Card */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
             <div>
               <div className="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Merkle Tree Architecture: 8,000 Credentials → 1 Polygon Tx</span>
+                <span>Certificate batch operations</span>
               </div>
               <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
                 <Layers className="w-6 h-6 text-indigo-600" />
                 Merkle Batch Management Engine
               </h1>
               <p className="text-xs text-slate-500 mt-1">
-                Group thousands of student credentials into Merkle Trees and anchor single 32-byte Merkle Roots on Polygon backend signer.
+                Prepare certificate batches, calculate their Merkle roots, and request blockchain anchoring.
               </p>
             </div>
 
-            <Button
+            {canOperateBatches && <Button
               variant="primary"
               size="md"
               onClick={() => setIsCreateModalOpen(true)}
+              disabled={!selectedCollege || !selectedDept || !selectedCourse}
               icon={Plus}
             >
               Create New Batch
-            </Button>
+            </Button>}
           </div>
 
           {errorMsg && (
@@ -173,38 +200,49 @@ export default function BatchManagementPage() {
             </div>
           )}
 
+          <CascadingSelector
+            selectedCollege={selectedCollege}
+            setSelectedCollege={setSelectedCollege}
+            selectedDept={selectedDept}
+            setSelectedDept={setSelectedDept}
+            selectedCourse={selectedCourse}
+            setSelectedCourse={setSelectedCourse}
+            selectedBatch={selectedBatch}
+            setSelectedBatch={setSelectedBatch}
+          />
+
           {/* Scaling Banner Card */}
-          <div className="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 shadow-lg grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="space-y-1">
-              <div className="text-slate-400 text-[10px] uppercase tracking-wider font-bold">Scaling Architecture</div>
-              <div className="text-lg font-extrabold text-indigo-300 flex items-center gap-2">
-                <GitCommit className="w-4 h-4 text-indigo-400" />
+              <div className="text-slate-500 text-[10px] uppercase tracking-wider font-bold">Batch integrity</div>
+              <div className="text-lg font-extrabold text-indigo-700 flex items-center gap-2">
+                <GitCommit className="w-4 h-4 text-indigo-600" />
                 Merkle Tree Batching
               </div>
-              <p className="text-[11px] text-slate-400">
-                Compresses thousands of student certificates into 1 cryptographic 32-byte Merkle Root per batch.
+              <p className="text-[11px] leading-5 text-slate-600">
+                Generate a Merkle root from the certificate records included in a batch.
               </p>
             </div>
 
             <div className="space-y-1">
-              <div className="text-slate-400 text-[10px] uppercase tracking-wider font-bold">Gas Efficiency Ratio</div>
-              <div className="text-lg font-extrabold text-emerald-400 flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-emerald-400" />
-                8,000 : 1 Reduction
+              <div className="text-slate-500 text-[10px] uppercase tracking-wider font-bold">Blockchain action</div>
+              <div className="text-lg font-extrabold text-emerald-700 flex items-center gap-2">
+                <Cpu className="w-4 h-4 text-emerald-600" />
+                Anchor a batch
               </div>
-              <p className="text-[11px] text-slate-400">
-                Single Polygon transaction anchors 8,000+ certificates simultaneously with zero client wallet fee.
+              <p className="text-[11px] leading-5 text-slate-600">
+                Anchoring submits a blockchain transaction through the configured backend service.
               </p>
             </div>
 
             <div className="space-y-1">
-              <div className="text-slate-400 text-[10px] uppercase tracking-wider font-bold">Employer Verification</div>
-              <div className="text-lg font-extrabold text-violet-300 flex items-center gap-2">
-                <Lock className="w-4 h-4 text-violet-400" />
-                Zero-Wallet Merkle Proof
+              <div className="text-slate-500 text-[10px] uppercase tracking-wider font-bold">Public checks</div>
+              <div className="text-lg font-extrabold text-violet-700 flex items-center gap-2">
+                <Lock className="w-4 h-4 text-violet-600" />
+                Certificate verification
               </div>
-              <p className="text-[11px] text-slate-400">
-                Verifies candidate SHA-256 hash + off-chain sibling proof against on-chain smart contract.
+              <p className="text-[11px] leading-5 text-slate-600">
+                A public check reports the status returned by the certificate verification service.
               </p>
             </div>
           </div>
@@ -255,7 +293,7 @@ export default function BatchManagementPage() {
                         </td>
                         <td className="p-3.5 font-bold text-slate-900">{batch.name}</td>
                         <td className="p-3.5 font-bold text-slate-700">
-                          {batch.totalCertificates || 10} Credentials
+                          {batch.totalCertificates ?? 0} Credentials
                         </td>
                         <td className="p-3.5 font-mono text-[10px] text-slate-600">
                           {batch.merkleRoot ? (
@@ -282,6 +320,7 @@ export default function BatchManagementPage() {
                           )}
                         </td>
                         <td className="p-3.5 pr-5 text-right space-x-2">
+                          {canOperateBatches && <>
                           <Button
                             variant="outline"
                             size="sm"
@@ -301,6 +340,7 @@ export default function BatchManagementPage() {
                           >
                             {batch.status === 'ANCHORED' ? 'Anchored' : 'Anchor Batch'}
                           </Button>
+                          </>}
                         </td>
                       </tr>
                     ))
@@ -328,8 +368,10 @@ export default function BatchManagementPage() {
                   <span>Merkle Tree Successfully Constructed</span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setTreePreview(null)}
                   className="text-slate-400 hover:text-white"
+                  aria-label="Close Merkle tree preview"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -355,7 +397,7 @@ export default function BatchManagementPage() {
                   </div>
                   <div>
                     <span className="text-slate-400 block">Merkle Tree Layers:</span>
-                    <span className="font-bold text-white text-sm">{treePreview.treeLayersCount || 4} Binary Layers</span>
+                    <span className="font-bold text-white text-sm">{treePreview.treeLayersCount ?? 'Not provided'}</span>
                   </div>
                 </div>
 
@@ -373,16 +415,15 @@ export default function BatchManagementPage() {
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
         title="Create Certificate Batch Container"
-        subtitle="Group student credentials into a Merkle tree batch"
+        subtitle={selectedCollege && selectedDept && selectedCourse ? `${selectedCollege.collegeName} • ${selectedDept.departmentName} • ${selectedCourse.courseName || selectedCourse.name}` : 'Select a college, department, and course first'}
       >
         <form onSubmit={handleCreateBatch} className="space-y-4">
           <Input
-            label="Batch Identifier"
-            required
+            label="Batch identifier (optional)"
             icon={Hash}
             value={newBatchData.batchId}
             onChange={(e) => setNewBatchData({ ...newBatchData, batchId: e.target.value })}
-            placeholder="e.g. BATCH-2026-CSE-A"
+            placeholder="Leave blank to assign automatically"
             className="font-mono font-bold text-indigo-600"
           />
 
@@ -391,28 +432,37 @@ export default function BatchManagementPage() {
             required
             value={newBatchData.name}
             onChange={(e) => setNewBatchData({ ...newBatchData, name: e.target.value })}
-            placeholder="e.g. Computer Science Class of 2026"
+            placeholder="Enter the batch name"
           />
 
-          <div className="grid grid-cols-2 gap-3">
-            <Select
-              label="Department"
-              value={newBatchData.department}
-              onChange={(e) => setNewBatchData({ ...newBatchData, department: e.target.value })}
-              options={[
-                'Computer Science',
-                'Information Technology',
-                'Cyber Security',
-                'Data Science',
-                'Artificial Intelligence',
-              ]}
-            />
-
+          <div>
             <Input
               label="Academic Year"
               required
               value={newBatchData.academicYear}
               onChange={(e) => setNewBatchData({ ...newBatchData, academicYear: e.target.value })}
+              placeholder="Enter the academic year"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Input
+              label="Start year"
+              type="number"
+              min="1900"
+              max="9999"
+              required
+              value={newBatchData.startYear}
+              onChange={(e) => setNewBatchData({ ...newBatchData, startYear: e.target.value })}
+            />
+            <Input
+              label="End year"
+              type="number"
+              min="1900"
+              max="9999"
+              required
+              value={newBatchData.endYear}
+              onChange={(e) => setNewBatchData({ ...newBatchData, endYear: e.target.value })}
             />
           </div>
 
@@ -425,6 +475,19 @@ export default function BatchManagementPage() {
             </Button>
           </div>
         </form>
+      </Modal>
+
+      <Modal
+        isOpen={Boolean(anchorTarget)}
+        onClose={() => setAnchorTarget(null)}
+        title="Anchor batch on Polygon?"
+        subtitle={anchorTarget ? `Batch ${anchorTarget.batchId} represents ${anchorTarget.totalCertificates || 'all'} certificates.` : ''}
+      >
+        <p className="text-sm text-slate-600">This submits a blockchain transaction through the configured backend signer.</p>
+        <div className="mt-5 flex justify-end gap-2">
+          <Button variant="ghost" onClick={() => setAnchorTarget(null)}>Cancel</Button>
+          <Button variant="primary" onClick={confirmAnchorBatch} isLoading={Boolean(anchoringBatchId)}>Confirm anchor</Button>
+        </div>
       </Modal>
     </div>
   );

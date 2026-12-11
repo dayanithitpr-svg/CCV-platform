@@ -4,41 +4,73 @@ import Sidebar from '../components/Sidebar';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 import Select from '../components/ui/Select';
-import Badge from '../components/ui/Badge';
 import Modal from '../components/ui/Modal';
 import EmptyState from '../components/ui/EmptyState';
 import SearchableSelect from '../components/ui/SearchableSelect';
+import { TableSkeleton } from '../components/ui/Skeleton';
+import { courseApi, collegeApi, departmentApi } from '../services/api';
 import { MASTER_COURSES } from '../data/masterCourses';
-import { BookOpen, Plus, Search, Trash2, X, Hash, User, RefreshCw } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { BookOpen, Plus, Search, Trash2, Hash, User, RefreshCw } from 'lucide-react';
 
 export default function CoursesPage() {
+  const { user } = useAuth();
+  const canManageCourses = ['admin', 'super_admin', 'college_admin'].includes(user?.role);
   const [courses, setCourses] = useState([]);
+  const [colleges, setColleges] = useState([]);
+  const [departments, setDepartments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [deleteCourseId, setDeleteCourseId] = useState(null);
   const [formData, setFormData] = useState({
     courseId: '',
     name: '',
     description: '',
-    duration: '10 Weeks',
-    credits: 3,
+    duration: '',
+    credits: '',
     instructor: '',
-    department: 'Computer Science',
+    collegeId: '',
+    departmentId: '',
   });
 
   useEffect(() => {
     fetchCourses();
   }, [search]);
 
+  useEffect(() => {
+    fetchHierarchy();
+  }, []);
+
+  const fetchHierarchy = async () => {
+    try {
+      const [collegeRes, departmentRes] = await Promise.all([
+        collegeApi.getAll(),
+        departmentApi.getAll(),
+      ]);
+      setColleges(collegeRes.success ? collegeRes.data || [] : []);
+      setDepartments(departmentRes.success ? departmentRes.data || [] : []);
+    } catch (err) {
+      console.error("Fetch course hierarchy error:", err);
+    }
+  };
+
   const fetchCourses = async () => {
     setLoading(true);
+    setErrorMessage('');
     try {
-      const res = await courseApi.getAll(`search=${search}`);
+      const res = await courseApi.getAll(`search=${encodeURIComponent(search)}`);
       if (res.success) {
-        setCourses(res.data);
+        setCourses(res.data || []);
+      } else {
+        throw new Error(res.message || 'Failed to load courses');
       }
     } catch (err) {
       console.error("Fetch courses error:", err);
+      setCourses([]);
+      setErrorMessage(err.message || 'Failed to load courses');
     } finally {
       setLoading(false);
     }
@@ -46,44 +78,59 @@ export default function CoursesPage() {
 
   const handleCreateCourse = async (e) => {
     e.preventDefault();
+    setErrorMessage('');
+    if (!formData.courseId || !formData.name || !formData.collegeId || !formData.departmentId) {
+      setErrorMessage('Course code, title, college, and department are required.');
+      return;
+    }
     try {
-      const res = await courseApi.create(formData);
+      const res = await courseApi.create({
+        ...formData,
+        courseName: formData.name,
+        credits: formData.credits === '' ? 0 : Number(formData.credits),
+      });
       if (res.success) {
         setIsModalOpen(false);
         setFormData({
           courseId: '',
           name: '',
           description: '',
-          duration: '10 Weeks',
-          credits: 3,
+          duration: '',
+          credits: '',
           instructor: '',
-          department: 'Computer Science',
+          collegeId: '',
+          departmentId: '',
         });
         fetchCourses();
       }
     } catch (err) {
-      alert(err.message || 'Failed to create course');
+      setErrorMessage(err.message || 'Failed to create course');
     }
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this course?")) return;
+    setDeleteCourseId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteCourseId) return;
     try {
-      await courseApi.delete(id);
+      await courseApi.delete(deleteCourseId);
+      setDeleteCourseId(null);
       fetchCourses();
     } catch (err) {
-      alert(err.message || "Failed to delete course");
+      setErrorMessage(err.message || "Failed to delete course");
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
-      <Navbar />
+      <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} isSidebarOpen={sidebarOpen} />
 
       <div className="flex-1 flex">
-        <Sidebar />
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        <main className="flex-1 p-6 max-w-7xl mx-auto w-full space-y-6">
+        <main className="flex-1 min-w-0 p-6 max-w-7xl mx-auto w-full space-y-6">
           {/* Header Card */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
             <div>
@@ -99,14 +146,14 @@ export default function CoursesPage() {
               </p>
             </div>
 
-            <Button
+            {canManageCourses && <Button
               variant="primary"
               size="md"
               onClick={() => setIsModalOpen(true)}
               icon={Plus}
             >
               Add New Course
-            </Button>
+            </Button>}
           </div>
 
           {/* Search Bar */}
@@ -119,6 +166,12 @@ export default function CoursesPage() {
                 placeholder="Search courses by course ID, title, instructor..."
               />
             </div>
+
+            {errorMessage && (
+              <div className="p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold">
+                {errorMessage}
+              </div>
+            )}
             <Button
               variant="ghost"
               size="sm"
@@ -166,13 +219,13 @@ export default function CoursesPage() {
                           {course.credits} Credits
                         </td>
                         <td className="p-3.5 pr-5 text-right">
-                          <button
+                          {canManageCourses && <button
                             onClick={() => handleDelete(course._id)}
                             className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition"
                             title="Delete Course"
                           >
                             <Trash2 className="w-4 h-4" />
-                          </button>
+                          </button>}
                         </td>
                       </tr>
                     ))
@@ -237,6 +290,14 @@ export default function CoursesPage() {
           />
 
           <Input
+            label="Course duration"
+            required
+            value={formData.duration}
+            onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+            placeholder="Enter the approved course duration"
+          />
+
+          <Input
             label="Instructor Name"
             required
             icon={User}
@@ -245,25 +306,48 @@ export default function CoursesPage() {
             placeholder="e.g. Dr. S. Vignesh"
           />
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Select
-              label="Department"
-              value={formData.department}
-              onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+              label="College"
+              required
+              value={formData.collegeId}
+              onChange={(e) => {
+                const collegeId = e.target.value;
+                setFormData({ ...formData, collegeId, departmentId: '' });
+              }}
               options={[
-                'Computer Science',
-                'Information Technology',
-                'Cyber Security',
-                'Data Science',
-                'Artificial Intelligence',
+                { value: '', label: 'Select College' },
+                ...colleges.map((college) => ({
+                  value: college._id,
+                  label: college.collegeName,
+                })),
               ]}
             />
+            <Select
+              label="Department"
+              required
+              value={formData.departmentId}
+              onChange={(e) => setFormData({ ...formData, departmentId: e.target.value })}
+              options={[
+                { value: '', label: 'Select Department' },
+                ...departments
+                  .filter((department) => !formData.collegeId || department.college?._id === formData.collegeId || department.college === formData.collegeId)
+                  .map((department) => ({
+                    value: department._id,
+                    label: `${department.departmentName} (${department.departmentCode})`,
+                  })),
+              ]}
+            />
+          </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Input
               label="Credits"
               type="number"
               required
               value={formData.credits}
+              min="0"
+              step="0.5"
               onChange={(e) => setFormData({ ...formData, credits: e.target.value })}
             />
           </div>
@@ -292,7 +376,18 @@ export default function CoursesPage() {
           </div>
         </form>
       </Modal>
+
+      <Modal
+        isOpen={Boolean(deleteCourseId)}
+        onClose={() => setDeleteCourseId(null)}
+        title="Delete course?"
+        subtitle="This action removes the course record."
+      >
+        <div className="flex justify-end gap-2">
+          <Button variant="ghost" onClick={() => setDeleteCourseId(null)}>Cancel</Button>
+          <Button variant="danger" onClick={confirmDelete}>Delete course</Button>
+        </div>
+      </Modal>
     </div>
   );
 }
-

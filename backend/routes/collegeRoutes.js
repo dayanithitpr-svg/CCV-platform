@@ -1,5 +1,5 @@
 const express = require("express");
-const { protect } = require("../middleware/authMiddleware");
+const { protect, optionalProtect } = require("../middleware/authMiddleware");
 const {
   getColleges,
   getCollegeById,
@@ -14,7 +14,7 @@ const router = express.Router();
 
 router.get("/", getColleges);
 router.get("/:id", getCollegeById);
-router.get("/:collegeId/departments", getDepartments);
+router.get("/:collegeId/departments", optionalProtect, getDepartments);
 router.post("/", protect, authorize("super_admin", "admin"), createCollege);
 router.post("/:id/admin", protect, authorize("super_admin", "admin"), createCollegeAdmin);
 

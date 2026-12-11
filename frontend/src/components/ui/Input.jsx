@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
 export default function Input({
@@ -9,8 +9,14 @@ export default function Input({
   type = 'text',
   className = '',
   required = false,
+  id: providedId,
+  'aria-describedby': describedByProp,
   ...props
 }) {
+  const generatedId = useId();
+  const inputId = providedId || generatedId;
+  const errorId = `${inputId}-error`;
+  const helperId = `${inputId}-help`;
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === 'password';
   const inputType = isPassword ? (showPassword ? 'text' : 'password') : type;
@@ -18,7 +24,7 @@ export default function Input({
   return (
     <div className="w-full space-y-1.5">
       {label && (
-        <label className="block text-xs font-semibold text-slate-700">
+        <label htmlFor={inputId} className="block text-xs font-semibold text-slate-700">
           {label} {required && <span className="text-rose-500">*</span>}
         </label>
       )}
@@ -31,7 +37,10 @@ export default function Input({
         )}
 
         <input
+          id={inputId}
           type={inputType}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : helperText ? helperId : describedByProp}
           className={`w-full bg-white border ${
             error ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200' : 'border-slate-300 focus:border-indigo-600 focus:ring-indigo-100'
           } rounded-xl ${Icon ? 'pl-10' : 'pl-3.5'} ${
@@ -45,7 +54,8 @@ export default function Input({
             type="button"
             onClick={() => setShowPassword(!showPassword)}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
-            tabIndex={-1}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-pressed={showPassword}
           >
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -53,9 +63,9 @@ export default function Input({
       </div>
 
       {error ? (
-        <p className="text-[11px] font-semibold text-rose-600">{error}</p>
+        <p id={errorId} className="text-[11px] font-semibold text-rose-600">{error}</p>
       ) : helperText ? (
-        <p className="text-[11px] text-slate-500">{helperText}</p>
+        <p id={helperId} className="text-[11px] text-slate-500">{helperText}</p>
       ) : null}
     </div>
   );

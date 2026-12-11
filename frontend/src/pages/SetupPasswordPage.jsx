@@ -1,12 +1,16 @@
-import React, { useState } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import { authApi } from '../services/api';
 import { Lock, UserCheck, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
+import { clearBearerLinkTokenFromAddressBar, getBearerLinkToken } from '../utils/linkToken';
 
 export default function SetupPasswordPage() {
-  const [searchParams] = useSearchParams();
-  const token = searchParams.get('token');
+  const [token] = useState(() => getBearerLinkToken(window.location.search, window.location.hash));
+
+  useEffect(() => {
+    if (token) clearBearerLinkTokenFromAddressBar();
+  }, [token]);
 
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -28,8 +32,8 @@ export default function SetupPasswordPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters long');
+    if (password.length < 12 || new TextEncoder().encode(password).length > 72) {
+      setError('Password must contain at least 12 characters and no more than 72 UTF-8 bytes');
       return;
     }
 
@@ -48,31 +52,31 @@ export default function SetupPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-900 text-slate-100 font-sans">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
       <Navbar />
 
       <div className="flex-1 flex items-center justify-center p-4">
-        <div className="bg-slate-800/80 rounded-3xl p-8 max-w-md w-full border border-slate-700/60 shadow-2xl backdrop-blur-md space-y-6">
+        <div className="bg-white rounded-3xl p-8 max-w-md w-full border border-slate-200 shadow-xl space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-600/20">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-600/20 border border-emerald-500/30 text-emerald-700 flex items-center justify-center mx-auto shadow-lg shadow-emerald-600/20">
               <UserCheck className="w-7 h-7" />
             </div>
-            <h1 className="text-2xl font-black text-white">Account Password Setup</h1>
-            <p className="text-xs text-slate-400">
+            <h1 className="text-2xl font-black text-slate-900">Account Password Setup</h1>
+            <p className="text-xs text-slate-500">
               Set your password to complete your BlockCert account setup.
             </p>
           </div>
 
           {error && (
-            <div className="p-3.5 bg-rose-500/10 border border-rose-500/30 rounded-2xl text-rose-300 text-xs flex items-center gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl text-rose-800 text-xs flex items-center gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
               <span>{error}</span>
             </div>
           )}
 
           {success ? (
-            <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-6 text-emerald-200 text-xs text-center space-y-4">
-              <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
+            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-emerald-800 text-xs text-center space-y-4">
+              <CheckCircle2 className="w-10 h-10 text-emerald-700 mx-auto" />
               <div className="font-bold text-sm text-white">Account Password Set Successfully!</div>
               <p className="text-slate-300">Your account is now verified and active.</p>
               <Link
@@ -93,7 +97,7 @@ export default function SetupPasswordPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-2xl pl-10 pr-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 font-medium"
+                    className="w-full bg-white border border-slate-300 rounded-2xl pl-10 pr-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-500 font-medium"
                     required
                   />
                 </div>
@@ -108,7 +112,7 @@ export default function SetupPasswordPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-2xl pl-10 pr-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 font-medium"
+                    className="w-full bg-white border border-slate-300 rounded-2xl pl-10 pr-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-500 font-medium"
                     required
                   />
                 </div>

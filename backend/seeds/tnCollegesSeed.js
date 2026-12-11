@@ -11,19 +11,29 @@ const Student = require("../models/Student");
 const User = require("../models/User");
 
 async function seedTamilNaduColleges() {
+  if (process.env.NODE_ENV !== "development") {
+    throw new Error("Manual seeding is allowed only in explicit development mode.");
+  }
+
   console.log("====================================================");
   console.log("🏫 SEEDING TAMIL NADU MASTER COLLEGES & COURSES DATASET");
   console.log("====================================================");
 
   await connectDB();
 
-  console.log("Clearing existing master dataset & user accounts...");
-  await College.deleteMany({});
-  await Department.deleteMany({});
-  await Course.deleteMany({});
-  await Batch.deleteMany({});
-  await Student.deleteMany({});
-  await User.deleteMany({});
+  const targetCollectionCounts = await Promise.all([
+    College.countDocuments(),
+    Department.countDocuments(),
+    Course.countDocuments(),
+    Batch.countDocuments(),
+    Student.countDocuments(),
+    User.countDocuments(),
+  ]);
+  if (targetCollectionCounts.some((count) => count > 0)) {
+    throw new Error("Refusing to seed a non-empty database; no existing records were changed.");
+  }
+
+  console.log("Target collections are empty; inserting development seed data...");
 
   const collegesMasterList = [
     {
@@ -296,7 +306,7 @@ async function seedTamilNaduColleges() {
   if (process.env.NODE_ENV !== "production") {
     await User.create({
       name: "Institution Administrator (DEV ONLY)",
-      email: "admin@blockcert.io",
+      email: " blockcertadmin@gmail.com",
       passwordHash: "admin123",
       role: "super_admin",
       emailVerified: true,

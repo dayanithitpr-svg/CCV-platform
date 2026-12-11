@@ -1,55 +1,23 @@
 import React from 'react';
-import { Shield, Lock, Cpu, Globe } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-400 border-t border-slate-800 text-xs py-10 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+    <footer className="mt-auto border-t border-slate-200 bg-white py-8 text-xs text-slate-500">
+      <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><ShieldCheck className="h-5 w-5" aria-hidden="true" /></span>
           <div>
-            <div className="flex items-center gap-2 text-white font-bold text-lg mb-3">
-              <Shield className="w-5 h-5 text-indigo-500" />
-              <span>BlockCert</span>
-            </div>
-            <p className="text-slate-400 text-xs leading-relaxed">
-              Enterprise blockchain academic credential verification platform anchored on Polygon PoS smart contracts.
-            </p>
-          </div>
-
-          <div>
-            <div className="text-white font-semibold mb-3">Architecture</div>
-            <ul className="space-y-2 text-xs">
-              <li className="flex items-center gap-1.5"><Cpu className="w-3.5 h-3.5 text-indigo-400" /> Polygon Amoy Testnet</li>
-              <li className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5 text-indigo-400" /> SHA-256 Hash Matching</li>
-              <li className="flex items-center gap-1.5"><Globe className="w-3.5 h-3.5 text-indigo-400" /> Public Verification API</li>
-            </ul>
-          </div>
-
-          <div>
-            <div className="text-white font-semibold mb-3">Quick Navigation</div>
-            <ul className="space-y-2 text-xs">
-              <li><a href="/verify" className="hover:text-white transition">Verify Credential</a></li>
-              <li><a href="/login" className="hover:text-white transition">Institution Portal</a></li>
-              <li><a href="/login" className="hover:text-white transition">Student Portal</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div className="text-white font-semibold mb-3">Security & Privacy</div>
-            <p className="text-slate-400 text-[11px] leading-relaxed">
-              No sensitive student PII or PDFs are stored on-chain. Only cryptographic hashes, certificate IDs, and issuer timestamps are recorded on the Polygon network.
-            </p>
+            <p className="font-bold text-slate-900">BlockCert</p>
+            <p className="mt-0.5">Academic credential verification</p>
           </div>
         </div>
-
-        <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px]">
-          <div>&copy; 2026 BlockCert Verification Platform. All rights reserved.</div>
-          <div className="flex gap-4 mt-2 sm:mt-0">
-            <span className="hover:text-slate-400 cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-slate-400 cursor-pointer">Terms of Service</span>
-            <span className="hover:text-slate-400 cursor-pointer">Smart Contract Audit</span>
-          </div>
-        </div>
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 font-medium">
+          <Link to="/verify" className="hover:text-blue-700">Verify a certificate</Link>
+          <Link to="/login" className="hover:text-blue-700">Institution sign in</Link>
+        </nav>
+        <p>© {new Date().getFullYear()} BlockCert</p>
       </div>
     </footer>
   );

@@ -1,8 +1,9 @@
-const { ethers } = require("hardhat");
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
+import hre from "hardhat";
 
 async function main() {
+  const { ethers } = await hre.network.create();
   const [deployer] = await ethers.getSigners();
   console.log("====================================================");
   console.log("🚀 DEPLOYING BLOCKCERT SOLIDITY SMART CONTRACTS");

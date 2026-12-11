@@ -1,177 +1,172 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Sidebar from '../components/Sidebar';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
-import Badge from '../components/ui/Badge';
+import { settingsApi } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 import {
   Settings,
   ShieldCheck,
   Building,
-  Lock,
-  Mail,
   Save,
   CheckCircle,
-  Database,
-  Globe,
-  Key,
-  Server,
 } from 'lucide-react';
 
 export default function SettingsPage() {
+  const { user } = useAuth();
+  const canEdit = ['admin', 'super_admin'].includes(user?.role);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
 
   const [settings, setSettings] = useState({
-    universityName: 'Tamil Nadu Central Higher Education Credential Platform',
-    platformCode: 'CCV-TN-REGISTRY',
-    contactEmail: 'admin@ccv.tn.gov.in',
-    supportPhone: '+91 44 2235 7000',
-    autoAnchorEnabled: true,
-    emailNotifications: true,
-    verificationPublicAccess: true,
+    universityName: '',
+    platformCode: '',
+    contactEmail: '',
+    supportPhone: '',
+    autoAnchorEnabled: false,
+    emailNotifications: false,
+    verificationPublicAccess: false,
   });
 
-  const handleSave = (e) => {
-    e.preventDefault();
-    setSaved(true);
-    setTimeout(() => setSaved(false), 3000);
+  useEffect(() => {
+    settingsApi.get()
+      .then((res) => {
+        if (res.success && res.data) {
+          setSettings((current) => ({ ...current, ...res.data }));
+          setSettingsLoaded(true);
+        } else {
+          setErrorMessage(res.message || 'Platform settings could not be loaded');
+        }
+      })
+      .catch((err) => setErrorMessage(err.message || 'Failed to load platform settings'))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const handleSave = async (e) => {
+    if (e?.preventDefault) e.preventDefault();
+    if (!canEdit || !settingsLoaded) return;
+    setSaving(true);
+    setErrorMessage('');
+    try {
+      const res = await settingsApi.update({
+        universityName: settings.universityName,
+        platformCode: settings.platformCode,
+        contactEmail: settings.contactEmail,
+        supportPhone: settings.supportPhone,
+      });
+      if (res.success) {
+        setSettings((current) => ({ ...current, ...res.data }));
+        setSaved(true);
+        setTimeout(() => setSaved(false), 3000);
+      }
+    } catch (err) {
+      setErrorMessage(err.message || 'Failed to save platform settings');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
-      <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
+      <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} isSidebarOpen={sidebarOpen} />
 
-      <div className="flex flex-1 pt-16">
+      <div className="flex flex-1">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        <main className="flex-1 p-4 md:p-8 max-w-5xl mx-auto w-full">
+        <main className="flex-1 min-w-0 p-4 md:p-8 max-w-5xl mx-auto w-full">
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
-              <div className="flex items-center gap-2 text-indigo-400 font-semibold text-xs tracking-wider uppercase mb-1">
-                <Settings className="w-4 h-4" /> Platform Control
+              <div className="flex items-center gap-2 text-indigo-700 font-semibold text-xs tracking-wider uppercase mb-1">
+                <Settings className="w-4 h-4" /> Platform settings
               </div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-                System Settings & Security Config
+              <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Platform profile
               </h1>
-              <p className="text-slate-400 text-sm mt-1">
-                Manage university credential platform parameters and backend verification engine.
+              <p className="text-slate-600 text-sm mt-1">
+                Update the institutional contact and platform identity shown by BlockCert.
               </p>
             </div>
 
             <Button
-              variant="primary"
+              variant={canEdit ? 'primary' : 'outline'}
               icon={Save}
               onClick={handleSave}
+              isLoading={saving}
+              disabled={!canEdit || loading || !settingsLoaded || Boolean(errorMessage)}
               className="text-xs font-bold"
             >
-              {saved ? 'Settings Saved!' : 'Save Changes'}
+              {!canEdit ? 'Read only' : saved ? 'Settings saved' : 'Save changes'}
             </Button>
           </div>
 
+          {!canEdit && (
+            <div role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+              Your account can view platform settings. Only platform administrators can update them.
+            </div>
+          )}
+
           {saved && (
-            <div className="p-4 rounded-xl mb-6 bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 flex items-center gap-3 text-sm">
+            <div role="status" className="p-4 rounded-xl mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-3 text-sm">
               <CheckCircle className="w-5 h-5 shrink-0" />
               <span>Platform configuration updated successfully.</span>
+            </div>
+          )}
+          {errorMessage && (
+            <div role="alert" className="p-4 rounded-xl mb-6 bg-rose-50 border border-rose-200 text-rose-800 text-sm">
+              {errorMessage}
             </div>
           )}
 
           <div className="space-y-6">
             {/* Institution Profile Card */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                <Building className="w-5 h-5 text-indigo-400" /> Institution & Platform Profile
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+              <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <Building className="w-5 h-5 text-indigo-600" /> Institution identity and contacts
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Input
                   label="Platform Identity Title"
                   value={settings.universityName}
+                  disabled={!canEdit || loading || !settingsLoaded}
                   onChange={(e) => setSettings({ ...settings, universityName: e.target.value })}
                 />
                 <Input
                   label="Central Registry Code"
                   value={settings.platformCode}
+                  disabled={!canEdit || loading || !settingsLoaded}
                   onChange={(e) => setSettings({ ...settings, platformCode: e.target.value })}
-                  className="font-mono uppercase font-bold text-indigo-400"
+                  className="font-mono uppercase font-bold text-indigo-700"
                 />
                 <Input
                   label="Administrative Contact Email"
                   type="email"
                   value={settings.contactEmail}
+                  disabled={!canEdit || loading || !settingsLoaded}
                   onChange={(e) => setSettings({ ...settings, contactEmail: e.target.value })}
                 />
                 <Input
                   label="Support Helpline"
                   value={settings.supportPhone}
+                  disabled={!canEdit || loading || !settingsLoaded}
                   onChange={(e) => setSettings({ ...settings, supportPhone: e.target.value })}
                 />
               </div>
             </div>
 
-            {/* Backend Verification & Anchoring Infrastructure Status */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-emerald-400" /> Backend Verification Engine
-              </h2>
-
-              <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3 font-mono text-xs mb-4">
-                <div className="flex items-center justify-between text-slate-400">
-                  <span className="flex items-center gap-2">
-                    <Server className="w-4 h-4 text-slate-500" /> Verification Contract:
-                  </span>
-                  <span className="text-indigo-400 font-bold">0x8ED130360DB4eCabCAAa3Eb9cf4afAb107c16f59</span>
-                </div>
-
-                <div className="flex items-center justify-between text-slate-400">
-                  <span className="flex items-center gap-2">
-                    <Globe className="w-4 h-4 text-slate-500" /> Network / Chain ID:
-                  </span>
-                  <span className="text-emerald-400 font-bold">Polygon Amoy (80002)</span>
-                </div>
-
-                <div className="flex items-center justify-between text-slate-400">
-                  <span className="flex items-center gap-2">
-                    <Key className="w-4 h-4 text-slate-500" /> Cryptographic Hashing:
-                  </span>
-                  <span className="text-white font-bold">SHA-256 + IPFS CIDv1</span>
-                </div>
-
-                <div className="flex items-center justify-between text-slate-400">
-                  <span className="flex items-center gap-2">
-                    <Database className="w-4 h-4 text-slate-500" /> Backend Signing Mode:
-                  </span>
-                  <span className="text-emerald-400 font-bold">Automated Server-Side Vault</span>
-                </div>
-              </div>
-
-              <div className="space-y-3 pt-2">
-                <label className="flex items-center justify-between p-3.5 bg-slate-950/60 rounded-xl border border-slate-800/80 cursor-pointer">
-                  <div>
-                    <div className="text-xs font-bold text-white">Automated Batch Anchoring</div>
-                    <div className="text-[11px] text-slate-400">Automatically anchor newly issued certificate batches to the registry.</div>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={settings.autoAnchorEnabled}
-                    onChange={(e) => setSettings({ ...settings, autoAnchorEnabled: e.target.checked })}
-                    className="w-4 h-4 text-indigo-600 rounded bg-slate-900 border-slate-700"
-                  />
-                </label>
-
-                <label className="flex items-center justify-between p-3.5 bg-slate-950/60 rounded-xl border border-slate-800/80 cursor-pointer">
-                  <div>
-                    <div className="text-xs font-bold text-white">Public Employer Verification Portal</div>
-                    <div className="text-[11px] text-slate-400">Allow employers to instantly verify certificates without requiring login.</div>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={settings.verificationPublicAccess}
-                    onChange={(e) => setSettings({ ...settings, verificationPublicAccess: e.target.checked })}
-                    className="w-4 h-4 text-indigo-600 rounded bg-slate-900 border-slate-700"
-                  />
-                </label>
+            <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50/70 p-5 text-sm text-blue-950">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" aria-hidden="true" />
+              <div>
+                <h2 className="font-semibold">Operational services</h2>
+                <p className="mt-1 text-xs leading-5 text-blue-900/80">
+                  Blockchain network, storage and email delivery configuration are managed by the deployment environment. This page does not report their live health or change those settings.
+                </p>
               </div>
             </div>
           </div>
