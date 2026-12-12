@@ -5,6 +5,7 @@ const {
   getCollegeById,
   createCollege,
   createCollegeAdmin,
+  resendCollegeAdminInvitation,
 } = require("../controllers/collegeController");
 const { getDepartments } = require("../controllers/departmentController");
 
@@ -17,5 +18,6 @@ router.get("/:id", getCollegeById);
 router.get("/:collegeId/departments", optionalProtect, getDepartments);
 router.post("/", protect, authorize("super_admin", "admin"), createCollege);
 router.post("/:id/admin", protect, authorize("super_admin", "admin"), createCollegeAdmin);
+router.post("/:id/admin/resend", protect, authorize("super_admin", "admin"), resendCollegeAdminInvitation);
 
 module.exports = router;

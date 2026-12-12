@@ -161,9 +161,70 @@ const createCollegeAdmin = async (req, res, next) => {
   }
 };
 
+// @desc Resend a pending College Admin invitation
+// @route POST /api/colleges/:id/admin/resend
+const resendCollegeAdminInvitation = async (req, res, next) => {
+  try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(404).json({ success: false, message: "College not found" });
+    }
+    const college = await College.findById(req.params.id);
+    if (!college) return res.status(404).json({ success: false, message: "College not found" });
+    if (!emailService.isSmtpConfigured()) {
+      return res.status(503).json({ success: false, message: "College invitations are unavailable until SMTP is configured." });
+    }
+
+    const body = req.body || {};
+    const userId = body.userId;
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    if ((!mongoose.Types.ObjectId.isValid(userId) && !email) || (email && email.length > 254)) {
+      return res.status(400).json({ success: false, message: "A pending invitation user or valid email is required." });
+    }
+
+    const filter = { collegeRef: college._id, role: "college_admin", status: "PENDING" };
+    if (mongoose.Types.ObjectId.isValid(userId)) filter._id = userId;
+    if (email) filter.email = email;
+    const user = await User.findOne(filter);
+    if (!user) return res.status(404).json({ success: false, message: "Pending college invitation not found." });
+
+    const invitationToken = crypto.randomBytes(32).toString("hex");
+    const invitationTokenExpires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    await User.updateOne(
+      { _id: user._id, status: "PENDING", role: "college_admin", collegeRef: college._id },
+      { $set: {
+        invitationToken: null,
+        invitationTokenHash: hashOneTimeToken(invitationToken),
+        invitationTokenExpires,
+      } }
+    );
+
+    const emailResult = await emailService.sendAdminInvitationEmail(user.email, college.collegeName, invitationToken);
+    if (!emailResult.success) {
+      await User.updateOne(
+        { _id: user._id, invitationTokenHash: hashOneTimeToken(invitationToken) },
+        { $set: { invitationToken: null, invitationTokenHash: null, invitationTokenExpires: null } }
+      );
+      return res.status(502).json({ success: false, message: "College invitation email could not be delivered." });
+    }
+
+    req.auditAction = "COLLEGE_ADMIN_INVITE_RESEND";
+    req.auditResourceType = "user";
+    req.auditResourceId = user._id;
+    return res.json({ success: true, message: "College Admin invitation resent.", data: {
+      _id: user._id,
+      email: user.email,
+      role: user.role,
+      status: "PENDING",
+    } });
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getColleges,
   getCollegeById,
   createCollege,
   createCollegeAdmin,
+  resendCollegeAdminInvitation,
 };

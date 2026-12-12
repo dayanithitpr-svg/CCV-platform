@@ -110,7 +110,7 @@ test("production SMTP requires a valid explicit sender address", () => {
   });
 });
 
-test("OTP email success and transport failures are bounded, generic, and not retried", async () => {
+test("OTP email success and transport failures are bounded, generic, and retry once", async () => {
   const originalCreateTransport = nodemailer.createTransport;
   const originalLog = console.log;
   const originalError = console.error;
@@ -156,7 +156,7 @@ test("OTP email success and transport failures are bounded, generic, and not ret
       const failed = await emailService.sendVerificationOtpEmail(recipient, otp);
       assert.equal(failed.success, false);
       assert.equal(failed.error, "Email delivery failed.");
-      assert.equal(sendAttempts, 2, "a failed message is not automatically resent");
+      assert.equal(sendAttempts, 3, "a failed message is retried once");
     });
     assert.doesNotMatch(logs.join("\n"), /student@example\.test|987321|mock-password|authentication detail/);
   } finally {

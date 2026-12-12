@@ -197,6 +197,85 @@ const createDepartmentUser = async (req, res, next) => {
   }
 };
 
+const resendDepartmentUserInvitation = async (req, res, next) => {
+  try {
+    let department = null;
+    if (mongoose.Types.ObjectId.isValid(req.params.departmentId)) {
+      department = await Department.findById(req.params.departmentId);
+    }
+    if (!department) department = await Department.findOne({ departmentId: req.params.departmentId });
+    if (!department) return res.status(404).json({ success: false, message: "Department not found." });
+
+    if (req.user.role === "college_admin") {
+      const ownCollegeId = String(req.user.collegeRef?._id || req.user.collegeRef || "");
+      if (!ownCollegeId || String(department.college) !== ownCollegeId) {
+        return res.status(404).json({ success: false, message: "Department not found." });
+      }
+    }
+    if (req.user.role === "department_admin") {
+      const ownDepartmentId = String(req.user.departmentRef?._id || req.user.departmentRef || "");
+      if (!ownDepartmentId || String(department._id) !== ownDepartmentId) {
+        return res.status(404).json({ success: false, message: "Department not found." });
+      }
+    }
+    if (!emailService.isSmtpConfigured()) {
+      return res.status(503).json({ success: false, message: "Department invitations are unavailable until SMTP is configured." });
+    }
+    if (!mongoose.Types.ObjectId.isValid(req.params.userId)) {
+      return res.status(404).json({ success: false, message: "Pending department invitation not found." });
+    }
+
+    const user = await User.findOne({
+      _id: req.params.userId,
+      departmentRef: department._id,
+      role: { $in: ["department_admin", "department_staff"] },
+      status: "PENDING",
+    });
+    if (!user) return res.status(404).json({ success: false, message: "Pending department invitation not found." });
+    if (req.user.role === "department_admin" && user.role !== "department_staff") {
+      return res.status(403).json({ success: false, message: "Department Admin accounts cannot be resent by this role." });
+    }
+
+    const invitationToken = crypto.randomBytes(32).toString("hex");
+    const invitationTokenExpires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    await User.updateOne(
+      { _id: user._id, status: "PENDING", departmentRef: department._id },
+      { $set: {
+        invitationToken: null,
+        invitationTokenHash: hashOneTimeToken(invitationToken),
+        invitationTokenExpires,
+      } }
+    );
+
+    const emailResult = await emailService.sendDepartmentInvitationEmail(
+      user.email,
+      department.departmentName,
+      user.role,
+      invitationToken
+    );
+    if (!emailResult.success) {
+      await User.updateOne(
+        { _id: user._id, invitationTokenHash: hashOneTimeToken(invitationToken) },
+        { $set: { invitationToken: null, invitationTokenHash: null, invitationTokenExpires: null } }
+      );
+      return res.status(502).json({ success: false, message: "Department invitation email could not be delivered." });
+    }
+
+    req.auditAction = "DEPARTMENT_USER_INVITE_RESEND";
+    req.auditResourceType = "user";
+    req.auditResourceId = user._id;
+    return res.json({ success: true, message: "Department invitation resent.", data: {
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      status: "PENDING",
+    } });
+  } catch (err) {
+    next(err);
+  }
+};
+
 const getDepartmentUsers = async (req, res, next) => {
   try {
     let department = null;
@@ -244,4 +323,5 @@ module.exports = {
   getDepartments,
   createDepartment,
   createDepartmentUser,
+  resendDepartmentUserInvitation,
 };

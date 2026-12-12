@@ -278,7 +278,7 @@ test("hostless and empty MongoDB authorities fail before mongoose.connect", asyn
   }
 });
 
-test("database config preserves valid query parameters when calling mongoose.connect", async () => {
+test("database config refuses the protected database even with valid query parameters", async () => {
   const originalConnect = mongoose.connect;
   const originalConnectionName = Object.getOwnPropertyDescriptor(mongoose.connection, "name");
   const uri = "mongodb://user:pass@host/blockcert_db?authSource=admin&replicaSet=rs0";
@@ -298,10 +298,11 @@ test("database config preserves valid query parameters when calling mongoose.con
       NODE_ENV: "production",
       MONGODB_URI: uri,
       MONGODB_EXPECTED_DB: "blockcert_db",
-    }, async () => database());
-    assert.equal(capturedUri, uri);
-    assert.equal(capturedOptions.autoCreate, false);
-    assert.equal(capturedOptions.autoIndex, false);
+    }, async () => {
+      await assert.rejects(database(), /protected blockcert_db database/);
+    });
+    assert.equal(capturedUri, undefined);
+    assert.equal(capturedOptions, undefined);
   } finally {
     mongoose.connect = originalConnect;
     if (originalConnectionName) {

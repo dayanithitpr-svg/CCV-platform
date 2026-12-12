@@ -7,6 +7,7 @@ mongoose.set("autoIndex", false);
 
 const DEVELOPMENT_DATABASE_NAME = "blockcert_dev";
 const DEFAULT_DEVELOPMENT_URI = "mongodb://127.0.0.1:27017/blockcert_dev";
+const PROTECTED_DATABASE_NAME = "blockcert_db";
 const FORBIDDEN_DATABASE_NAME_CHARACTERS = new Set(["/", "\\", ".", '"', "$", "*", "<", ">", ":", "|", "?"]);
 
 function databaseConfigError(message, code = "DATABASE_CONFIG_INVALID") {
@@ -100,7 +101,6 @@ function resolveDatabaseConfig() {
   if (!isValidDatabaseName(expectedDatabaseName)) {
     throw databaseConfigError("MONGODB_EXPECTED_DB must be a valid database name.");
   }
-
   const uriDatabaseName = getDatabaseNameFromUri(uri);
   if (!uriDatabaseName) {
     throw databaseConfigError("MONGODB_URI must include a valid database path.");
@@ -117,6 +117,12 @@ function resolveDatabaseConfig() {
 
 const connectDB = async () => {
   const { uri, expectedDatabaseName } = resolveDatabaseConfig();
+  if (expectedDatabaseName === PROTECTED_DATABASE_NAME) {
+    throw databaseConfigError(
+      "The protected blockcert_db database is not allowed for application startup.",
+      "PROTECTED_DATABASE_NAME"
+    );
+  }
   try {
     await mongoose.connect(uri, {
       serverSelectionTimeoutMS: 2000,
@@ -142,3 +148,4 @@ const connectDB = async () => {
 module.exports = connectDB;
 connectDB.getDatabaseNameFromUri = getDatabaseNameFromUri;
 connectDB.resolveDatabaseConfig = resolveDatabaseConfig;
+connectDB.PROTECTED_DATABASE_NAME = PROTECTED_DATABASE_NAME;

@@ -54,6 +54,7 @@ export default function DepartmentsPage() {
   const [staffEmail, setStaffEmail] = useState('');
   const [staffRole, setStaffRole] = useState('department_staff');
   const [invitingStaff, setInvitingStaff] = useState(false);
+  const [resendingUserId, setResendingUserId] = useState(null);
 
   useEffect(() => {
     fetchColleges();
@@ -179,6 +180,24 @@ export default function DepartmentsPage() {
       setStaffError(err.message || 'Staff invitation could not be sent.');
     } finally {
       setInvitingStaff(false);
+    }
+  };
+
+  const handleResendInvitation = async (member) => {
+    if (!staffDepartment) return;
+    setResendingUserId(member._id);
+    setStaffError('');
+    try {
+      const response = await departmentApi.resendUserInvitation(
+        staffDepartment._id || staffDepartment.departmentId,
+        member._id
+      );
+      if (!response.success) throw new Error(response.message || 'Invitation could not be resent.');
+      setStatusMessage({ type: 'success', text: `Invitation resent to ${member.email}.` });
+    } catch (err) {
+      setStaffError(err.message || 'Invitation could not be resent.');
+    } finally {
+      setResendingUserId(null);
     }
   };
 
@@ -426,7 +445,21 @@ export default function DepartmentsPage() {
                   <p className="truncate text-sm font-semibold text-slate-900">{member.name}</p>
                   <p className="truncate text-xs text-slate-600">{member.email}</p>
                 </div>
-                <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase text-slate-700">{member.role.replaceAll('_', ' ')} · {member.status}</span>
+                <div className="flex items-center gap-2">
+                  {member.status === 'PENDING' && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      icon={RefreshCw}
+                      isLoading={resendingUserId === member._id}
+                      onClick={() => handleResendInvitation(member)}
+                    >
+                      Resend
+                    </Button>
+                  )}
+                  <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase text-slate-700">{member.role.replaceAll('_', ' ')} · {member.status}</span>
+                </div>
               </div>
             )) : <p className="rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">No department team members found.</p>}
           </div>

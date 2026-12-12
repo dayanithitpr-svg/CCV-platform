@@ -163,6 +163,61 @@ test("hashed invitation setup is atomic, single use, and stores a bcrypt passwor
   }
 });
 
+test("college admin invitation resend invalidates the old digest and persists only the new digest", async () => {
+  const originals = {
+    smtpConfigured: emailService.isSmtpConfigured,
+    sendAdminInvitation: emailService.sendAdminInvitationEmail,
+    collegeFindById: College.findById,
+    userFindOne: User.findOne,
+    userUpdateOne: User.updateOne,
+  };
+  let mailedToken = null;
+  let storedDigest = null;
+  let oldDigest = null;
+  try {
+    emailService.isSmtpConfigured = () => true;
+    emailService.sendAdminInvitationEmail = async (_email, _collegeName, token) => {
+      mailedToken = token;
+      return { success: true, configured: true };
+    };
+    College.findById = async () => ({
+      _id: "507f1f77bcf86cd799439011",
+      collegeName: "Resend College",
+    });
+    User.findOne = async () => ({
+      _id: "507f191e810c19729de860ea",
+      email: "pending@example.test",
+      role: "college_admin",
+      status: "PENDING",
+    });
+    User.updateOne = async (_filter, update) => {
+      storedDigest = update.$set.invitationTokenHash;
+      oldDigest = hashOneTimeToken("old-token");
+      assert.equal(update.$set.invitationToken, null);
+      return { acknowledged: true };
+    };
+
+    const response = createResponse();
+    await collegeController.resendCollegeAdminInvitation({
+      params: { id: "507f1f77bcf86cd799439011" },
+      body: { userId: "507f191e810c19729de860ea" },
+      user: { role: "super_admin" },
+    }, response, (error) => { throw error; });
+
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.body.success, true);
+    assert.match(mailedToken, /^[a-f0-9]{64}$/);
+    assert.equal(storedDigest, hashOneTimeToken(mailedToken));
+    assert.notEqual(storedDigest, oldDigest);
+  } finally {
+    emailService.isSmtpConfigured = originals.smtpConfigured;
+    emailService.sendAdminInvitationEmail = originals.sendAdminInvitation;
+    College.findById = originals.collegeFindById;
+    User.findOne = originals.userFindOne;
+    User.updateOne = originals.userUpdateOne;
+  }
+});
+
 test("previously issued raw invitation links remain usable once and are cleared", async () => {
   const originalFindOneAndUpdate = User.findOneAndUpdate;
   const token = "b".repeat(64);

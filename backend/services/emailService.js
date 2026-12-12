@@ -88,6 +88,19 @@ function getTransporter() {
   });
 }
 
+async function sendMailWithRetry(transporter, mailOptions) {
+  let lastError;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      return await transporter.sendMail(mailOptions);
+    } catch (error) {
+      lastError = error;
+      if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  }
+  throw lastError;
+}
+
 const sendVerificationEmail = async (email, token, appUrl) => {
   const verifyLink = `${resolveAppUrl(appUrl)}/verify-email#token=${encodeURIComponent(token)}`;
 
@@ -120,7 +133,7 @@ const sendVerificationEmail = async (email, token, appUrl) => {
       `,
     };
 
-    const info = await transporter.sendMail(mailOptions);
+    const info = await sendMailWithRetry(transporter, mailOptions);
     console.log("[Email Service] Verification email sent.");
     return { success: true, configured: true, messageId: info.messageId };
   } catch {
@@ -137,7 +150,7 @@ const sendVerificationOtpEmail = async (email, otp) => {
 
   try {
     const transporter = getTransporter();
-    await transporter.sendMail({
+    await sendMailWithRetry(transporter, {
       from: getEmailFrom('"BlockCert Verification" <no-reply@blockcert.io>'),
       to: email,
       subject: "Your BlockCert verification code",
@@ -185,7 +198,7 @@ const sendAdminInvitationEmail = async (email, collegeName, token, appUrl) => {
       `,
     };
 
-    const info = await transporter.sendMail(mailOptions);
+    const info = await sendMailWithRetry(transporter, mailOptions);
     console.log("[Email Service] Administrator invitation email sent.");
     return { success: true, configured: true, messageId: info.messageId };
   } catch {
@@ -223,7 +236,7 @@ const sendStudentInvitationEmail = async (email, token, appUrl) => {
       `,
     };
 
-    const info = await transporter.sendMail(mailOptions);
+    const info = await sendMailWithRetry(transporter, mailOptions);
     console.log("[Email Service] Student invitation email sent.");
     return { success: true, configured: true, messageId: info.messageId };
   } catch {
@@ -242,7 +255,7 @@ const sendDepartmentInvitationEmail = async (email, departmentName, role, token,
   const roleLabel = role === "department_admin" ? "Department Admin" : "Department Staff";
   try {
     const transporter = getTransporter();
-    await transporter.sendMail({
+    await sendMailWithRetry(transporter, {
       from: getEmailFrom('"BlockCert Platform" <no-reply@blockcert.io>'),
       to: email,
       subject: `BlockCert ${roleLabel} invitation`,
@@ -289,7 +302,7 @@ const sendPasswordResetEmail = async (email, token, appUrl) => {
       `,
     };
 
-    const info = await transporter.sendMail(mailOptions);
+    const info = await sendMailWithRetry(transporter, mailOptions);
     console.log("[Email Service] Password reset email sent.");
     return { success: true, configured: true, messageId: info.messageId };
   } catch {

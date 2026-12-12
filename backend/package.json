@@ -9,6 +9,8 @@
     "test:security": "node --test tests/day1Auth.test.js tests/day2Security.test.js tests/invitationTokens.test.js tests/phase4c.test.js tests/qrService.test.js tests/authSession.test.js tests/trustProxy.test.js tests/rateLimitPolicy.test.js",
     "test:integration": "node --test tests/database.integration.test.js",
     "audit:reconcile": "node scripts/reconcileAuditIntents.js",
+    "db:migrate:dry-run": "node scripts/migrate.js",
+    "db:migrate": "node scripts/migrate.js --apply",
     "seed": "node seed.js",
     "create-admin": "node scripts/createAdmin.js",
     "provision-student-accounts": "node scripts/provisionStudentAccounts.js"

@@ -197,6 +197,7 @@ export const collegeApi = {
   getById: (id) => apiRequest(`/colleges/${id}`, 'GET'),
   create: (data) => apiRequest('/colleges', 'POST', data),
   createAdmin: (collegeId, data) => apiRequest(`/colleges/${collegeId}/admin`, 'POST', data),
+  resendAdminInvitation: (collegeId, data) => apiRequest(`/colleges/${collegeId}/admin/resend`, 'POST', data),
 };
 
 // Departments API
@@ -205,6 +206,7 @@ export const departmentApi = {
   create: (data) => apiRequest('/departments', 'POST', data),
   getUsers: (departmentId) => apiRequest(`/departments/${encodeURIComponent(departmentId)}/users`, 'GET'),
   createUser: (departmentId, data) => apiRequest(`/departments/${encodeURIComponent(departmentId)}/users`, 'POST', data),
+  resendUserInvitation: (departmentId, userId) => apiRequest(`/departments/${encodeURIComponent(departmentId)}/users/${encodeURIComponent(userId)}/resend`, 'POST', {}),
 };
 
 // Students API
